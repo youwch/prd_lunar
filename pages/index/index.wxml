@@ -29,7 +29,7 @@
   <view class="column column-center">
     <view class="row row-between" wx:for="{{dayCollection}}" wx:key="id">
       <view class="day-outer-box" wx:for="{{item}}" wx:for-item="subItem" wx:key="id">
-        <view class="day-inner-box column column-center {{subItem.isWork==='班'? 'day-inner-box-ban' : subItem.isWork==='休'? 'day-inner-box-xiu' : ''}} {{subItem.month !== today.month? 'box-not-this-month' : ''}} {{(subItem.year === today.year && subItem.month === today.month && subItem.day === today.day )? (subItem.isWork === '休'? 'box-today-xiu': 'box-today-ban') : (subItem.year === selectedDay.year && subItem.month === selectedDay.month && subItem.day === selectedDay.day)? (subItem.isWork === '休'? 'box-selected-xiu': 'box-selected-ban'): ''}}" data-item="{{subItem}}" bind:tap="selectDay">
+        <view class="day-inner-box column column-center {{subItem.isWork==='班'? 'day-inner-box-ban' : subItem.isWork==='休'? 'day-inner-box-xiu' : ''}} {{subItem.month !== selectedDay.month? 'box-not-this-month' : ''}} {{(subItem.year === today.year && subItem.month === today.month && subItem.day === today.day )? (subItem.isWork === '休'? 'box-today-xiu': 'box-today-ban') : (subItem.year === selectedDay.year && subItem.month === selectedDay.month && subItem.day === selectedDay.day)? (subItem.isWork === '休'? 'box-selected-xiu': 'box-selected-ban'): ''}}" data-item="{{subItem}}" bind:tap="selectDay">
           <!-- 日期 -->
           <view class="font-title-large {{(subItem.week === '六' || subItem.week ==='日')? 'color-func-red-normal' : 'color-text-subtitle'}}">{{subItem.day}}</view>
           <!-- 农历 及农历节日 -->
@@ -91,25 +91,25 @@
 <view class="select-bg" wx:if="{{showSelectDay}}">
   <view class="select-day column colum-x-center">
     <view class="row row-around font-text-large select-day-bt">
-      <view class="selected-year-solar {{currentYearType === true? 'selected-year-type': 'unselected-year-type'}}" bind:tap="toggleSolarYearType">公历</view>
+      <view class="selected-year-solar {{currentYearType ? 'selected-year-type': 'unselected-year-type'}}" bind:tap="toggleSolarYearType">公历</view>
       <view class="selected-year-lunar {{currentYearType === false? 'selected-year-type': 'unselected-year-type'}}" bind:tap="toggleLunarYearType">农历</view>
     </view>
     <view class="date-tips-up font-text-small color-text-subtitle">公历: {{currentSelectedSolarYear}}年{{currentSelectedSolarMonth}}月{{currentSelectedSolarDay}}日</view>
     <view class="date-tips-down font-text-small color-text-subtitle">农历: {{currentSelectedLunarYear}}年{{currentSelectedLunarMonth}}月{{currentSelectedLunarDay}}</view>
-    <picker-view indicator-style="height: 50px;" style="width: 100%; height: 150px;" value="{{value}}" bindchange="selectDate">
+    <picker-view indicator-style="height: 50px;" style="width: 100%; height: 150px;" value="{{currentYearType ? solarValue : lunarValue}}" bindchange="selectDate">
       <picker-view-column>
-        <view wx:for="{{currentYearType === true? solarYearsToSelect: lunarYearsToSelect}}" wx:key="id" style="line-height: 50px; text-align: center;">{{item}}年</view>
+        <view wx:for="{{currentYearType ? solarYearsToSelect: lunarYearsToSelect}}" wx:key="id" style="line-height: 50px; text-align: center;">{{item}}年</view>
       </picker-view-column>
       <picker-view-column bindchange="selectMonth">
-        <view wx:for="{{currentYearType === true? solarMonthsToSelect: lunarMonthsToSelect}}" wx:key="id" style="line-height: 50px; text-align: center;">{{item}}</view>
+        <view wx:for="{{currentYearType ? solarMonthsToSelect: lunarMonthsToSelect}}" wx:key="id" style="line-height: 50px; text-align: center;">{{item}}</view>
       </picker-view-column>
       <picker-view-column>
-        <view wx:for="{{currentYearType === true? solarDaysToSelect: lunarDaysToSelect}}" wx:key="id" style="line-height: 50px; text-align: center;">{{item}}</view>
+        <view wx:for="{{currentYearType ? solarDaysToSelect: lunarDaysToSelect}}" wx:key="id" style="line-height: 50px; text-align: center;">{{item}}</view>
       </picker-view-column>
     </picker-view>
     <view class="select-day-bt-group row row-around">
       <view class="select-day-bt-left font-title-small-bold color-text-normal" bind:tap="closeSelectDate">取消</view>
-      <view class="select-day-bt-right font-title-small-bold color-func-red-normal">确定</view>
+      <view class="select-day-bt-right font-title-small-bold color-func-red-normal" bind:tap="comfirmSelect">确定</view>
     </view>
   </view>
 </view>
