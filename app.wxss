@@ -1,0 +1,545 @@
+/**app.wxss**/
+page {
+  background-color: #fdeff4;
+}
+.width-750 {
+  width: 750rpx;
+}
+
+.oneline-text {
+  -webkit-line-clamp: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.row {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.row-between {
+  justify-content: space-between;
+}
+
+.row-around {
+  justify-content: space-around;
+}
+
+.row-center {
+  align-items: center;
+}
+
+.column-between {
+  justify-content: space-between;
+}
+
+.colum-x-center {
+  align-items: center;
+}
+
+.trangle {
+  margin-top: 8rpx;
+  margin-left: 8rpx;
+  width: 0rpx;
+  height: 0rpx;
+  border: 10rpx solid rgba(0, 0, 0, 0);
+  border-top: 10rpx solid #000000;
+  transition: transform 0.3s ease-in-out;
+}
+
+.trangle:active {
+  transform: rotate(360deg);
+}
+
+.arrow-right-kong {
+  width: 18rpx;
+  height: 18rpx;
+  border-top: 2rpx solid #86909C;
+  border-right: 2rpx solid #86909C;
+  -webkit-transform: rotate(45deg);
+}
+
+.arrow-right-kong:active {
+  transform: rotate(360deg);
+}
+
+.font-text-small {
+  font-size: 26rpx;
+  font-weight: normal;
+  line-height: 26rpx;
+}
+
+.font-text-large {
+  font-size: 28rpx;
+  font-weight: normal;
+}
+
+.font-title-small {
+  font-size: 32rpx;
+  font-weight: normal;
+}
+
+.font-title-medium {
+  font-size: 40rpx;
+  font-weight: normal;
+}
+
+.font-title-large {
+  font-size: 48rpx;
+  font-weight: normal;
+  line-height: 48rpx;
+}
+
+.font-text-sub {
+  font-size: 24rpx;
+  font-weight: normal;
+}
+
+.font-text-small-bold {
+  font-size: 26rpx;
+  font-weight: bold;
+}
+
+.font-text-large-bold {
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+.font-title-small-bold {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.font-title-medium-bold {
+  font-size: 40rpx;
+  font-weight: bold;
+}
+
+.font-title-large-bold {
+  font-size: 48rpx;
+  font-weight: bold;
+}
+
+.font-text-sub-bold {
+  font-size: 24rpx;
+  font-weight: bold;
+} 
+
+.color-primary-light-normal {
+  color: #165DFF;
+}
+
+.color-primary-light-hover {
+  color: #4080FF;
+}
+
+.color-primary-light-click {
+  color: #0E42D2;
+}
+
+.color-primary-light-special {
+  color: #6AA1FF;
+}
+
+.color-primary-light-forbiden-normal {
+  color: #94BFFF;
+}
+
+.color-primary-light-forbiden-text {
+  color: #BEDAFF ;
+}
+
+.color-primary-light-light {
+  color: #E8F3FF ;
+}
+
+.color-primary-dark-normal {
+  color: #165DFF;
+  opacity: 10%;
+}
+
+.color-primary-dark-hover {
+  color: #4080FF;
+  opacity: 10%;
+}
+
+.color-primary-dark-click {
+  color: #0E42D2;
+  opacity: 10%;
+}
+
+.color-primary-dark-special {
+  color: #6AA1FF;
+  opacity: 10%;
+}
+
+.color-primary-dark-forbiden-normal {
+  color: #94BFFF;
+  opacity: 10%;
+}
+
+.color-primary-dark-forbiden-text {
+  color: #BEDAFF ;
+  opacity: 10%;
+}
+
+.color-primary-dark-light {
+  color: #E8F3FF;
+  opacity: 10%;
+}
+
+.color-line-bold {
+  color: #86909C;
+}
+
+.color-line-weight {
+  color: #C9CDD4;
+}
+
+.color-line-normal {
+  color: #E5E6EB;
+}
+
+.color-line-light {
+  color: #F2F3F5;
+}
+
+.color-fill-stress {
+  color: #4E5969;
+}
+
+.color-fill-bold {
+  color: #C9CDD4;
+}
+
+.color-fill-weight {
+  color: #E5E6EB;
+}
+
+.color-fill-normal {
+  color: #F2F3F5;
+}
+
+.color-fill-light {
+  color: #F7F8FA;
+}
+
+.color-fill-white {
+  color: #FFFFFF;
+}
+
+.color-text-title {
+  color: #1D2129;
+}
+
+.color-text-subtitle {
+  color: #4E5969;
+}
+
+.color-text-normal {
+  color: #86909C;
+}
+
+.color-text-gred {
+  color: #C9CDD4;
+}
+
+.color-text-white {
+  color: #FFFFFF;
+}
+
+.color-func-orange-normal {
+  color: #FF7D00;
+}
+
+.color-func-orange-hover {
+  color: #FF9A2E;
+}
+
+.color-func-orange-click {
+  color: #D25F00;
+}
+
+.color-func-orange-fobiden {
+  color: #FFCF8B;
+}
+
+.color-func-orange-special {
+  color: #FFE4BA;
+}
+
+.color-func-orange-light-bg {
+  color: #FFF7E8;
+}
+
+.color-func-red-normal {
+  color: #F53F3F;
+}
+
+.color-func-red-hover {
+  color: #F76560;
+}
+
+.color-func-red-click {
+  color: #CB2634;
+}
+
+.color-func-red-fobiden {
+  color: #FBACA3;
+}
+
+.color-func-red-special {
+  color: #FDCDC5;
+}
+
+.color-func-red-light-bg {
+  color: #FFECE8;
+}
+
+.color-func-green-normal {
+  color: #00B42A;
+}
+
+.color-func-green-hover {
+  color: #23C343;
+}
+
+.color-func-green-click {
+  color: #009A29;
+}
+
+.color-func-green-fobiden {
+  color: #7BE188;
+}
+
+.color-func-green-special {
+  color: #AFF0B5;
+}
+
+.color-func-green-light-bg {
+  color: #E8FFEA;
+}
+
+.color-blue-normal {
+  color: #3491FA;
+}
+
+.color-blue-hover {
+  color: #57A9FB;
+}
+
+.color-blue-click {
+  color: #206CCF;
+}
+
+.color-blue-fobiden {
+  color: #9FD4FD;
+}
+
+.color-blue-special {
+  color: #C3E7FE;
+}
+
+.color-blue-light-bg {
+  color: #E8F7FF;
+}
+
+.color-yellow-normal {
+  color: #FADC19;
+}
+
+.color-yellow-hover {
+  color: #FBE842;
+}
+
+.color-yellow-click {
+  color: #CFAF0F;
+}
+
+.color-yellow-fobiden {
+  color: #FDFA94;
+}
+
+.color-yellow-special {
+  color: #FEFEBE;
+}
+
+.color-yellow-light-bg {
+  color: #FEFFE8;
+}
+
+.color-pink-purple-normal {
+  color: #D91AD9;
+}
+
+.color-pink-purple-hover {
+  color: #E13EDB;
+}
+
+.color-pink-purple-click {
+  color: #B010B6;
+}
+
+.color-pink-purple-fobiden {
+  color: #F08EE6;
+}
+
+.color-pink-purple-special {
+  color: #F7BAEF;
+}
+
+.color-pink-purple-light-bg {
+  color: #FFE8FB;
+}
+
+.color-gold-normal {
+  color: #F7BA1E;
+}
+
+.color-gold-hover {
+  color: #F9CC45;
+}
+
+.color-gold-click {
+  color: #CC9213;
+}
+
+.color-gold-fobiden {
+  color: #FCE996;
+}
+
+.color-gold-special {
+  color: #FDF4BF;
+}
+
+.color-gold-light-bg {
+  color: #FFFCE8;
+}
+
+.color-cyan-normal {
+  color: #0FC6C2;
+}
+
+.color-cyan-hover {
+  color: #33D1C9;
+}
+
+.color-cyan-click {
+  color: #0AA5A8;
+}
+
+.color-cyan-fobiden {
+  color: #86E8DD;
+}
+
+.color-cyan-special {
+  color: #B5F4EA;
+}
+
+.color-cyan-light-bg {
+  color: #E8FFFB;
+}
+
+.color-purple-normal {
+  color: #722ED1;
+}
+
+.color-purple-hover {
+  color: #8D4EDA;
+}
+
+.color-purple-click {
+  color: #551DB0;
+}
+
+.color-purple-fobiden {
+  color: #C396ED;
+}
+
+.color-purple-special {
+  color: #DDBEF6;
+}
+
+.color-purple-light-bg {
+  color: #F5E8FF;
+}
+
+.color-magenta-normal {
+  color: #F5319D;
+}
+
+.color-magenta-hover {
+  color: #F754A8;
+}
+
+.color-magenta-click {
+  color: #CB1E83;
+}
+
+.color-magenta-fobiden {
+  color: #FB9DC7;
+}
+
+.color-magenta-special {
+  color: #FDC2DB;
+}
+
+.color-magenta-light-bg {
+  color: #FFE8F1;
+}
+
+.color-orange-red-normal {
+  color: #F77234;
+}
+
+.color-orange-red-hover {
+  color: #F99057;
+}
+
+.color-orange-red-click {
+  color: #CC5120;
+}
+
+.color-orange-red-fobiden {
+  color: #FCC59F;
+}
+
+.color-orange-red-special {
+  color: #FDDDC3;
+}
+
+.color-orange-red-light-bg {
+  color: #FFF3E8;
+}
+
+.color-lime-normal {
+  color: #9FDB1D;
+}
+
+.color-lime-hover {
+  color: #B5E241;
+}
+
+.color-lime-click {
+  color: #7EB712;
+}
+
+.color-lime-fobiden {
+  color: #DCF190;
+}
+
+.color-lime-special {
+  color: #EDF8BB;
+}
+
+.color-lime-light-bg {
+  color: #FCFFE8;
+}

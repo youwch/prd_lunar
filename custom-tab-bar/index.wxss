@@ -1,0 +1,41 @@
+/* custom-tab-bar/index.wxss */
+.tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120rpx;
+  background: #FFFFFF;
+  display: flex;
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0rpx -8rpx 16rpx 0rpx rgba(0, 0, 0, 0.0325);
+  border-radius: 44rpx 44rpx 0rpx 0rpx;
+}
+
+.tab-bar-item {
+  flex: 1;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.tab-bar-image {
+  width: 50rpx;
+  height: 50rpx;
+}
+
+.tab-bar-text {
+  font-family: PingFang SC;
+  font-size: 22rpx;
+  font-weight: 500;
+  line-height: normal;
+  letter-spacing: 0rpx;
+  margin-top: 6rpx;
+
+  background: linear-gradient(90deg, #FE264D 5%, #FF8F5C 92%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
