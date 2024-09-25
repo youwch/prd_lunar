@@ -10,7 +10,7 @@
     <view class="func-box" bind:tap="today">
       <view class="font-text-large">今天</view>
     </view>
-    <view class="func-box">
+    <view class="func-box" bind:tap="showSelectHoliday">
       <view class="font-text-large">放假安排</view>
     </view>
     <view class="func-box">
@@ -26,38 +26,48 @@
     </view>
   </view>
   <!-- 日历内容 -->
-  <view class="column column-center">
-    <view class="row row-between" wx:for="{{dayCollection}}" wx:key="id">
-      <view class="day-outer-box" wx:for="{{item}}" wx:for-item="subItem" wx:key="id">
-        <view class="day-inner-box column column-center {{subItem.isWork==='班'? 'day-inner-box-ban' : subItem.isWork==='休'? 'day-inner-box-xiu' : ''}} {{subItem.month !== selectedDay.month? 'box-not-this-month' : ''}} {{(subItem.year === today.year && subItem.month === today.month && subItem.day === today.day )? (subItem.isWork === '休'? 'box-today-xiu': 'box-today-ban') : (subItem.year === selectedDay.year && subItem.month === selectedDay.month && subItem.day === selectedDay.day)? (subItem.isWork === '休'? 'box-selected-xiu': 'box-selected-ban'): ''}}" data-item="{{subItem}}" bind:tap="selectDay">
-          <!-- 日期 -->
-          <view class="font-title-large {{(subItem.week === '六' || subItem.week ==='日')? 'color-func-red-normal' : 'color-text-subtitle'}}">{{subItem.day}}</view>
-          <!-- 农历 及农历节日 -->
-          <view class="font-text-small chuantong-jieri {{(subItem.week === '六' || subItem.week ==='日' || subItem.lunarFestivals.length > 0 || subItem.lunarOtherFestivals.length > 0 || subItem.jieqi)? 'color-func-red-normal' : 'color-text-subtitle'}}">
-            {{
-              subItem.lunarFestivals.length > 0? subItem.lunarFestivals[0] :
-              subItem.lunarOtherFestivals.length > 0? subItem.lunarOtherFestivals[0] :
-              subItem.jieqi? subItem.jieqi : 
-              subItem.lunarDay === "初一"? subItem.lunarMonth + "月" : 
-              subItem.lunarDay
-            }}
+  <swiper class="column column-center" style="{{swiperStyle}}"
+    circular="true"
+    easing-function="easeOutCubic"
+    bindtransition="slipMonthDirection"
+    bindanimationfinish="slipMonth"
+  >
+    <swiper-item class="swiper-item" wx:for="{{daysCollection}}" wx:key="id" 
+    catch:touchmove="{{swiperEnable? '' : 'slipFobbiden'}}">
+      <view class="row row-between" wx:for="{{dayCollection}}" wx:key="id">
+        <view class="day-outer-box" wx:for="{{item}}" wx:for-item="subItem" wx:key="id">
+          <view class="day-inner-box column column-center {{subItem.isWork==='班'? 'day-inner-box-ban' : subItem.isWork==='休'? 'day-inner-box-xiu' : ''}} {{subItem.month !== selectedDay.month? 'box-not-this-month' : ''}} {{(subItem.year === today.year && subItem.month === today.month && subItem.day === today.day )? (subItem.isWork === '休'? 'box-today-xiu': 'box-today-ban') : (subItem.year === selectedDay.year && subItem.month === selectedDay.month && subItem.day === selectedDay.day)? (subItem.isWork === '休'? 'box-selected-xiu': 'box-selected-ban'): ''}}" data-item="{{subItem}}" bind:tap="selectDay">
+            <!-- 日期 -->
+            <view class="font-title-large {{(subItem.week === '六' || subItem.week ==='日')? 'color-func-red-normal' : 'color-text-subtitle'}}">{{subItem.day}}</view>
+            <!-- 农历 及农历节日 -->
+            <view class="font-text-small chuantong-jieri {{(subItem.week === '六' || subItem.week ==='日' || subItem.lunarFestivals.length > 0 || subItem.lunarOtherFestivals.length > 0 || subItem.jieqi)? 'color-func-red-normal' : 'color-text-subtitle'}}">
+              {{
+                subItem.lunarFestivals.length > 0? subItem.lunarFestivals[0] :
+                subItem.lunarOtherFestivals.length > 0? subItem.lunarOtherFestivals[0] :
+                subItem.jieqi? subItem.jieqi : 
+                subItem.lunarDay === "初一"? subItem.lunarMonth + "月" : 
+                subItem.lunarDay
+              }}
+            </view>
+            <!-- 国际节日 -->
+            <view class="guoji-jieri color-primary-light-normal font-text-sub">
+              {{
+                subItem.solarFestivals.length >0? subItem.solarFestivals[0] : ""
+              }}
+            </view>
+            <!-- 班休 -->
+            <view class="banxiu" style="background-color: {{subItem.isWork === '班'? '#165DFF' : '#F53F3F'}};" wx:if="{{subItem.isWork}}">{{subItem.isWork}}</view>
           </view>
-          <!-- 国际节日 -->
-          <view class="guoji-jieri color-primary-light-normal font-text-sub">
-            {{
-              subItem.solarFestivals.length >0? subItem.solarFestivals[0] : ""
-            }}
-          </view>
-          <!-- 班休 -->
-          <view class="banxiu" style="background-color: {{subItem.isWork === '班'? '#165DFF' : '#F53F3F'}};" wx:if="{{subItem.isWork}}">{{subItem.isWork}}</view>
         </view>
       </view>
-    </view>
-  </view>
+    </swiper-item>
+  </swiper>
 </view>
+
+<!-- 农历信息 -->
 <view class="column today">
   <view class="font-text-small color-text-subtitle">
-    {{selectedDay.lunarYearshengxiao}}年 星期{{selectedDay.week}} 第{{selectedDay.weekTotal}}周 {{selectedDay.xingzuo}}座
+    {{selectedDay.lunarYearshengxiao}}年 第{{selectedDay.weekTotal}}周 星期{{selectedDay.week}} {{selectedDay.xingzuo}}座
   </view>
   <view class="nongli row row-center">
     <view class="nongli-left column column-between">
@@ -88,6 +98,7 @@
   </view>
 </view>
 
+<!-- 日期选择 -->
 <view class="select-bg" wx:if="{{showSelectDay}}">
   <view class="select-day column colum-x-center">
     <view class="row row-around font-text-large select-day-bt">
@@ -100,7 +111,7 @@
       <picker-view-column>
         <view wx:for="{{currentYearType ? solarYearsToSelect: lunarYearsToSelect}}" wx:key="id" style="line-height: 50px; text-align: center;">{{item}}年</view>
       </picker-view-column>
-      <picker-view-column bindchange="selectMonth">
+      <picker-view-column>
         <view wx:for="{{currentYearType ? solarMonthsToSelect: lunarMonthsToSelect}}" wx:key="id" style="line-height: 50px; text-align: center;">{{item}}</view>
       </picker-view-column>
       <picker-view-column>
@@ -110,6 +121,27 @@
     <view class="select-day-bt-group row row-around">
       <view class="select-day-bt-left font-title-small-bold color-text-normal" bind:tap="closeSelectDate">取消</view>
       <view class="select-day-bt-right font-title-small-bold color-func-red-normal" bind:tap="comfirmSelect">确定</view>
+    </view>
+  </view>
+</view>
+
+<!-- 放假安排 -->
+<view class="select-bg" wx:if="{{showSelectHoliday}}">
+  <view class="select-day column colum-x-center">
+    <view class="holiday-title font-title-small-bold color-func-red-normal">
+      放假安排
+    </view>
+    <view class="holiday-title font-text-sub color-text-normal">
+      依据：{{holidayPaper}}
+    </view>
+    <picker-view indicator-style="height: 50px;" style="width: 100%; height: 150px;" value="{{holidayValue}}" bindchange="selectHoliday">
+      <picker-view-column>
+        <view wx:for="{{holidays}}" wx:key="id" data-item="{{item}}" style="line-height: 50px; text-align: center;">{{item.name}}</view>
+      </picker-view-column>
+    </picker-view>
+    <view class="select-day-bt-group row row-around">
+      <view class="select-day-bt-left font-title-small-bold color-text-normal" bind:tap="closeSelectHoliday">取消</view>
+      <view class="select-day-bt-right font-title-small-bold color-func-red-normal" bind:tap="comfirmHoliday">查看</view>
     </view>
   </view>
 </view>

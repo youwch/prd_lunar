@@ -39,10 +39,9 @@ var TEMP_DAY // 存储阳历天对象 用于计算 日历弹框中临时选择�
 
 const LUNAR_MONTH = ["正月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "冬月", "腊月", "闰正月", "闰二月", "闰三月", "闰四月", "闰五月", "闰六月", "闰七月", "闰八月", "闰九月", "闰十月", "闰冬月", "闰腊月"]
 const LUNAR_DAY = ["初一", "初二", "初三", "初四", "初五", "初六", "初七", "初八", "初九", "初十", "十一", "十二", "十三", "十四", "十五", "十六", "十七", "十八", "十九", "二十", "廿一", "廿二", "廿三", "廿四", "廿五", "廿六", "廿七", "廿八", "廿九", "三十"]
-// const LUNAR_MONTHS_TO_SELECT = []  // 根据选择的天实时更新
-// const LUNAR_DAYS_TO_SELECT = []  // 根据选择的天实时更新
-// const SOLAR_MONTHS_TO_SELECT = []  // 根据选择的天实时更新
-// const SOLAR_DAYS_TO_SELECT = []  // 根据选择的天实时更新
+
+// 宜忌列表 只是选取部分 日常关心用到的 也参考其他产品
+const YI_JI = [""]
 
 
 Page({
@@ -50,12 +49,14 @@ Page({
     today: null,  // 今日
     selectedDay: null, // 选中日
     dayCollection: [], // 一个月中全部的天 二维数组 以周为单位
+    daysCollection: [],  // 临近几个月的 dayCollection
     isLeepYear: false,  // 是否闰年
     weekHeader: [], // 日历表头
-    showSelectDay: false,  // 是否显示日期选择
-    showSelectHoliday: false,  // 是否显示假期选择
-    showSelectYiJi: false,  // 是否显示吉日选择
+    splipDirection: 0, // 日历滑动方向 正是滑倒下一个月 负是滑动到上个月
+    swiperStyle: "",  // swiper的样式 根据内容动态变动
+    swiperEnable: true, // swiper 是否可滑动 在上次事件结束前不可滑动
     // 用于日期选择弹框
+    showSelectDay: false,  // 是否显示日期选择
     solarYearsToSelect: [],
     solarMonthsToSelect: [],
     solarDaysToSelect: [],
@@ -75,6 +76,15 @@ Page({
     lunarYearIndex: 0,
     solarMonthIndex: 0,  // 月的索引 用于月变化时更新此月的天
     lunarMonthIndex: 0,
+    // 用于放假安排
+    showSelectHoliday: false,  // 是否显示假期选择
+    holidayPaper: "国务院办公厅关于2024年部分节假日安排的通知（国办发明电〔2023〕7号）",  // 假期标题
+    holidayValue: 0, // 弹出框列表的选中索引
+    holidays: [],  // 获取的假期 包括name用于显示 和date 是solar对象用于日期选择
+    // 用于显示宜忌
+    showSelectYiJi: false,  // 是否显示吉日选择
+    yijiType: 0, // 0是不显示 1是宜 -1是忌
+    yijiName: "", // 宜忌的名称
   },
 
   onLoad() {
@@ -84,6 +94,7 @@ Page({
     this.setSolarYearsToSelect()
     this.setLunarYearsToSelect()
     this.today()
+    this.setHolidays(new Date().getFullYear())
   },
 
   setWeekHeader(firstDayOfWeek) {
@@ -92,6 +103,63 @@ Page({
     } else {
       return ['一', '二', '三', '四', '五', '六', '日']
     }
+  },
+
+  setHolidays(year) {
+    // 通过网络请求最新的节日安排
+
+    // 去重假期
+    let holidays = []
+    let holidays_ = HolidayUtil.getHolidays(year)
+    // 若当年无节日安排 则去上年度
+    for(let i=0;i<holidays_.length;i++) {
+      let s = holidays_[i].toString()
+      let [date, name, target] = s.split(" ")
+      if(date === target) {
+        let date = Solar.fromDate(new Date(target))
+        let year = (date.getYear() + "").padStart(4, "0")
+        let month = (date.getMonth() + "").padStart(2, "0") 
+        let day = (date.getDay() + "").padStart(2, "0") 
+        holidays.push({
+          name: `${year}年${month}月${day}日 ${name}`,
+          date: date
+        })
+      }
+    }
+    this.setData({
+      holidays: holidays
+    })
+  },
+
+  showSelectHoliday() {
+    let index = 0
+    let day = this.data.holidays[index].date
+    TEMP_DAY = day
+
+    this.setData({
+      showSelectHoliday: true
+    })
+  },
+
+  selectHoliday(e) {
+    let index = e.detail.value
+    let day = this.data.holidays[index].date
+    TEMP_DAY = day
+  },
+
+  comfirmHoliday() {
+    this.setSelectDay(TEMP_DAY)
+    this.setData({
+      holidayValue: 0,
+      showSelectHoliday: false
+    })
+  },
+
+  closeSelectHoliday() {
+    this.setData({
+      showSelectHoliday: false,
+      holidayValue: 0
+    })
   },
 
   // 根据传入的阳历天对象 获取天的信息
@@ -190,6 +258,31 @@ Page({
       daysOfMonth.push(week)
     }
     return daysOfMonth
+  },
+
+  // swiper 不可滑动
+  slipFobbiden() {
+    console.log("slipFobbiden")
+    return false
+  },
+
+  // swiper滑动结束后根据方向更新数据
+  slipMonth() {
+    this.setData({
+      swiperEnable: true
+    })
+    console.log(this.data.splipDirection)
+  },
+
+  // 根据swiper的动作判断左右滑动方向
+  slipMonthDirection(e) {
+    let dx = e.detail.dx
+    if(dx !== 0) {
+      this.setData({
+        splipDirection: dx / Math.abs(dx),
+        swiperEnable: false
+      })
+    }
   },
 
   // 选择天
@@ -317,11 +410,13 @@ Page({
     const day = this.getDayInfo(SELECT_DAY)
     let month = SolarMonth.fromYm(day.year, day.month)
     const dayCollection = this.getDays(month)
+    let swiperStyle = `height: ${dayCollection.length * 138}rpx`
     // 阳历转阴历
     const nowLunar = SELECT_DAY.getLunar()
     this.setData({
       selectedDay: day,
       dayCollection: dayCollection,
+      daysCollection: [dayCollection, dayCollection, dayCollection],
       isLeepYear: SELECT_DAY.isLeapYear(),
       currentSelectedSolarYear: day.year,
       currentSelectedSolarMonth: day.month,
@@ -329,6 +424,7 @@ Page({
       currentSelectedLunarYear: nowLunar.getYearInChinese(),
       currentSelectedLunarMonth: nowLunar.getMonthInChinese(),
       currentSelectedLunarDay: nowLunar.getDayInChinese(),
+      swiperStyle: swiperStyle
     })
   },
 
@@ -369,16 +465,17 @@ Page({
       TEMP_DAY = Solar.fromYmd(year, month, day)
       lunar_date = TEMP_DAY.getLunar()
     } else {
-      let flag = 1
       let year = this.data.lunarYearsToSelect[yearIndex]
       year = this.chineseToNum(year)
       let month = this.data.lunarMonthsToSelect[monthIndex]
       if(month.includes("闰")) {
-        flag = -1
-        month.replace("闰", "")
+        month = month.replace("闰", "")
+        month = LUNAR_MONTH.indexOf(month) + 1
+        month = -month
+      } else {
+        month = LUNAR_MONTH.indexOf(month) + 1
       }
-      month = LUNAR_MONTH.indexOf(month) + 1
-      month = month * flag
+      
       let day = this.data.lunarDaysToSelect[dayIndex]
       
       // console.log(dayIndex, year, month, day)

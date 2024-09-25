@@ -31,6 +31,7 @@
 }
 
 .calender {
+  position: relative;
   background-color: #ffffff;
   border-radius: 20rpx;
   box-sizing: border-box;
@@ -294,5 +295,11 @@
 
 .date-tips-down {
   margin-bottom: 30rpx;
+}
+
+.holiday-title {
+  margin-top: 10rpx;
+  width: 600rpx;
+  text-align: center;
 }
 
