@@ -52,9 +52,12 @@ Page({
     daysCollection: [],  // 临近几个月的 dayCollection
     isLeepYear: false,  // 是否闰年
     weekHeader: [], // 日历表头
-    splipDirection: 0, // 日历滑动方向 正是滑倒下一个月 负是滑动到上个月
+    splitStart: 0,  // 开始滑动的值 由 splitStart 和 splitEnd 计算滑动方向
+    splitEnd: 0,  // 结束滑动的值
+    startSplit: true, // 是否开始滑动
     swiperStyle: "",  // swiper的样式 根据内容动态变动
     swiperEnable: true, // swiper 是否可滑动 在上次事件结束前不可滑动
+    swiperCurrent: 1, // swiper显示的索引
     // 用于日期选择弹框
     showSelectDay: false,  // 是否显示日期选择
     solarYearsToSelect: [],
@@ -91,9 +94,9 @@ Page({
     this.setData({
       weekHeader: this.setWeekHeader(CONFIG_firstDayOfWeek)
     })
+    this.today()
     this.setSolarYearsToSelect()
     this.setLunarYearsToSelect()
-    this.today()
     this.setHolidays(new Date().getFullYear())
   },
 
@@ -245,9 +248,9 @@ Page({
   },
 
   // 根据传入的阳历天对象 获取所在月的所有天
-  getDays(solarDay) {
+  getDays(solarMonth) {
     let daysOfMonth = []
-    let weeks = solarDay.getWeeks(CONFIG_firstDayOfWeek)
+    let weeks = solarMonth.getWeeks(CONFIG_firstDayOfWeek)
     for(let i=0; i<weeks.length; i++) {
       let week = []
       let days = weeks[i].getDays()
@@ -262,26 +265,77 @@ Page({
 
   // swiper 不可滑动
   slipFobbiden() {
-    console.log("slipFobbiden")
     return false
   },
 
-  // swiper滑动结束后根据方向更新数据
-  slipMonth() {
+  updateSwiperCurrent(e) {
     this.setData({
-      swiperEnable: true
+      swiperCurrent: e.detail.current
     })
-    console.log(this.data.splipDirection)
+  },
+
+  // swiper滑动结束后根据方向更新数据
+  slipMonth(e) {
+    let dx = this.data.splitStart - this.data.splitEnd
+    let absDx = Math.abs(dx)
+
+    if(absDx < 20) {
+      this.setData({
+        swiperEnable: true,
+        startSplit: true
+      })
+      return false
+    }
+    let direction = dx / Math.abs(dx)
+    // 选中一天为当月第一天
+    let selectedDay
+    let currentMonth = SolarMonth.fromYm(SELECT_DAY.getYear(), SELECT_DAY.getMonth())
+    // 需在此判断 是否超出全局
+    if(direction > 0) {
+      if(currentMonth.getYear() === TOTAL_START_DATE.getYear() && currentMonth.getMonth() === TOTAL_START_DATE.getMonth()) {
+        selectedDay = TOTAL_END_DATE
+      } else {
+        let preMonth
+        preMonth = currentMonth.next(-1)
+        selectedDay = Solar.fromYmd(preMonth.getYear(), preMonth.getMonth(), 1)
+      }
+    } else if(direction < 0) {
+      if(currentMonth.getYear() === TOTAL_END_DATE.getYear() && currentMonth.getMonth() === TOTAL_END_DATE.getMonth()) {
+        selectedDay = TOTAL_START_DATE
+      } else {
+        let preMonth = currentMonth.next(1)
+        selectedDay = Solar.fromYmd(preMonth.getYear(), preMonth.getMonth(), 1)
+      }
+    } else {
+      return
+    }
+    // 重置daysCollection
+    this.setSelectDay(selectedDay)
+
+    this.setData({
+      swiperEnable: true,
+      startSplit: true
+    })
   },
 
   // 根据swiper的动作判断左右滑动方向
+  // swiper加载后第一次滑动正负有问题 到上一页应该是负值 但实际是正直
+  // dx 滑到上一页越来越小 下一页越来越大 dx小于17则不翻页
   slipMonthDirection(e) {
     let dx = e.detail.dx
     if(dx !== 0) {
-      this.setData({
-        splipDirection: dx / Math.abs(dx),
-        swiperEnable: false
-      })
+      if(this.data.startSplit) {
+        this.setData({
+          splitStart: dx,
+          startSplit: false,
+          swiperEnable: false
+        })
+      } else {
+        this.setData({
+          splitEnd: dx,
+          swiperEnable: false
+        })
+      }
     }
   },
 
@@ -289,14 +343,22 @@ Page({
   selectDay(e) {
     let day = e.currentTarget.dataset.item
     if(SELECT_DAY.getMonth() !== day.month) {
-      SELECT_DAY = Solar.fromYmd(day.year, day.month, day.day)
-      this.setSelectDay(SELECT_DAY)
+      // 需加入超出全局第一个月和全局最后一个月天的选择 只选择 不翻页
+      if((day.year <= TOTAL_START_DATE.getYear() && day.month === 1) || day.year >= TOTAL_END_DATE.getYear() && day.month === 12) {
+        SELECT_DAY = Solar.fromYmd(day.year, day.month, day.day)
+        this.setData({
+          selectedDay: day
+        })
+      } else {
+        SELECT_DAY = Solar.fromYmd(day.year, day.month, day.day)
+        this.setSelectDay(SELECT_DAY)
+      }
     } else {
       SELECT_DAY = Solar.fromYmd(day.year, day.month, day.day)
+      this.setData({
+        selectedDay: day
+      })
     }
-    this.setData({
-      selectedDay: day
-    })
   },
 
   // 获取今天
@@ -404,19 +466,70 @@ Page({
     TEMP_DAY = SELECT_DAY
   },
 
+  setSwiperHeight(dayCollection) {
+    let swiperStyle = `height: ${dayCollection.length * 138}rpx`
+    this.setData({
+      swiperStyle: swiperStyle
+    })
+  },
+
   // 设置当前选择的天 重置视图
+  // 常规前后3个月 5个月效果可能更好
   setSelectDay(d) {
     SELECT_DAY = d
+    const nowLunar = SELECT_DAY.getLunar()
     const day = this.getDayInfo(SELECT_DAY)
+  
+    // 获取选中月份的天 重置swiper高度
     let month = SolarMonth.fromYm(day.year, day.month)
     const dayCollection = this.getDays(month)
-    let swiperStyle = `height: ${dayCollection.length * 138}rpx`
-    // 阳历转阴历
-    const nowLunar = SELECT_DAY.getLunar()
+    this.setSwiperHeight(dayCollection)
+
+    // 判断是否是全局第一个月和全局最后一个月 考虑预判的情况 进行循环 目前禁用不好实现
+    // 需+-1
+    let preMonth
+    let nextMonth
+    if(day.year === TOTAL_START_DATE.getYear() && day.month === TOTAL_START_DATE.getMonth()) {
+      // 最初一个月 
+      preMonth = SolarMonth.fromYm(TOTAL_END_DATE.getYear(), TOTAL_END_DATE.getMonth())
+      nextMonth = month.next(1)
+    } else if(day.year === TOTAL_END_DATE.getYear() && day.month === TOTAL_END_DATE.getMonth()) {
+      // 最后一个月
+      preMonth = month.next(-1)
+      nextMonth = SolarMonth.fromYm(TOTAL_START_DATE.getYear(), TOTAL_START_DATE.getMonth())
+    } else {
+      // 有效区间
+      preMonth = month.next(-1)
+      nextMonth = month.next(1)
+    }
+    
+    let preDayCollection = this.getDays(preMonth)
+    let nextDayCollection = this.getDays(nextMonth)
+    
+    // 根据 swiper的current来设置数组 swiperCurrent
+    // 根据 swiper的左右滑动来设置数组 splipDirection
+    // current 012012循环
+    let daysCollection = []
+    let preMonthIndex = 0
+    let nextMonthIndex = 2
+    let monthIndex = this.data.swiperCurrent
+    
+    preMonthIndex = (this.data.swiperCurrent + 3 - 1) % 3
+    nextMonthIndex = (this.data.swiperCurrent + 3 + 1) % 3
+      
+    // console.log("month: ", preMonth.toString(), month.toString(), nextMonth.toString())
+    // console.log("swiperCurrent", this.data.swiperCurrent)
+    // console.log("index", preMonthIndex, monthIndex, nextMonthIndex)
+    // console.log("SELECT_DAY", SELECT_DAY.getYear(), SELECT_DAY.getMonth(), SELECT_DAY.getDay())
+    
+    daysCollection[preMonthIndex] = preDayCollection
+    daysCollection[monthIndex] = dayCollection
+    daysCollection[nextMonthIndex] = nextDayCollection
+
     this.setData({
       selectedDay: day,
       dayCollection: dayCollection,
-      daysCollection: [dayCollection, dayCollection, dayCollection],
+      daysCollection: daysCollection,
       isLeepYear: SELECT_DAY.isLeapYear(),
       currentSelectedSolarYear: day.year,
       currentSelectedSolarMonth: day.month,
@@ -424,7 +537,6 @@ Page({
       currentSelectedLunarYear: nowLunar.getYearInChinese(),
       currentSelectedLunarMonth: nowLunar.getMonthInChinese(),
       currentSelectedLunarDay: nowLunar.getDayInChinese(),
-      swiperStyle: swiperStyle
     })
   },
 
@@ -731,6 +843,16 @@ Page({
     const tabBar = this.getTabBar()
     tabBar.setData({
       selected: 0
+    })
+  },
+
+  toNongli() {
+    let year = SELECT_DAY.getYear()
+    let month = SELECT_DAY.getMonth()
+    let day = SELECT_DAY.getDay()
+    let url = `/pages/index/nongli?year=${year}&month=${month}&day=${day}`
+    wx.navigateTo({
+      url: url,
     })
   },
 })

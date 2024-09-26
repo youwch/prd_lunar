@@ -1,7 +1,8 @@
 {
   "pages": [
     "pages/index/index",
-    "pages/me/index"
+    "pages/me/index",
+    "pages/index/nongli"
   ],
   "window": {
     "navigationBarTextStyle": "black",

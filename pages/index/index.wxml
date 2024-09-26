@@ -31,11 +31,13 @@
     easing-function="easeOutCubic"
     bindtransition="slipMonthDirection"
     bindanimationfinish="slipMonth"
+    bindchange="updateSwiperCurrent"
+    current="{{swiperCurrent}}"
   >
     <swiper-item class="swiper-item" wx:for="{{daysCollection}}" wx:key="id" 
     catch:touchmove="{{swiperEnable? '' : 'slipFobbiden'}}">
-      <view class="row row-between" wx:for="{{dayCollection}}" wx:key="id">
-        <view class="day-outer-box" wx:for="{{item}}" wx:for-item="subItem" wx:key="id">
+      <view class="row row-between" wx:for="{{item}}" wx:for-item="subItems" wx:key="id">
+        <view class="day-outer-box" wx:for="{{subItems}}" wx:for-item="subItem" wx:key="id">
           <view class="day-inner-box column column-center {{subItem.isWork==='班'? 'day-inner-box-ban' : subItem.isWork==='休'? 'day-inner-box-xiu' : ''}} {{subItem.month !== selectedDay.month? 'box-not-this-month' : ''}} {{(subItem.year === today.year && subItem.month === today.month && subItem.day === today.day )? (subItem.isWork === '休'? 'box-today-xiu': 'box-today-ban') : (subItem.year === selectedDay.year && subItem.month === selectedDay.month && subItem.day === selectedDay.day)? (subItem.isWork === '休'? 'box-selected-xiu': 'box-selected-ban'): ''}}" data-item="{{subItem}}" bind:tap="selectDay">
             <!-- 日期 -->
             <view class="font-title-large {{(subItem.week === '六' || subItem.week ==='日')? 'color-func-red-normal' : 'color-text-subtitle'}}">{{subItem.day}}</view>
@@ -88,7 +90,7 @@
         <view class="font-text-sub color-text-normal oneline-text oneline-text yi-ji-string">{{selectedDay.jiString}}</view>
       </view>
     </view>
-    <view class="arrow-right-kong" />
+    <view class="arrow-right-kong" bind:tap="toNongli" />
   </view>
   <view wx:if="{{selectedDay.lunarFestivals.length >0 || selectedDay.lunarOtherFestivals.length >0 || selectedDay.solarFestivals.length >0 || selectedDay.solarOtherFestivals.length >0}}" class="festival font-text-sub">
     <span class="tag-red" wx:for="{{selectedDay.lunarFestivals}}" wx:key="id">{{item}}</span>
