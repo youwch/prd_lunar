@@ -85,7 +85,7 @@
         <view class="font-text-sub color-func-red-normal yi-box">宜</view>
         <view class="font-text-sub color-text-normal oneline-text yi-ji-string">{{selectedDay.yiString}}</view>
       </view>
-      <view class="row row-center">
+      <view class="row row-center" bind:tap="toNongli">
         <view class="font-text-sub color-primary-light-click ji-box">忌</view>
         <view class="font-text-sub color-text-normal oneline-text oneline-text yi-ji-string">{{selectedDay.jiString}}</view>
       </view>

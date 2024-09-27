@@ -45,6 +45,10 @@ page {
   align-items: center;
 }
 
+.column-y-center {
+  justify-content: center;
+}
+
 .trangle {
   margin-top: 8rpx;
   margin-left: 8rpx;

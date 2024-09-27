@@ -1,1 +1,176 @@
 /* pages/index/nongli.wxss */
+
+.text-center {
+  margin-bottom: 20rpx;
+  text-align: center;
+}
+
+.arrow-left {
+  width: 24rpx;
+  height: 24rpx;
+  border-top: 4rpx solid #F76560;
+  border-left: 4rpx solid #F76560;
+  -webkit-transform: rotate(-45deg);
+}
+
+.arrow-left:active {
+  opacity: 0.5;
+  transition: 0.2s;
+}
+
+.arrow-right {
+  width: 24rpx;
+  height: 24rpx;
+  border-top: 4rpx solid #F76560;
+  border-right: 4rpx solid #F76560;
+  -webkit-transform: rotate(45deg);
+}
+  
+.arrow-right:active {
+  opacity: 0.5;
+  transition: 0.2s;
+}
+
+.yiji {
+  margin-top: 20rpx;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  box-shadow: 0rpx 4rpx 10rpx rgba(0, 0, 0, 0.1),0rpx -4rpx 10rpx rgba(0, 0, 0, 0.1);
+  padding: 20rpx 20rpx;
+}
+
+.yiji-content {
+  display: inline-block;
+  width: 560rpx;
+}
+
+.yi-title {
+  margin-right: 10rpx;
+  width: 60rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  text-align: center;
+  background-color: #FDCDC5;
+  border-radius: 40rpx;
+}
+
+.ji-title {
+  margin-right: 10rpx;
+  width: 60rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  text-align: center;
+  background-color: #E5E6EB;
+  border-radius: 60rpx;
+}
+
+.yiji-text {
+  display: inline-block;
+  height: 36rpx;
+  box-sizing: border-box;
+  padding: 4rpx 8rpx;
+}
+
+.jiri {
+  margin-left: 10rpx;
+  width: 92rpx;
+  height: 92rpx;
+  border: 1rpx solid #F7BA1E;
+  border-radius: 10rpx;
+  text-align: center;
+  line-height: 46rpx;
+}
+
+.jiri:active {
+  background-color: #F7BA1E;
+  color: white;
+  transition: all 0.2s ease-in-out;
+}
+
+.content {
+  margin-top: 20rpx;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  box-shadow: 0rpx 4rpx 10rpx rgba(0, 0, 0, 0.1),0rpx -4rpx 10rpx rgba(0, 0, 0, 0.1);
+  padding: 20rpx 20rpx;
+}
+
+.border-top {
+  border-top: 1rpx solid #F9CC45;
+}
+.boder-bottom {
+  border-bottom: 1rpx solid #F9CC45;
+}
+.boder-left {
+  border-left: 1rpx solid #F9CC45;
+}
+.boder-right {
+  border-right: 1rpx solid #F9CC45;
+}
+
+.r0 {
+  text-align: center;
+  border: 1rpx solid #F9CC45;
+  margin-left: -1rpx;
+  margin-top: -1rpx;
+}
+
+.r1 {
+  width: 710rpx;
+  line-height: 60rpx;
+}
+
+.r1c1 {
+  width: 190rpx;
+  text-align: center;
+}
+
+.r1c2 {
+  width: 330rpx;
+  text-align: center;
+}
+
+.r2 {
+  width: 710rpx;
+  padding: 16rpx 0rpx;
+}
+
+.r2-item {
+  width: 142rpx;
+}
+
+.r3 {
+  width: 710rpx;
+}
+
+.r3c1 {
+  width: 91rpx;
+  text-align: center;
+  line-height: 35rpx;
+  box-sizing: border-box;
+  padding: 0rpx 10rpx;
+}
+
+.r3c1-text-v {
+  writing-mode: vertical-lr;
+}
+
+.r3c2 {
+  width: 528rpx;
+  text-align: center;
+}
+
+.r3c2r1 {
+  margin: 16rpx 0rpx;
+  width: 176rpx;
+}
+
+.r3c2r1c2 {
+  margin: 16rpx 0rpx;
+  width: 182rpx;
+}
+
+.r3c2r2 {
+  width: 528rpx;
+  height: 110rpx;
+}

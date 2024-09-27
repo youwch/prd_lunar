@@ -1,2 +1,130 @@
 <!--pages/index/nongli.wxml-->
-<text>pages/index/nongli.wxml</text>
+<view class="coloum column-center">
+  <view class="text-center font-title-small color-text-subtitle">{{selectedDay.year}}年{{selectedDay.month}}月{{selectedDay.day}}日</view>
+  <view class="row row-center row-around">
+    <view class="arrow-left" />
+    <view>
+      <view class="text-center font-title-large color-func-red-normal">{{selectedDay.lunarMonth}}月{{selectedDay.lunarDay}}</view>
+      <view class="text-center font-text-sub color-text-subtitle">{{selectedDay.ganzhiYear}}年 {{selectedDay.ganzhiMonth}}月 {{selectedDay.ganzhiDay}}日 [ {{selectedDay.lunarYearshengxiao}}年 ] 周{{selectedDay.week}} 第{{selectedDay.weekTotal}}周</view>
+      <view class="text-center font-text-sub color-text-subtitle">{{selectedDay.yuexiang}}月 {{selectedDay.qizheng}}曜日</view>
+    </view>
+    <view class="arrow-right" />
+  </view>
+  <view class="row row-center yiji">
+    <view>
+      <view class="row row-center">
+        <view class="yi-title font-text-large color-func-red-normal">宜</view>
+        <view class="row yiji-content">
+          <view class="yiji-text font-text-large color-text-title" wx:for="{{selectedDay.yi}}" wx:key="id">
+            {{item}}
+          </view>
+        </view>
+      </view>
+      <view class="row row-center">
+        <view class="ji-title font-text-large color-text-title">忌</view>
+        <view class="row yiji-content">
+          <view class="yiji-text font-text-large color-text-subtitle" wx:for="{{selectedDay.ji}}" wx:key="id">
+            {{item}}
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="jiri font-title-small color-gold-normal">吉日查询</view>
+  </view>
+  <view class="content column colum-x-center font-text-large color-color-text-normal">
+    <view class="row row-center r1 border-top boder-bottom boder-left boder-right">
+      <view class="r1c1 boder-right">
+        <span class="font-text-large color-gold-normal">五行</span>
+        <span>{{" " + selectedDay.dayNayin}}</span>
+      </view>
+      <view class="r1c2 boder-right">
+        <span class="font-text-large color-gold-normal">冲煞</span>
+        <span> 冲{{selectedDay.dayChong}} 煞{{selectedDay.daySha}}</span>
+      </view>
+      <view class="r1c1">
+        <span class="font-text-large color-gold-normal">{{selectedDay.dayTianshenType}}</span>
+        <span>{{" " + selectedDay.dayTianshen}}</span>
+      </view>
+    </view>
+    <view class="r2 column colum-x-center boder-left boder-right boder-bottom">
+      <view class="font-text-large-bold color-gold-normal">诸神方位</view>
+      <view class="row row-center row-between">
+        <view class="r2-item column colum-x-center">
+          <view class="font-text-large color-gold-normal">财神</view>
+          <view>{{selectedDay.dayPositionCai}}</view>
+        </view>
+        <view class="r2-item column colum-x-center">
+          <view class="font-text-large color-gold-normal">喜神</view>
+          <view>{{selectedDay.dayPositionXi}}</view>
+        </view>
+        <view class="r2-item column colum-x-center">
+          <view class="font-text-large color-gold-normal">福神</view>
+          <view>{{selectedDay.dayPositionFu}}</view>
+        </view>
+        <view class="r2-item column colum-x-center">
+          <view class="font-text-large color-gold-normal">阳贵神</view>
+          <view>{{selectedDay.dayPositionYanggui}}</view>
+        </view>
+        <view class="r2-item column colum-x-center">
+          <view class="font-text-large color-gold-normal">阴贵神</view>
+          <view>{{selectedDay.dayPostionYingui}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="r2 column colum-x-center boder-left boder-right boder-bottom">
+      <view class="font-text-large-bold color-gold-normal">太岁方位</view>
+      <view class="row row-center row-between">
+        <view class="r2-item column colum-x-center">
+          <view class="font-text-large color-gold-normal">本年</view>
+          <view>{{selectedDay.yearTaisui}}</view>
+        </view>
+        <view class="r2-item column colum-x-center">
+          <view class="font-text-large color-gold-normal">本月</view>
+          <view>{{selectedDay.monthTaisui}}</view>
+        </view>
+        <view class="r2-item column colum-x-center">
+          <view class="font-text-large color-gold-normal">今日</view>
+          <view>{{selectedDay.dayTaisui}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="r3 row row-center boder-left boder-right boder-bottom">
+      <view class="r3c1 row row-center">
+        <span class="r3c1-text-v font-text-large color-gold-normal">建除十二神</span>
+        <span class="r3c1-text-v">{{selectedDay.dayZhixing}}</span>
+      </view>
+      <view class="r3c2 column boder-left boder-right">
+        <view class="row boder-bottom">
+          <view class="r3c2r1 column">
+            <view class="r3c2-title font-text-large color-gold-normal">吉神宜趋</view>
+            <view>
+              <span class="yiji-text" wx:for="{{selectedDay.dayJishen}}">{{item}}</span>
+            </view>
+          </view>
+          <view class="column colum-x-center boder-left boder-right">
+            <view class="r3c2r1c2">
+              <view class="font-text-large color-gold-normal">今日胎神</view>
+              <view>
+                <span class="yiji-text" wx:for="{{selectedDay.dayTaishen}}">{{item}}</span>
+              </view>
+            </view>
+          </view>
+          <view class="r3c2r1 column colum-x-center">
+            <view class="font-text-large color-gold-normal">凶神宜忌</view>
+            <view>
+              <span class="yiji-text" wx:for="{{selectedDay.dayXiongshen}}">{{item}}</span>
+            </view>
+          </view>
+        </view>
+        <view class="r3c2r2 column colum-x-center column-y-center">
+          <span class="font-text-large color-gold-normal">彭祖百忌</span>
+          <span>{{selectedDay.dayPengzugan}} {{selectedDay.dayPengzuzhi}}</span>
+        </view>
+      </view>
+      <view class="r3c1 row row-center">
+        <span class="r3c1-text-v font-text-large color-gold-normal">二十八星宿</span>
+        <span class="r3c1-text-v">{{selectedDay.dayXingxiu}}</span>
+      </view>
+    </view>
+  </view>
+</view>
