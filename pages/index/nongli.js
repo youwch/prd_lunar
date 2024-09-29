@@ -1,5 +1,5 @@
 // pages/index/nongli.js
-const {Solar, SolarWeek, Lunar} = require('lunar-javascript')
+const {Solar, SolarWeek} = require('lunar-javascript')
 
 const { CONFIG_firstDayOfWeek, CONFIG_ganzhiYear, CONFIG_ganzhiMonth, CONFIG_zishi, CONFIG_sect} = require('../../utils/config')
 
@@ -9,7 +9,12 @@ Page({
    * 页面的初始数据
    */
   data: {
-    selectedDay: null
+    selectedDay: null,
+    selectedTimes: [],
+    selectedTime: {},  // 选中的时间
+    nowTime: {},  // 当前时间
+    timenow: "", // 用于实时显示
+    showTaiyiGeyao: false
   },
 
   /**
@@ -27,10 +32,64 @@ Page({
       solarDay = Solar.fromYmd(year, month, day)
     }
 
+    this.setDay(solarDay)
+    
+    // 实时更新时间信息
+    this.updateNowtime()
+  },
+
+  setDay(solarDay) {
     let dayInfo = this.getLunarDayInfo(solarDay)
+    let timesInfo = this.getLunarTimesInfo(solarDay)
     this.setData({
-      selectedDay: dayInfo
+      selectedDay: dayInfo,
+      selectedTimes: timesInfo
     })
+
+    // 获取当前时辰
+    let lunarDay = solarDay.getLunar()
+    let shichen = lunarDay.getTime()
+    let timeInfo = this.getLunarTimeInfo(shichen)
+    this.setData({
+      selectedTime: timeInfo
+    })
+  },
+
+  // 切换上一天
+  preDay() {
+    let year = this.data.selectedDay.year
+    let month = this.data.selectedDay.month
+    let day = this.data.selectedDay.day
+    let thisDay = Solar.fromYmd(year, month, day)
+    let preDay = thisDay.next(-1)
+    this.setDay(preDay)
+  },
+
+  // 切换下一天
+  nextDay() {
+    let year = this.data.selectedDay.year
+    let month = this.data.selectedDay.month
+    let day = this.data.selectedDay.day
+    let thisDay = Solar.fromYmd(year, month, day)
+    let nextDay = thisDay.next(1)
+    this.setDay(nextDay)
+  },
+
+  // 间隔1s更新时辰处的时间
+  updateNowtime() {
+    let that = this
+    setInterval( function() {
+      let t = new Date()
+      let tt = t.toLocaleTimeString('chinese', { hour12: false })  // 用于实时显示
+      let solarDay = Solar.fromDate(t)
+      let lunarDay = solarDay.getLunar()
+      let shichen = lunarDay.getTime()
+      let timeInfo = that.getLunarTimeInfo(shichen)
+      that.setData({
+        timenow: tt,
+        nowTime: timeInfo
+      })
+    }, 1000)
   },
 
   // 根据阴历日期获取相关数据
@@ -56,6 +115,11 @@ Page({
     // 月相 七政
     day.yuexiang = lunar.getYueXiang()
     day.qizheng = lunar.getZheng()
+    // 物候
+    day.wuhou = lunar.getHou()
+    day.hou = lunar.getWuHou()
+    // 六曜
+    day.liuyao = lunar.getLiuYao()
     
     // 干支年
     if(CONFIG_ganzhiYear === 0) {
@@ -105,6 +169,8 @@ Page({
     day.daySha = lunar.getDaySha()
     // 纳音五行
     day.dayNayin = lunar.getDayNaYin()
+    day.monthNayin = lunar.getMonthNaYin()
+    day.yearNayin = lunar.getYearNaYin()
     // 值星
     day.dayZhixing = lunar.getZhiXing()
     // 吉神方位 诸神方位
@@ -130,9 +196,87 @@ Page({
     day.dayTaisui = `${lunar.getDayPositionTaiSuiDesc()}(${lunar.getDayPositionTaiSui()})`
     day.monthTaisui = `${lunar.getMonthPositionTaiSuiDesc()}(${lunar.getMonthPositionTaiSui()})`
     day.yearTaisui = `${lunar.getYearPositionTaiSuiDesc()}(${lunar.getYearPositionTaiSui()})`
-
+    // 九星
+    let jiuxing = lunar.getDayNineStar()
+    day.jiuxing = jiuxing.toString()
+    day.jiuxingTaiyi = jiuxing.getNameInTaiYi()
+    day.jiuxingTaiyiJixiong = jiuxing.getTypeInTaiYi()
+    day.jiuxingTaiyiGeyao = jiuxing.getSongInTaiYi()
+    day.jiuxingQimen = jiuxing.getNameInQiMen()
+    day.jiuxingQimenJixiong = jiuxing.getLuckInQiMen()
+    day.jiuxingQimenYinyang = jiuxing.getYinYangInQiMen()
+    day.jiuxingQimenBamen = jiuxing.getBaMenInQiMen()
+    day.jiuxingXuankong = jiuxing.getNameInXuanKong()
+    day.jiuxingXuankongJixiong = jiuxing.getLuckInXuanKong()
 
     return day
+  },
+
+  // 获取一天的时辰信息
+  getLunarTimeInfo(lunarTime) {
+    let t_ = this.newLunarTime()
+    t_.ganzhi = lunarTime.getGanZhi()
+    t_.minMin = lunarTime.getMinHm()
+    t_.maxMin = lunarTime.getMaxHm()
+    t_.yi = lunarTime.getYi()
+    for(let item of t_.yi) {
+      t_.yiString += " " + item
+    }
+    t_.yiString = t_.yiString.slice(1)
+    t_.ji = lunarTime.getJi()
+    for(let item of t_.ji) {
+      t_.jiString += " " + item
+    }
+    t_.jiString = t_.jiString.slice(1)
+    t_.tianshen = lunarTime.getTianShen()
+    t_.tianshenType = lunarTime.getTianShenType()
+    t_.tianshenJixiong = lunarTime.getTianShenLuck()
+    t_.wuxing = lunarTime.getNaYin()
+    t_.sha = lunarTime.getSha()
+    t_.chong = lunarTime.getChongDesc()
+    // 时辰九星
+    t_.jiuxing = lunarTime.getNineStar().toString()
+    // 吉神方位
+    t_.timePositionXi = `${lunarTime.getPositionXiDesc()}(${lunarTime.getPositionXi()})`
+    t_.timePositionYanggui = `${lunarTime.getPositionYangGuiDesc()}(${lunarTime.getPositionYangGui()})`
+    t_.timePostionYingui = `${lunarTime.getPositionYinGuiDesc()}(${lunarTime.getPositionYinGui()})`
+    t_.timePositionFu = `${lunarTime.getPositionFuDesc()}(${lunarTime.getPositionFu()})`
+    t_.timePositionCai = `${lunarTime.getPositionCaiDesc()}(${lunarTime.getPositionCai()})`
+
+    return t_
+  },
+
+  // 获取当天各时辰信息
+  getLunarTimesInfo(solarDay) {
+    let times = []
+    let lunar = solarDay.getLunar(solarDay)
+    const times_ = lunar.getTimes()
+    for(let i=0;i<times_.length;i++) {
+      let t = times_[i]
+      let t_ = this.getLunarTimeInfo(t)
+      times.push(t_)
+    }
+
+    return times
+  },
+
+  changeTime(e) {
+    let timeInfo = e.currentTarget.dataset.item
+    this.setData({
+      selectedTime: timeInfo
+    })
+  },
+
+  showTaiyiGeyao() {
+    this.setData({
+      showTaiyiGeyao: true
+    })
+  },
+
+  closeTaiyiGeyao() {
+    this.setData({
+      showTaiyiGeyao: false
+    })
   },
 
   // 新建一个天对象
@@ -157,6 +301,9 @@ Page({
       // 月相 七政
       yuexiang: "",
       qizheng: "",
+      // 物候
+      wuhou: "",
+      hou: "",
 
       // 宜忌
       yi: [], // 宜
@@ -167,6 +314,9 @@ Page({
       dayChong: "", // 日冲
       daySha: "", // 日煞
       dayNayin: "",  // 纳音五行
+      monthNayin: "",
+      yearNayin: "",
+      liuyao: "",  // 六曜
       dayZhixing: "",  // 值星 值神
       // 吉神方位
       dayPositionXi: "",
@@ -191,6 +341,48 @@ Page({
       dayTaisui: "",
       yearTaisui: "",
       monthTaisui: "",
+      // 九星
+      jiuxing: "",
+      jiuxingTaiyi: "",
+      jiuxingTaiyiJixiong: "",
+      jiuxingTaiyiGeyao: "",
+      jiuxingQimen: "",
+      jiuxingQimenJixiong: "",
+      jiuxingQimenYinyang: "",
+      jiuxingQimenBamen: "",
+      jiuxingXuankong: "",
+      jiuxingXuankongJixiong: ""
+    }
+  },
+
+  newLunarTime() {
+    return {
+      // 时辰基本信息
+      minMin: "",
+      maxMin: "",
+      ganzhi: "",
+      // 时辰宜忌
+      yi: [],
+      yiString: "",
+      ji: [],
+      jiString: "",
+      // 时辰天神
+      tianshen: "",
+      tianshenType: "",
+      tianshenJixiong: "",
+      // 时辰五行
+      wuxing: "",
+      // 时辰冲煞
+      sha: "",
+      chong: "",
+      // 时辰九星
+      jiuxing: "",
+      // 吉神方位
+      timePositionXi: "",
+      timePositionYanggui: "",
+      timePostionYingui: "",
+      timePositionFu: "",
+      timePositionCai: "",
     }
   },
 })

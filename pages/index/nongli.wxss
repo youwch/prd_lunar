@@ -67,6 +67,7 @@
 .yiji-text {
   display: inline-block;
   height: 36rpx;
+  line-height: 36rpx;
   box-sizing: border-box;
   padding: 4rpx 8rpx;
 }
@@ -130,17 +131,32 @@
   text-align: center;
 }
 
-.r2 {
+.heigth150 {
+  height: 150rpx;
+}
+
+.panding20 {
+  padding: 20rpx 0rpx;
+}
+
+.panding-all-20 {
+  padding: 20rpx 20rpx;
+}
+
+.width710 {
   width: 710rpx;
-  padding: 16rpx 0rpx;
+}
+
+.width650 {
+  width: 650rpx;
+}
+
+.r2c1 {
+  width: 355rpx;
 }
 
 .r2-item {
-  width: 142rpx;
-}
-
-.r3 {
-  width: 710rpx;
+  width: 118rpx;
 }
 
 .r3c1 {
@@ -173,4 +189,102 @@
 .r3c2r2 {
   width: 528rpx;
   height: 110rpx;
+}
+
+.height110 {
+  height: 110rpx;
+}
+
+.height80 {
+  height: 80rpx;
+}
+
+.height160 {
+  height: 160rpx;
+}
+
+.sup {
+  vertical-align: super;
+  font-size: 18rpx;
+}
+
+.select-bg {
+  position: absolute;
+  left: 0rpx;
+  top: 0rpx;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(253, 239, 244, 0.35);
+  backdrop-filter: blur(4rpx);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 900;
+}
+
+.geyao {
+  width: 550rpx;
+  box-sizing: border-box;
+  padding: 50rpx 30rpx;
+  background-color: #ffffff;
+  box-shadow: 4rpx 4rpx 10rpx rgba(0, 0, 0, 0.1),-4rpx -4rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+.geyao-date {
+  margin-top: 10rpx;
+  margin-bottom: 20rpx;
+}
+
+.geyao-content {
+  text-align: center;
+  word-wrap: break-word;
+  word-break: keep-all;
+}
+
+.jiuxing {
+  margin-bottom: 20rpx;
+}
+
+.shichen-title {
+  margin-bottom: 10rpx;
+}
+
+.shi {
+  height: 160rpx;
+  width: 40rpx;
+  line-height: 40rpx;
+  border-radius: 20rpx;
+  writing-mode: vertical-lr;
+  text-align: center;
+}
+
+.shi-now {
+  border: 1rpx solid #F7BA1E;
+}
+
+.shi-select {
+  border-radius: 20rpx;
+  background-color: #F7BA1E;
+  color: white;
+}
+
+.yi-content-time {
+  margin-left: 10rpx;
+  margin-top: 6rp;
+  margin-bottom: 6rpx;
+  border-radius: 10rpx;
+  background-color: #FFECE8;
+  color: #F53F3F;
+  line-height: 28rpx;
+}
+
+.ji-content-time {
+  margin-left: 10rpx;
+  margin-top: 6rp;
+  margin-bottom: 6rpx;
+  border-radius: 10rpx;
+  background-color: #F2F3F5;
+  color: #1D2129;
+  line-height: 28rpx;
 }

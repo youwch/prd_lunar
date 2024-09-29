@@ -1,10 +1,8 @@
 const { Solar } = require('lunar-javascript')
 
 // 日历选择时对应的全局起始和终止阳历日期 阴历应据此进行计算
-const _TOTAL_START_DATE = Solar.fromYmd(1920, 1, 1)
-const _TOTAL_END_DATE = Solar.fromYmd(2124, 12, 31)
-const _TOTAL_START_DATE_LUNAR = _TOTAL_START_DATE.getLunar()
-const _TOTAL_END_DATE_LUNAR = _TOTAL_END_DATE.getLunar()
+const _TOTAL_START_DATE = "1920-01-01"
+const _TOTAL_END_DATE = "2124-12-31"
 
 const _LUNAR_MONTH = ["正月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "冬月", "腊月", "闰正月", "闰二月", "闰三月", "闰四月", "闰五月", "闰六月", "闰七月", "闰八月", "闰九月", "闰十月", "闰冬月", "闰腊月"]
 const _LUNAR_DAY = ["初一", "初二", "初三", "初四", "初五", "初六", "初七", "初八", "初九", "初十", "十一", "十二", "十三", "十四", "十五", "十六", "十七", "十八", "十九", "二十", "廿一", "廿二", "廿三", "廿四", "廿五", "廿六", "廿七", "廿八", "廿九", "三十"]
@@ -39,8 +37,6 @@ module.exports = {
   // 日历选择时对应的全局起始和终止阳历日期 阴历应据此进行计算
   TOTAL_START_DATE: _TOTAL_START_DATE,
   TOTAL_END_DATE: _TOTAL_END_DATE,
-  TOTAL_START_DATE_LUNAR: _TOTAL_START_DATE_LUNAR,
-  TOTAL_END_DATE_LUNAR: _TOTAL_END_DATE_LUNAR,
 
   LUNAR_MONTH: _LUNAR_MONTH,
   LUNAR_DAY: _LUNAR_DAY,

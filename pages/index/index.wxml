@@ -100,8 +100,28 @@
   </view>
 </view>
 
+<moni_xin_calendar_picker
+  show="{{showSelectDay}}"
+  currentYearType="{{currentYearType}}"
+  currentSelectedSolarYear="{{currentSelectedSolarYear}}"
+  currentSelectedSolarMonth="{{currentSelectedSolarMonth}}"
+  currentSelectedSolarDay="{{currentSelectedSolarDay}}"
+  currentSelectedLunarYear="{{currentSelectedLunarYear}}"
+  currentSelectedLunarMonth="{{currentSelectedLunarMonth}}"
+  currentSelectedLunarDay="{{currentSelectedLunarDay}}"
+  startDate="{{total_start_date}}"
+  endDate="{{total_end_date}}"
+  CONFIG_firstDayOfWeek="{{CONFIG_firstDayOfWeek}}"
+  CONFIG_ganzhiYear="{{CONFIG_ganzhiYear}}"
+  CONFIG_ganzhiMonth="{{CONFIG_ganzhiMonth}}"
+  CONFIG_zishi="{{CONFIG_zishi}}"
+  CONFIG_sect="{{CONFIG_sect}}"
+  swiperStyle="{{swiperStyle}}"
+  bindsend="recieveSelectDate"
+/>
+
 <!-- 日期选择 -->
-<view class="select-bg" wx:if="{{showSelectDay}}">
+<!-- <view class="select-bg" wx:if="{{showSelectDay}}">
   <view class="select-day column colum-x-center">
     <view class="row row-around font-text-large select-day-bt">
       <view class="selected-year-solar {{currentYearType ? 'selected-year-type': 'unselected-year-type'}}" bind:tap="toggleSolarYearType">公历</view>
@@ -125,7 +145,7 @@
       <view class="select-day-bt-right font-title-small-bold color-func-red-normal" bind:tap="comfirmSelect">确定</view>
     </view>
   </view>
-</view>
+</view> -->
 
 <!-- 放假安排 -->
 <view class="select-bg" wx:if="{{showSelectHoliday}}">

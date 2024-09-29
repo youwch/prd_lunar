@@ -1,4 +1,5 @@
 {
   "usingComponents": {
+    "moni_xin_calendar_picker": "/components/calendar-picker/calendar-picker"
   }
 }

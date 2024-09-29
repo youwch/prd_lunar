@@ -1,15 +1,18 @@
 // index.js
 const {Solar, SolarWeek, SolarMonth, SolarYear, HolidayUtil, LunarMonth, Lunar, LunarYear} = require('lunar-javascript')
 
-const { CONFIG_firstDayOfWeek, CONFIG_sect, CONFIG_ganzhiYear, CONFIG_ganzhiMonth, CONFIG_zishi, TOTAL_START_DATE, TOTAL_END_DATE, TOTAL_START_DATE_LUNAR, TOTAL_END_DATE_LUNAR, LUNAR_MONTH, LUNAR_DAY } = require('../../utils/config')
+const { CONFIG_firstDayOfWeek, CONFIG_sect, CONFIG_ganzhiYear, CONFIG_ganzhiMonth, CONFIG_zishi, TOTAL_START_DATE, TOTAL_END_DATE, LUNAR_MONTH, LUNAR_DAY } = require('../../utils/config')
+
+let start_date = new Date(TOTAL_START_DATE)
+let end_date = new Date(TOTAL_END_DATE)
+const _TOTAL_START_DATE = Solar.fromDate(start_date)
+const _TOTAL_END_DATE = Solar.fromDate(end_date)
+const _TOTAL_START_DATE_LUNAR = _TOTAL_START_DATE.getLunar()
+const _TOTAL_END_DATE_LUNAR = _TOTAL_END_DATE.getLunar()
 
 var NOW_DAY // 存储阳历天对象 用于计算 今天
 var SELECT_DAY // 存储阳历天对象 用于计算 选择的一天
 var TEMP_DAY // 存储阳历天对象 用于计算 日历弹框中临时选择的一天
-
-// 宜忌列表 只是选取部分 日常关心用到的 也参考其他产品
-const YI_JI = [""]
-
 
 Page({
   data: {
@@ -55,16 +58,40 @@ Page({
     showSelectYiJi: false,  // 是否显示吉日选择
     yijiType: 0, // 0是不显示 1是宜 -1是忌
     yijiName: "", // 宜忌的名称
+
+    total_start_date: "",
+    total_end_date: "",
+    CONFIG_firstDayOfWeek: CONFIG_firstDayOfWeek,
+    CONFIG_ganzhiYear: CONFIG_ganzhiYear,
+    CONFIG_ganzhiMonth: CONFIG_ganzhiMonth,
+    CONFIG_zishi: CONFIG_zishi,
+    CONFIG_sect: CONFIG_zishi,
   },
 
   onLoad() {
+    this.setStartYear()
     this.setData({
-      weekHeader: this.setWeekHeader(CONFIG_firstDayOfWeek)
+      weekHeader: this.setWeekHeader(CONFIG_firstDayOfWeek),
+      
+      CONFIG_firstDayOfWeek: 1,
+      CONFIG_ganzhiYear: 1,
+      CONFIG_ganzhiMonth: 0,
+      CONFIG_zishi: 0,
+      CONFIG_sect: 0,
     })
     this.today()
     this.setSolarYearsToSelect()
     this.setLunarYearsToSelect()
     this.setHolidays(new Date().getFullYear())
+  },
+
+  setStartYear() {
+    let startYear = TOTAL_START_DATE
+    let endYear = TOTAL_END_DATE
+    this.setData({
+      total_start_date: startYear,
+      total_end_date: endYear,
+    })
   },
 
   setWeekHeader(firstDayOfWeek) {
@@ -259,16 +286,16 @@ Page({
     let currentMonth = SolarMonth.fromYm(SELECT_DAY.getYear(), SELECT_DAY.getMonth())
     // 需在此判断 是否超出全局
     if(direction > 0) {
-      if(currentMonth.getYear() === TOTAL_START_DATE.getYear() && currentMonth.getMonth() === TOTAL_START_DATE.getMonth()) {
-        selectedDay = TOTAL_END_DATE
+      if(currentMonth.getYear() === _TOTAL_START_DATE.getYear() && currentMonth.getMonth() === _TOTAL_START_DATE.getMonth()) {
+        selectedDay = _TOTAL_END_DATE
       } else {
         let preMonth
         preMonth = currentMonth.next(-1)
         selectedDay = Solar.fromYmd(preMonth.getYear(), preMonth.getMonth(), 1)
       }
     } else if(direction < 0) {
-      if(currentMonth.getYear() === TOTAL_END_DATE.getYear() && currentMonth.getMonth() === TOTAL_END_DATE.getMonth()) {
-        selectedDay = TOTAL_START_DATE
+      if(currentMonth.getYear() === _TOTAL_END_DATE.getYear() && currentMonth.getMonth() === _TOTAL_END_DATE.getMonth()) {
+        selectedDay = _TOTAL_START_DATE
       } else {
         let preMonth = currentMonth.next(1)
         selectedDay = Solar.fromYmd(preMonth.getYear(), preMonth.getMonth(), 1)
@@ -311,7 +338,7 @@ Page({
     let day = e.currentTarget.dataset.item
     if(SELECT_DAY.getMonth() !== day.month) {
       // 需加入超出全局第一个月和全局最后一个月天的选择 只选择 不翻页
-      if((day.year <= TOTAL_START_DATE.getYear() && day.month === 1) || day.year >= TOTAL_END_DATE.getYear() && day.month === 12) {
+      if((day.year <= _TOTAL_START_DATE.getYear() && day.month === 1) || day.year >= _TOTAL_END_DATE.getYear() && day.month === 12) {
         SELECT_DAY = Solar.fromYmd(day.year, day.month, day.day)
         this.setData({
           selectedDay: day
@@ -456,14 +483,14 @@ Page({
     // 需+-1
     let preMonth
     let nextMonth
-    if(day.year === TOTAL_START_DATE.getYear() && day.month === TOTAL_START_DATE.getMonth()) {
+    if(day.year === _TOTAL_START_DATE.getYear() && day.month === _TOTAL_START_DATE.getMonth()) {
       // 最初一个月 
-      preMonth = SolarMonth.fromYm(TOTAL_END_DATE.getYear(), TOTAL_END_DATE.getMonth())
+      preMonth = SolarMonth.fromYm(_TOTAL_END_DATE.getYear(), _TOTAL_END_DATE.getMonth())
       nextMonth = month.next(1)
-    } else if(day.year === TOTAL_END_DATE.getYear() && day.month === TOTAL_END_DATE.getMonth()) {
+    } else if(day.year === _TOTAL_END_DATE.getYear() && day.month === _TOTAL_END_DATE.getMonth()) {
       // 最后一个月
       preMonth = month.next(-1)
-      nextMonth = SolarMonth.fromYm(TOTAL_START_DATE.getYear(), TOTAL_START_DATE.getMonth())
+      nextMonth = SolarMonth.fromYm(_TOTAL_START_DATE.getYear(), _TOTAL_START_DATE.getMonth())
     } else {
       // 有效区间
       preMonth = month.next(-1)
@@ -513,6 +540,11 @@ Page({
       showSelectDay: false,
       currentYearType: true
     })
+  },
+
+  // 接受组件数据
+  recieveSelectDate(e) {
+    console.log(e)
   },
 
   // tab切换阳历
@@ -582,7 +614,7 @@ Page({
   // 根据全局起始和终止日期 获取开始和结束年份 阳历
   setSolarYearsToSelect() {
     let years = []
-    for(let i=TOTAL_START_DATE.getYear();i<TOTAL_END_DATE.getYear()+1;i++) {
+    for(let i=_TOTAL_START_DATE.getYear();i<_TOTAL_END_DATE.getYear()+1;i++) {
       years.push(i)
     }
     this.setData({
@@ -593,7 +625,7 @@ Page({
   // 根据全局起始和终止日期 获取开始和结束年份 阴历
   setLunarYearsToSelect() {
     let years = []
-    for(let i=TOTAL_START_DATE_LUNAR.getYear();i<TOTAL_END_DATE_LUNAR.getYear()+1;i++) {
+    for(let i=_TOTAL_START_DATE_LUNAR.getYear();i<_TOTAL_END_DATE_LUNAR.getYear()+1;i++) {
       let y = this.numToChinese(i)
       years.push(y)
     }
@@ -620,8 +652,8 @@ Page({
     let months = []
     let year = LunarYear.fromYear(day.getYear())
     let months_ = year.getMonthsInYear()
-    if(day.getYear() === TOTAL_START_DATE_LUNAR.getYear()) {
-      let start_month = TOTAL_START_DATE_LUNAR.getMonth()
+    if(day.getYear() === _TOTAL_START_DATE_LUNAR.getYear()) {
+      let start_month = _TOTAL_START_DATE_LUNAR.getMonth()
       for(let i=months_.length-1;i>=0;i--) {
         let month_ = months_[i].getMonth()
         let month__ = Math.abs(month_)
@@ -636,8 +668,8 @@ Page({
         }
       }
       months.reverse()
-    } else if(day.getYear() === TOTAL_END_DATE_LUNAR.getYear()) {
-      let end_month = TOTAL_END_DATE_LUNAR.getMonth()
+    } else if(day.getYear() === _TOTAL_END_DATE_LUNAR.getYear()) {
+      let end_month = _TOTAL_END_DATE_LUNAR.getMonth()
       for(let i=0;i<months_.length;i++) {
         let month_ = months_[i].getMonth()
         let month__ = Math.abs(month_)
@@ -689,8 +721,8 @@ Page({
     let days = []
     let month = LunarMonth.fromYm(day.getYear(), day.getMonth())
     let count = month.getDayCount()
-    if(day.getYear() === TOTAL_START_DATE_LUNAR.getYear()) {
-      let start_day = TOTAL_START_DATE_LUNAR.getDay()
+    if(day.getYear() === _TOTAL_START_DATE_LUNAR.getYear()) {
+      let start_day = _TOTAL_START_DATE_LUNAR.getDay()
       for(let i=count-1;i>=0; i--) {
         days.push(LUNAR_DAY[i])
         if(i === start_day) {
@@ -698,8 +730,8 @@ Page({
         }
       }
       days.reverse()
-    } else if(day.getYear() === TOTAL_END_DATE_LUNAR.getYear()) {
-      let end_day = TOTAL_START_DATE_LUNAR.getDay()
+    } else if(day.getYear() === _TOTAL_END_DATE_LUNAR.getYear()) {
+      let end_day = _TOTAL_START_DATE_LUNAR.getDay()
       for(let i=0;i<count; i++) {
         days.push(LUNAR_DAY[i])
         if(i === end_day) {

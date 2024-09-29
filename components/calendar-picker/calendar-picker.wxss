@@ -1,0 +1,136 @@
+/* components/calendar-picker/calendar-picker.wxss */
+.column {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  align-items: center;
+}
+
+.row {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  justify-content: space-around;
+}
+
+.font-text-large {
+  font-size: 28rpx;
+  font-weight: normal;
+}
+
+.font-text-small {
+  font-size: 26rpx;
+  font-weight: normal;
+  line-height: 26rpx;
+}
+
+.font-title-small-bold {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.color-text-subtitle {
+  color: #4E5969;
+}
+
+.color-text-normal {
+  color: #86909C;
+}
+
+.color-func-red-normal {
+  color: #F53F3F;
+}
+
+.select-bg {
+  position: absolute;
+  left: 0rpx;
+  top: -120rpx;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(253, 239, 244, 0.35);
+  backdrop-filter: blur(4rpx);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 900;
+}
+
+.select-day {
+  width: 690rpx;
+  box-sizing: border-box;
+  padding: 30rpx 0rpx;
+  background-color: #ffffff;
+  box-shadow: 4rpx 4rpx 10rpx rgba(0, 0, 0, 0.1),-4rpx -4rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+.select-day-bt {
+  margin-bottom: 30rpx;
+  width: 320rpx;
+}
+
+.selected-year-solar {
+  border-radius: 8rpx 0rpx 0rpx 8rpx;
+  border: 1rpx solid #CB2634;
+}
+
+.selected-year-lunar {
+  border-radius: 0rpx 8rpx 8rpx 0rpx;
+  border-top: 1rpx solid #CB2634;
+  border-bottom: 1rpx solid #CB2634;
+  border-right: 1rpx solid #CB2634;
+}
+
+.selected-year-type {
+  background-color: #FFECE8;
+  color: #F53F3F;
+  width: 160rpx;
+  height: 48rpx;
+  line-height: 48rpx;
+  text-align: center;
+}
+
+.unselected-year-type {
+  background-color: #ffffff;
+  color: #86909C;
+  width: 160rpx;
+  height: 48rpx;
+  line-height: 48rpx;
+  text-align: center;
+}
+
+.select-day-bt-group {
+  margin-top: 30rpx;
+  width: 690rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  text-align: center;
+}
+
+.select-day-bt-left {
+  width: 345rpx;
+  border-right: 1rpx solid #E5E6EB;
+}
+
+.select-day-bt-left:active {
+  opacity: 0.5;
+  transition: 0.2s;
+}
+
+.select-day-bt-right {
+  width: 345rpx;
+  border-left: 1rpx solid #E5E6EB;
+}
+
+.select-day-bt-right:active {
+  opacity: 0.5;
+  transition: 0.2s;
+}
+
+.date-tips-up {
+  margin-bottom: 10rpx;
+}
+
+.date-tips-down {
+  margin-bottom: 30rpx;
+}
