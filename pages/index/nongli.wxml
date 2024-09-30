@@ -1,6 +1,9 @@
 <!--pages/index/nongli.wxml-->
 <view class="coloum column-center">
-  <view class="text-center font-title-small color-text-subtitle">{{selectedDay.year}}年{{selectedDay.month}}月{{selectedDay.day}}日</view>
+  <view class="header row row-x-center row-center">
+    <view class="text-center font-title-small color-text-subtitle">{{selectedDay.year}}年{{selectedDay.month}}月{{selectedDay.day}}日</view>
+    <view class="trangle trangle_" bind:tap="showSelectDate" />
+  </view>
   <view class="row row-center row-around">
     <view class="arrow-left" bind:tap="preDay" />
     <view>
@@ -31,7 +34,7 @@
         </view>
       </view>
     </view>
-    <view class="jiri font-title-small color-gold-normal">吉日查询</view>
+    <view class="jiri font-title-small color-gold-normal" bind:tap="toZeji">吉日查询</view>
   </view>
 
   <!-- 今日信息 -->
@@ -270,3 +273,11 @@
     <p class="geyao-content">{{selectedDay.jiuxingTaiyiGeyao}}</p>
   </view>
 </view>
+
+<!-- 选择日期-->
+<moni_xin_calendar_picker
+  show="{{showSelectDay}}"
+  currentYearType="{{1}}"
+  selectedDay="{{selectedDay}}"
+  bindsend="recieveSelectDate"
+/>

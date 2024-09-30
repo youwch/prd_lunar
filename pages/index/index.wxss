@@ -204,7 +204,7 @@
 }
 
 .select-bg {
-  position: absolute;
+  position: fixed;
   left: 0rpx;
   top: -120rpx;
   width: 100%;

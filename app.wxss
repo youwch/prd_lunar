@@ -37,6 +37,10 @@ page {
   align-items: center;
 }
 
+.row-x-center {
+  justify-content: center;
+}
+
 .column-between {
   justify-content: space-between;
 }
@@ -50,7 +54,7 @@ page {
 }
 
 .trangle {
-  margin-top: 8rpx;
+  margin-top: 10rpx;
   margin-left: 8rpx;
   width: 0rpx;
   height: 0rpx;

@@ -14,7 +14,8 @@ Page({
     selectedTime: {},  // 选中的时间
     nowTime: {},  // 当前时间
     timenow: "", // 用于实时显示
-    showTaiyiGeyao: false
+    showTaiyiGeyao: false,  // 用于显示太乙歌诀
+    showSelectDay: false, // 用于显示选择日期
   },
 
   /**
@@ -79,9 +80,11 @@ Page({
   updateNowtime() {
     let that = this
     setInterval( function() {
-      let t = new Date()
-      let tt = t.toLocaleTimeString('chinese', { hour12: false })  // 用于实时显示
-      let solarDay = Solar.fromDate(t)
+      let now = new Date()
+      // let now = t.toLocaleTimeString('chinese', { hour12: false })  // 用于实时显示
+      let tt = `${now.getHours()}:${now.getMinutes()}:${now.getSeconds()}`
+
+      let solarDay = Solar.fromDate(now)
       let lunarDay = solarDay.getLunar()
       let shichen = lunarDay.getTime()
       let timeInfo = that.getLunarTimeInfo(shichen)
@@ -90,6 +93,25 @@ Page({
         nowTime: timeInfo
       })
     }, 1000)
+  },
+
+  // 是否显示日期选择
+  showSelectDate() {
+    // 先根据选中的天获取列表相关信息
+    // 显示弹框根据选中的日期确定
+    this.setData({
+      showSelectDay: true,
+    })
+  },
+
+  // 接受组件数据
+  recieveSelectDate(e) {
+    let selectedDay = e.detail
+    let year = selectedDay.year
+    let month = selectedDay.month
+    let day = selectedDay.day
+    let solarDay = Solar.fromYmd(year, month, day)
+    this.setDay(solarDay)
   },
 
   // 根据阴历日期获取相关数据
@@ -260,6 +282,7 @@ Page({
     return times
   },
 
+  // 切换时辰
   changeTime(e) {
     let timeInfo = e.currentTarget.dataset.item
     this.setData({
@@ -267,6 +290,7 @@ Page({
     })
   },
 
+  // 展示太乙歌诀框
   showTaiyiGeyao() {
     this.setData({
       showTaiyiGeyao: true
@@ -276,6 +300,14 @@ Page({
   closeTaiyiGeyao() {
     this.setData({
       showTaiyiGeyao: false
+    })
+  },
+
+  // 转到择吉的页面
+  toZeji() {
+    let url = `/pages/index/zeji?year=${this.data.selectedDay.year}&month=${this.data.selectedDay.month}&day=${this.data.selectedDay.day}`
+    wx.navigateTo({
+      url: url,
     })
   },
 

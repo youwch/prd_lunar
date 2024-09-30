@@ -1,14 +1,12 @@
 // index.js
 const {Solar, SolarWeek, SolarMonth, SolarYear, HolidayUtil, LunarMonth, Lunar, LunarYear} = require('lunar-javascript')
 
-const { CONFIG_firstDayOfWeek, CONFIG_sect, CONFIG_ganzhiYear, CONFIG_ganzhiMonth, CONFIG_zishi, TOTAL_START_DATE, TOTAL_END_DATE, LUNAR_MONTH, LUNAR_DAY } = require('../../utils/config')
+const { CONFIG_firstDayOfWeek, CONFIG_sect, CONFIG_ganzhiYear, CONFIG_ganzhiMonth, CONFIG_zishi, TOTAL_START_DATE, TOTAL_END_DATE } = require('../../utils/config')
 
 let start_date = new Date(TOTAL_START_DATE)
 let end_date = new Date(TOTAL_END_DATE)
 const _TOTAL_START_DATE = Solar.fromDate(start_date)
 const _TOTAL_END_DATE = Solar.fromDate(end_date)
-const _TOTAL_START_DATE_LUNAR = _TOTAL_START_DATE.getLunar()
-const _TOTAL_END_DATE_LUNAR = _TOTAL_END_DATE.getLunar()
 
 var NOW_DAY // 存储阳历天对象 用于计算 今天
 var SELECT_DAY // 存储阳历天对象 用于计算 选择的一天
@@ -30,18 +28,6 @@ Page({
     swiperCurrent: 1, // swiper显示的索引
     // 用于日期选择弹框
     showSelectDay: false,  // 是否显示日期选择
-    solarYearsToSelect: [],
-    solarMonthsToSelect: [],
-    solarDaysToSelect: [],
-    currentSelectedSolarYear: "",
-    currentSelectedSolarMonth: "",
-    currentSelectedSolarDay: "",
-    lunarYearsToSelect: [],
-    lunarMonthsToSelect: [],
-    lunarDaysToSelect: [],
-    currentSelectedLunarYear: "",
-    currentSelectedLunarMonth: "",
-    currentSelectedLunarDay: "",
     currentYearType: true,  // 当前的日期模式 0是公历 1是农历
     solarValue: [],  // 日期选择的索引
     lunarValue: [],  // 日期选择的索引
@@ -80,11 +66,10 @@ Page({
       CONFIG_sect: 0,
     })
     this.today()
-    this.setSolarYearsToSelect()
-    this.setLunarYearsToSelect()
     this.setHolidays(new Date().getFullYear())
   },
 
+  // 设置起始年份 用于传入组件
   setStartYear() {
     let startYear = TOTAL_START_DATE
     let endYear = TOTAL_END_DATE
@@ -104,6 +89,7 @@ Page({
 
   setHolidays(year) {
     // 通过网络请求最新的节日安排
+    // todo
 
     // 去重假期
     let holidays = []
@@ -341,7 +327,7 @@ Page({
       if((day.year <= _TOTAL_START_DATE.getYear() && day.month === 1) || day.year >= _TOTAL_END_DATE.getYear() && day.month === 12) {
         SELECT_DAY = Solar.fromYmd(day.year, day.month, day.day)
         this.setData({
-          selectedDay: day
+          selectedDay: day,
         })
       } else {
         SELECT_DAY = Solar.fromYmd(day.year, day.month, day.day)
@@ -350,7 +336,7 @@ Page({
     } else {
       SELECT_DAY = Solar.fromYmd(day.year, day.month, day.day)
       this.setData({
-        selectedDay: day
+        selectedDay: day,
       })
     }
   },
@@ -359,7 +345,7 @@ Page({
   today() {
     // 获取今日 初始化和今日功能
     NOW_DAY = Solar.fromDate(new Date())
-    TEMP_DAY = NOW_DAY
+    SELECT_DAY = NOW_DAY
     this.setSelectDay(NOW_DAY)
     this.setData({
       today: this.data.selectedDay
@@ -398,66 +384,13 @@ Page({
     }
   },
 
-  // 更新可选择的列表 包括年月日
-  updateDaysToSelect(day) {
-    const select_lunar = day.getLunar()
-    this.setSolarMonthsToSelect(day)
-    this.setSolarDaysToSelect(day)
-    this.setLunarMonthsToSelect(select_lunar)
-    this.setLunarDaysToSelect(select_lunar)
-  },
-
   // 是否显示日期选择
   showSelectDate() {
     // 先根据选中的天获取列表相关信息
     // 显示弹框根据选中的日期确定
-    this.updateDaysToSelect(SELECT_DAY)
-
-    this.setValue(SELECT_DAY)
-
     this.setData({
       showSelectDay: true,
     })
-  },
-
-  // 根据临时日期确定索引
-  setValue(day) {
-    let solarYearIndex = this.data.solarYearsToSelect.indexOf(day.getYear())
-    let solarMonthIndex = this.data.solarMonthsToSelect.indexOf(day.getMonth() + "月")
-    let solarDayIndex = this.data.solarDaysToSelect.indexOf(day.getDay() + "日")
-
-    let lunar_date = day.getLunar()
-    let year = this.numToChinese(lunar_date.getYear())
-    let month = lunar_date.getMonth()
-    let month_ = Math.abs(month)
-    if(month < 0) {
-      month_ = LUNAR_MONTH[month_ - 1 + 12]
-    } else {
-      month_ = LUNAR_MONTH[month_ - 1]
-    }
-    let lunarYearIndex = this.data.lunarYearsToSelect.indexOf(year)
-    let lunarMonthIndex = this.data.lunarMonthsToSelect.indexOf(month_)
-    let lunarDayIndex = this.data.lunarDaysToSelect.indexOf(lunar_date.getDayInChinese())
-
-    let solarValue = [solarYearIndex, solarMonthIndex, solarDayIndex]
-    let lunarValue = [lunarYearIndex, lunarMonthIndex, lunarDayIndex]
-
-    // console.log("setvalue", solarYearIndex, solarMonthIndex, solarDayIndex)
-    // console.log("setvalue", lunarYearIndex, lunarMonthIndex, lunarDayIndex)
-
-    this.setData({
-      solarValue: solarValue,
-      lunarValue: lunarValue
-    })
-  },
-
-  // 关闭日期选择框 还原相关数据
-  closeSelectDate() {
-    this.setData({
-      showSelectDay: false,
-      currentYearType: true
-    })
-    TEMP_DAY = SELECT_DAY
   },
 
   setSwiperHeight(dayCollection) {
@@ -471,7 +404,6 @@ Page({
   // 常规前后3个月 5个月效果可能更好
   setSelectDay(d) {
     SELECT_DAY = d
-    const nowLunar = SELECT_DAY.getLunar()
     const day = this.getDayInfo(SELECT_DAY)
   
     // 获取选中月份的天 重置swiper高度
@@ -510,11 +442,6 @@ Page({
     
     preMonthIndex = (this.data.swiperCurrent + 3 - 1) % 3
     nextMonthIndex = (this.data.swiperCurrent + 3 + 1) % 3
-      
-    // console.log("month: ", preMonth.toString(), month.toString(), nextMonth.toString())
-    // console.log("swiperCurrent", this.data.swiperCurrent)
-    // console.log("index", preMonthIndex, monthIndex, nextMonthIndex)
-    // console.log("SELECT_DAY", SELECT_DAY.getYear(), SELECT_DAY.getMonth(), SELECT_DAY.getDay())
     
     daysCollection[preMonthIndex] = preDayCollection
     daysCollection[monthIndex] = dayCollection
@@ -525,316 +452,19 @@ Page({
       dayCollection: dayCollection,
       daysCollection: daysCollection,
       isLeepYear: SELECT_DAY.isLeapYear(),
-      currentSelectedSolarYear: day.year,
-      currentSelectedSolarMonth: day.month,
-      currentSelectedSolarDay: day.day,
-      currentSelectedLunarYear: nowLunar.getYearInChinese(),
-      currentSelectedLunarMonth: nowLunar.getMonthInChinese(),
-      currentSelectedLunarDay: nowLunar.getDayInChinese(),
-    })
-  },
-
-  comfirmSelect() {
-    this.setSelectDay(TEMP_DAY)
-    this.setData({
-      showSelectDay: false,
-      currentYearType: true
     })
   },
 
   // 接受组件数据
   recieveSelectDate(e) {
-    console.log(e)
-  },
-
-  // tab切换阳历
-  toggleSolarYearType() {
-    this.setData({
-      currentYearType: true
-    })
-  },
-
-  // tab切换农历
-  toggleLunarYearType() {
-    this.setData({
-      currentYearType: false
-    })
-  },
-
-  // 弹框选择日期 更新临时日期 同时根据日期进行列表的更新
-  selectDate(e) {
-    let datesIndex = e.detail.value
-    let yearIndex = datesIndex[0]
-    let monthIndex = datesIndex[1]
-    let dayIndex = datesIndex[2]
-    // 根据阳历或阴历对临时日期进行实例化
-    let lunar_date
-    if(this.data.currentYearType) {
-      let year = this.data.solarYearsToSelect[yearIndex]
-      let month = monthIndex + 1  // 利用索引数值得到月
-      let day = dayIndex + 1 // 利用索引数值得到天
-      TEMP_DAY = Solar.fromYmd(year, month, day)
-      lunar_date = TEMP_DAY.getLunar()
-    } else {
-      let year = this.data.lunarYearsToSelect[yearIndex]
-      year = this.chineseToNum(year)
-      let month = this.data.lunarMonthsToSelect[monthIndex]
-      if(month.includes("闰")) {
-        month = month.replace("闰", "")
-        month = LUNAR_MONTH.indexOf(month) + 1
-        month = -month
-      } else {
-        month = LUNAR_MONTH.indexOf(month) + 1
-      }
-      
-      let day = this.data.lunarDaysToSelect[dayIndex]
-      
-      // console.log(dayIndex, year, month, day)
-
-      day = LUNAR_DAY.indexOf(day) + 1
-      lunar_date = Lunar.fromYmd(year, month, day)
-      TEMP_DAY = lunar_date.getSolar()
+    let selectedDay = e.detail
+    let year = selectedDay.year
+    let month = selectedDay.month
+    let day = selectedDay.day
+    let solarDay = Solar.fromYmd(year, month, day)
+    if(year !== this.data.selectedDay.year || month !== this.data.selectedDay.month || day !== this.data.selectedDay.day) {
+      this.setSelectDay(solarDay)
     }
-
-    // 更新列表和索引
-    this.updateDaysToSelect(TEMP_DAY)
-    this.setValue(TEMP_DAY)
-
-    // 设置显示
-    this.setData({
-      currentSelectedSolarYear: TEMP_DAY.getYear(),
-      currentSelectedSolarMonth: TEMP_DAY.getMonth(),
-      currentSelectedSolarDay: TEMP_DAY.getDay(),
-      currentSelectedLunarYear: lunar_date.getYearInChinese(),
-      currentSelectedLunarMonth: lunar_date.getMonthInChinese(),
-      currentSelectedLunarDay: lunar_date.getDayInChinese()
-    })
-  },
-
-  // 根据全局起始和终止日期 获取开始和结束年份 阳历
-  setSolarYearsToSelect() {
-    let years = []
-    for(let i=_TOTAL_START_DATE.getYear();i<_TOTAL_END_DATE.getYear()+1;i++) {
-      years.push(i)
-    }
-    this.setData({
-      solarYearsToSelect: years
-    })
-  },
-
-  // 根据全局起始和终止日期 获取开始和结束年份 阴历
-  setLunarYearsToSelect() {
-    let years = []
-    for(let i=_TOTAL_START_DATE_LUNAR.getYear();i<_TOTAL_END_DATE_LUNAR.getYear()+1;i++) {
-      let y = this.numToChinese(i)
-      years.push(y)
-    }
-    this.setData({
-      lunarYearsToSelect: years
-    })
-  },
-
-  // 阳历 根据日期对象获取当年的所有月
-  setSolarMonthsToSelect(day) {
-    let months = []
-    let year = SolarYear.fromYear(day.getYear())
-    for(let month of year.getMonths()) {
-      months.push(month.getMonth() + "月")
-    }
-    this.setData({
-      solarMonthsToSelect: months
-    })
-  },
-
-  // 阴历 根据日期对象获取当年的所有月
-  // 考虑全局起始日期 day为阴历日期
-  setLunarMonthsToSelect(day) {
-    let months = []
-    let year = LunarYear.fromYear(day.getYear())
-    let months_ = year.getMonthsInYear()
-    if(day.getYear() === _TOTAL_START_DATE_LUNAR.getYear()) {
-      let start_month = _TOTAL_START_DATE_LUNAR.getMonth()
-      for(let i=months_.length-1;i>=0;i--) {
-        let month_ = months_[i].getMonth()
-        let month__ = Math.abs(month_)
-        if(months_[i].getMonth() < 0) {
-          month__ = LUNAR_MONTH[month__ - 1 + 12]
-        } else {
-          month__ = LUNAR_MONTH[month__ - 1]
-        }
-        months.push(month__)
-        if(month_ === start_month) {
-          break
-        }
-      }
-      months.reverse()
-    } else if(day.getYear() === _TOTAL_END_DATE_LUNAR.getYear()) {
-      let end_month = _TOTAL_END_DATE_LUNAR.getMonth()
-      for(let i=0;i<months_.length;i++) {
-        let month_ = months_[i].getMonth()
-        let month__ = Math.abs(month_)
-        if(months_[i].getMonth() < 0) {
-          month__ = LUNAR_MONTH[month__ - 1 + 12]
-        } else {
-          month__ = LUNAR_MONTH[month__ - 1]
-        }
-        months.push(month__)
-        if(month_ === end_month) {
-          break
-        }
-      }
-    } else {
-      for(let i=0;i<months_.length;i++) {
-        let month_ = Math.abs(months_[i].getMonth())
-        if(months_[i].getMonth() < 0) {
-          month_ = LUNAR_MONTH[month_ - 1 + 12]
-        } else {
-          month_ = LUNAR_MONTH[month_ - 1]
-        }
-        months.push(month_)
-      }
-    }
-
-    this.setData({
-      lunarMonthsToSelect: months
-    })
-  },
-
-  // 阳历 根据日期对象获取当月的所有天
-  // 考虑全局起始日期 以阳历为参考
-  setSolarDaysToSelect(day) {
-    let days = []
-    let month = SolarMonth.fromYm(day.getYear(), day.getMonth())
-    let days_ = month.getDays()
-    for(let i=0;i<days_.length;i++) {
-      let day = days_[i].getDay() + "日"
-      days.push(day)
-    }
-    this.setData({
-      solarDaysToSelect: days
-    })
-  },
-
-  // 阴历 根据日期对象获取当月的所有天
-  //  day为阴历日期
-  setLunarDaysToSelect(day) {
-    let days = []
-    let month = LunarMonth.fromYm(day.getYear(), day.getMonth())
-    let count = month.getDayCount()
-    if(day.getYear() === _TOTAL_START_DATE_LUNAR.getYear()) {
-      let start_day = _TOTAL_START_DATE_LUNAR.getDay()
-      for(let i=count-1;i>=0; i--) {
-        days.push(LUNAR_DAY[i])
-        if(i === start_day) {
-          break
-        }
-      }
-      days.reverse()
-    } else if(day.getYear() === _TOTAL_END_DATE_LUNAR.getYear()) {
-      let end_day = _TOTAL_START_DATE_LUNAR.getDay()
-      for(let i=0;i<count; i++) {
-        days.push(LUNAR_DAY[i])
-        if(i === end_day) {
-          break
-        }
-      }
-    } else {
-      for(let i=0;i<count; i++) {
-        days.push(LUNAR_DAY[i])
-      }
-    }
-    this.setData({
-      lunarDaysToSelect: days
-    })
-  },
-
-  // 数字转汉字 可用于年份
-  numToChinese(ns) {
-    let ss = ns.toString()
-    let css = ""
-    for(let i=0;i<ss.length;i++) {
-      let s = ""
-      switch(ss[i]) {
-        case "0":
-          s = "〇"
-          break
-        case "1":
-          s = "一"
-          break
-        case "2":
-          s = "二"
-          break
-        case "3":
-          s = "三"
-          break
-        case "4":
-          s = "四"
-          break
-        case "5":
-          s = "五"
-          break
-        case "6":
-          s = "六"
-          break
-        case "7":
-          s = "七"
-          break
-        case "8":
-          s = "八"
-          break
-        case "9":
-          s = "九"
-          break
-        default:
-          s = "〇"
-      }
-      css += s
-    }
-    return css
-  },
-
-  // 汉字转数字 可用于年份
-  chineseToNum(ss) {
-    let ns = 0
-    for(let i=0;i<ss.length;i++) {
-      let n = 0
-      switch(ss[i]) {
-        case "〇":
-          n = 0
-          break
-        case "一":
-          n = 1
-          break
-        case "二":
-          n = 2
-          break
-        case "三":
-          n = 3
-          break
-        case "四":
-          n = 4
-          break
-        case "五":
-          n = 5
-          break
-        case "六":
-          n = 6
-          break
-        case "七":
-          n = 7
-          break
-        case "八":
-          n = 8
-          break
-        case "九":
-          n = 9
-          break
-        default:
-          n = 0
-      }
-      ns += n * Math.pow(10, ss.length-1-i)
-    }
-    return ns
   },
 
   // 用于切换tab bar

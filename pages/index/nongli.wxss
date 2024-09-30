@@ -1,4 +1,11 @@
 /* pages/index/nongli.wxss */
+.header {
+  width: 100%;
+}
+
+.trangle_ {
+  margin-top: -8rpx;
+}
 
 .text-center {
   margin-bottom: 20rpx;
@@ -209,7 +216,7 @@
 }
 
 .select-bg {
-  position: absolute;
+  position: fixed;
   left: 0rpx;
   top: 0rpx;
   width: 100%;

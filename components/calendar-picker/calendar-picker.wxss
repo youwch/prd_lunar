@@ -57,11 +57,25 @@
 }
 
 .select-day {
+  position: relative;
   width: 690rpx;
   box-sizing: border-box;
   padding: 30rpx 0rpx;
   background-color: #ffffff;
   box-shadow: 4rpx 4rpx 10rpx rgba(0, 0, 0, 0.1),-4rpx -4rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+.today {
+  position: absolute;
+  right: 50rpx;
+  width: 80rpx;
+  height: 48rpx;
+  border: 1rpx solid #57A9FB;
+  border-radius: 30rpx;
+  line-height: 48rpx;
+  color: #3491FA;
+  text-align: center;
+  background-color: #E8F7FF;
 }
 
 .select-day-bt {
