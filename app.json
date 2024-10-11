@@ -1,9 +1,9 @@
 {
   "pages": [
     "pages/index/index",
+    "pages/index/zeji",
     "pages/index/nongli",
-    "pages/me/index",
-    "pages/index/zeji"
+    "pages/me/index"
   ],
   "window": {
     "navigationBarTextStyle": "black",

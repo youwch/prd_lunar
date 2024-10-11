@@ -1,1 +1,155 @@
 /* pages/index/zeji.wxss */
+.header {
+  box-sizing: border-box;
+  height: 90rpx;
+  padding: 20rpx 10rpx;
+}
+
+.header-left {
+  width: 290rpx;
+  height: 50rpx;
+  line-height: 50rpx;
+  text-align: center;
+}
+
+.header-right {
+  height: 50rpx;
+  line-height: 50rpx;
+  text-align: center;
+}
+
+.func-box {
+  box-sizing: border-box;
+  margin: 0rpx 8rpx;
+  padding: 0rpx 12rpx;
+  
+  border-radius: 8rpx;
+  background-color: #ffffff;
+}
+
+.func-box:active {
+  opacity: 0.3;
+  transition: 0.2s;
+}
+
+.info {
+  height: 140rpx;
+  background-color: #ffffff;
+  box-sizing: border-box;
+  box-shadow: 0rpx 4rpx 10rpx rgba(0, 0, 0, 0.1),0rpx -4rpx 10rpx rgba(0, 0, 0, 0.1);
+  padding: 20rpx 30rpx;
+}
+
+.info-part-1 {
+  width: 440rpx;
+}
+
+.info-part-2 {
+  width: 232rpx;
+}
+
+.info-part-3 {
+  width: 18rpx;
+}
+
+.date {
+  width: 100rpx;
+  height: 100rpx;
+  text-align: center;
+  border-radius: 10rpx;
+  box-sizing: border-box;
+  border: 1rpx solid #0E42D2;
+  padding: 10rpx;
+}
+
+.week-header {
+  background-color: #ffffff;
+  box-sizing: border-box;
+  box-shadow: 0rpx 4rpx 10rpx rgba(0, 0, 0, 0.1),0rpx -4rpx 10rpx rgba(0, 0, 0, 0.1);
+  padding: 20rpx 0rpx;
+}
+
+.week-header-box {
+  width: 93rpx;
+  height: 80rpx;
+  text-align: center;
+  line-height: 80rpx;
+}
+
+.scroll {
+  background-color: #ffffff;
+  box-sizing: border-box;
+  padding-bottom: 20rpx;
+}
+
+::-webkit-scrollbar {
+  display:none;
+  width:0;
+  height:0;
+  color:transparent;
+}
+
+.month-item {
+  width: 93rpx;
+  text-align: center;
+}
+
+.outer-box {
+  position: relative;
+  width: 93rpx;
+  height: 80rpx;
+  box-sizing: border-box;
+  border-radius: 8rpx;
+  line-height: 28rpx;
+  text-align: center;
+  padding: 10rpx 0rpx;
+}
+
+.banxiu {
+  position: absolute;
+  top: 4rpx;
+  right: 0rpx;
+  height: 26rpx;
+  width: 26rpx;
+  border-radius: 8rpx;
+  font-size: 20rpx;
+  text-align: center;
+  color: white;
+  line-height: 26rpx;
+}
+
+.box-today-ban {
+  border: 1rpx solid #0E42D2;
+ }
+ 
+.box-today-xiu {
+  border: 1rpx solid #CB2634;
+}
+
+.box-selected-ban {
+  border: 1rpx solid #6AA1FF;
+}
+
+.box-selected-xiu {
+  border: 1rpx solid #FDCDC5;
+}
+
+.yiji-cover {
+  position: absolute;
+  top: 0rpx;
+  left: 0rpx;
+  width: 93rpx;
+  height: 80rpx;
+  border-radius: 8rpx;
+  opacity: 0.5;
+}
+
+.yi-cover-color {
+  background-color: #F53F3F;
+}
+
+.ji-cover-color {
+  background-color: #4E5969;
+} 
+
+

@@ -1,7 +1,9 @@
 // index.js
-const {Solar, SolarWeek, SolarMonth, SolarYear, HolidayUtil, LunarMonth, Lunar, LunarYear} = require('lunar-javascript')
+const {Solar, SolarMonth, HolidayUtil } = require('lunar-javascript')
 
-const { CONFIG_firstDayOfWeek, CONFIG_sect, CONFIG_ganzhiYear, CONFIG_ganzhiMonth, CONFIG_zishi, TOTAL_START_DATE, TOTAL_END_DATE } = require('../../utils/config')
+const { CONFIG_firstDayOfWeek, CONFIG_ganzhiYear, CONFIG_ganzhiMonth, CONFIG_zishi, TOTAL_START_DATE, TOTAL_END_DATE } = require('../../utils/config')
+
+const { GetDayInfo, GetDaysOfMonth, GetWeekHeader } = require('../../utils/func')
 
 let start_date = new Date(TOTAL_START_DATE)
 let end_date = new Date(TOTAL_END_DATE)
@@ -57,7 +59,7 @@ Page({
   onLoad() {
     this.setStartYear()
     this.setData({
-      weekHeader: this.setWeekHeader(CONFIG_firstDayOfWeek),
+      weekHeader: GetWeekHeader(),
       
       CONFIG_firstDayOfWeek: 1,
       CONFIG_ganzhiYear: 1,
@@ -77,14 +79,6 @@ Page({
       total_start_date: startYear,
       total_end_date: endYear,
     })
-  },
-
-  setWeekHeader(firstDayOfWeek) {
-    if(firstDayOfWeek === 0) {
-      return ['日', '一', '二', '三', '四', '五', '六']
-    } else {
-      return ['一', '二', '三', '四', '五', '六', '日']
-    }
   },
 
   setHolidays(year) {
@@ -143,104 +137,6 @@ Page({
       showSelectHoliday: false,
       holidayValue: 0
     })
-  },
-
-  // 根据传入的阳历天对象 获取天的信息
-  getDayInfo(solarDay) {
-    const day = this.newDay()
-    day.year = solarDay.getYear()
-    day.month = solarDay.getMonth()
-    day.week = solarDay.getWeekInChinese()
-    day.day = solarDay.getDay()
-    // 获取一年中第几周
-    const nowWeek = SolarWeek.fromYmd(day.year, day.month, day.day, CONFIG_firstDayOfWeek)
-    const weekIndexOfYear = nowWeek.getIndexInYear()
-    day.weekTotal = weekIndexOfYear
-    // 儒略日
-    day.julianDay = solarDay.getJulianDay()
-    // 假期  不是假期则 holiday 是 null
-    let holiday = HolidayUtil.getHoliday(day.year, day.month, day.day)
-    if(holiday) {
-      day.holiday = holiday.getName()
-      if(holiday.isWork()) {
-        day.isWork = "班"
-      } else {
-        day.isWork = "休"
-      }
-    }
-    day.solarFestivals = solarDay.getFestivals()
-    day.solarOtherFestivals = solarDay.getOtherFestivals()
-    day.xingzuo = solarDay.getXingZuo()
-    // 转阴历
-    let lunar = solarDay.getLunar()
-    day.lunarFestivals = lunar.getFestivals()
-    day.lunarOtherFestivals = lunar.getOtherFestivals()
-    day.jieqi = lunar.getJieQi()
-    day.lunarYear = lunar.getYearInChinese()
-    day.lunarMonth = lunar.getMonthInChinese()
-    day.lunarDay = lunar.getDayInChinese()
-    day.lunarYearshengxiao = lunar.getYearShengXiao()
-    // 干支年
-    if(CONFIG_ganzhiYear === 0) {
-      // 国标 以正月初一起
-      day.ganzhiYear = lunar.getYearInGanZhi()
-    } else if(CONFIG_ganzhiYear === 1) { 
-      // 以立春当天起
-      day.ganzhiYear = lunar.getYearInGanZhiByLiChun()
-    } else {
-      // 以立春交接时刻起
-      day.ganzhiYear = lunar.getYearInGanZhiExact()
-    }
-    // 干支月
-    if(CONFIG_ganzhiMonth === 0) {
-      // 新的一月以节交接当天零点起算
-      day.ganzhiMonth = lunar.getMonthInGanZhi()
-    } else {
-      // 新的一月以节交接准确时刻起算
-      day.ganzhiMonth = lunar.getMonthInGanZhiExact()
-    }
-    // 干支天
-    if(CONFIG_zishi === 0) {
-      // 早子时
-      day.ganzhiDay = lunar.getDayInGanZhi()
-    } else if(CONFIG_zishi === 1) {
-      // 晚子时日柱算明天
-      day.ganzhiDay = lunar.getDayInGanZhiExact()
-    } else {
-      // 晚子时日柱算当天
-      day.ganzhiDay = lunar.getDayInGanZhiExact2()
-    }
-    // 干支时
-    day.ganzhiShi = lunar.getTimeInGanZhi() // 存疑 文档未提
-    // 宜忌
-    day.yi = lunar.getDayYi(CONFIG_sect)
-    for(let item of day.yi) {
-      day.yiString += " " + item
-    }
-    day.yiString = day.yiString.slice(1)
-    day.ji = lunar.getDayJi(CONFIG_sect)
-    for(let item of day.ji) {
-      day.jiString += " " + item
-    }
-    day.jiString = day.jiString.slice(1)
-
-    return day
-  },
-
-  // 根据传入的阳历天对象 获取所在月的所有天
-  getDays(solarMonth) {
-    let daysOfMonth = []
-    let weeks = solarMonth.getWeeks(CONFIG_firstDayOfWeek)
-    for(let i=0; i<weeks.length; i++) {
-      let week = []
-      let days = weeks[i].getDays()
-      for(let j=0; j<days.length; j++) {
-        let day = days[j]
-        week.push(this.getDayInfo(day))
-      }
-      daysOfMonth.push(week)
-    }
-    return daysOfMonth
   },
 
   // swiper 不可滑动
@@ -352,38 +248,6 @@ Page({
     })
   },
 
-  // 新建一个天对象
-  newDay() {
-    return {
-      year: 0,  // 该天处于哪一年
-      month: 0, // 该天处于哪一月
-      week: "", // 该天是周几
-      weekTotal: 0, // 该天处于一年中第几周
-      day: 0, // 该天数值
-      julianDay: 0,  // 该天对应的儒略日
-      holiday: null, // 该天的法定假日 元旦节、春节、清明节、劳动节、端午节、中秋节、国庆节、国庆中秋和抗战胜利日
-      solarFestivals: [], // 该天的节日  国内国际节日和其他纪念日  元旦节、国庆节等，也包括母亲节、父亲节、感恩节、圣诞节等  // 阳历节日和阴历节日区别？
-      solarOtherFestivals: [],  // 该天的国际和纪念日 世界抗癌日、香港回归纪念日等
-      lunarFestivals: [],
-      lunarOtherFestivals: [],
-      xingzuo: "", // 该天的星座
-      jieqi: "", // 该天的节气
-      isWork: null,  // 是否调休上班
-      lunarYear: "", // 该天的阴历中文年
-      lunarMonth: "", // 该天的阴历中文月
-      lunarDay: "", // 该天的阴历中文天
-      lunarYearshengxiao: "", // 年的生肖
-      ganzhiYear: "", // 干支年
-      ganzhiMonth: "", // 干支月
-      ganzhiDay: "", // 干支天
-      ganzhiShi: "", // 干支时
-      yi: [], // 宜
-      yiString: "", // 宜字符串
-      ji: [], // 忌
-      jiString: "", // 忌字符串
-    }
-  },
-
   // 是否显示日期选择
   showSelectDate() {
     // 先根据选中的天获取列表相关信息
@@ -404,11 +268,11 @@ Page({
   // 常规前后3个月 5个月效果可能更好
   setSelectDay(d) {
     SELECT_DAY = d
-    const day = this.getDayInfo(SELECT_DAY)
+    const day = GetDayInfo(SELECT_DAY)
   
     // 获取选中月份的天 重置swiper高度
     let month = SolarMonth.fromYm(day.year, day.month)
-    const dayCollection = this.getDays(month)
+    const dayCollection = GetDaysOfMonth(month)
     this.setSwiperHeight(dayCollection)
 
     // 判断是否是全局第一个月和全局最后一个月 考虑预判的情况 进行循环 目前禁用不好实现
@@ -429,8 +293,8 @@ Page({
       nextMonth = month.next(1)
     }
     
-    let preDayCollection = this.getDays(preMonth)
-    let nextDayCollection = this.getDays(nextMonth)
+    let preDayCollection = GetDaysOfMonth(preMonth)
+    let nextDayCollection = GetDaysOfMonth(nextMonth)
     
     // 根据 swiper的current来设置数组 swiperCurrent
     // 根据 swiper的左右滑动来设置数组 splipDirection
