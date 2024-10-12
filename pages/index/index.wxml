@@ -42,8 +42,9 @@
             <!-- 日期 -->
             <view class="font-title-large {{(subItem.week === '六' || subItem.week ==='日')? 'color-func-red-normal' : 'color-text-subtitle'}}">{{subItem.day}}</view>
             <!-- 农历 及农历节日 -->
-            <view class="font-text-small chuantong-jieri {{(subItem.week === '六' || subItem.week ==='日' || subItem.lunarFestivals.length > 0 || subItem.lunarOtherFestivals.length > 0 || subItem.jieqi)? 'color-func-red-normal' : 'color-text-subtitle'}}">
+            <view class="font-text-small chuantong-jieri {{(subItem.week === '六' || subItem.week ==='日' || subItem.lunarFestivals.length > 0 || subItem.lunarOtherFestivals.length > 0 || subItem.jieqi || leafItem.jiari)? 'color-func-red-normal' : 'color-text-subtitle'}}">
               {{
+                leafItem.jiari? leafItem.jiari : 
                 subItem.lunarFestivals.length > 0? subItem.lunarFestivals[0] :
                 subItem.lunarOtherFestivals.length > 0? subItem.lunarOtherFestivals[0] :
                 subItem.jieqi? subItem.jieqi : 

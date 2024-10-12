@@ -12,6 +12,7 @@ function _newDay() {
     day: 0, // 该天数值
     julianDay: 0,  // 该天对应的儒略日
     holiday: null, // 该天的法定假日 元旦节、春节、清明节、劳动节、端午节、中秋节、国庆节、国庆中秋和抗战胜利日
+    jiari: null,  // 法定假日当天 holiday是对应的节日 此字段需自行解析
     solarFestivals: [], // 该天的节日  国内国际节日和其他纪念日  元旦节、国庆节等，也包括母亲节、父亲节、感恩节、圣诞节等  // 阳历节日和阴历节日区别？
     solarOtherFestivals: [],  // 该天的国际和纪念日 世界抗癌日、香港回归纪念日等
     lunarFestivals: [],
@@ -112,6 +113,23 @@ function _getDayInfo(solarDay) {
     day.jiString += " " + item
   }
   day.jiString = day.jiString.slice(1)
+
+  // 根据放假安排计算法定假日当天
+  if(day.month === 1 && day.day === 1) {
+    day.jiari = "元旦"
+  } else if(day.month === 5 && day.day === 1) {
+    day.jiari = "劳动节"
+  } else if(day.month === 10 && day.day === 1) {
+    day.jiari = "国庆节"
+  } else if(day.lunarMonth === "正" && day.lunarDay === "初一") {
+    day.jiari = "春节"
+  } else if(day.jieqi === "清明") {
+    day.jiari = "清明节"
+  } else if(day.lunarMonth === "五" && day.lunarDay === "初五") {
+    day.jiari = "端午节"
+  } else if(day.lunarMonth === "八" && day.lunarDay === "十五") {
+    day.jiari = "中秋节"
+  }
 
   return day
 }

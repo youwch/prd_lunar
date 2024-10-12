@@ -16,6 +16,7 @@ Page({
     timenow: "", // 用于实时显示
     showTaiyiGeyao: false,  // 用于显示太乙歌诀
     showSelectDay: false, // 用于显示选择日期
+    ifQuery: true, // 是否提供查询功能 避免择日和农历页面无限嵌套
   },
 
   /**
@@ -26,12 +27,18 @@ Page({
     let year = options.year
     let month = options.month
     let day = options.day
+    let query = JSON.parse(options.query)
     let solarDay
     if(!year || !month || !day) {
       solarDay = Solar.fromDate(new Date())
     } else {
       solarDay = Solar.fromYmd(year, month, day)
     }
+
+    // 是否显示查询 避免无限页面循环
+    this.setData({
+      ifQuery: query
+    })
 
     this.setDay(solarDay)
     

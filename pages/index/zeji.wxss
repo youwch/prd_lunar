@@ -59,14 +59,23 @@
   border-radius: 10rpx;
   box-sizing: border-box;
   border: 1rpx solid #0E42D2;
-  padding: 10rpx;
+}
+
+.header-xingqi {
+  margin-top: 15rpx;
+  line-height: 24rpx;
+}
+
+.header-ri {
+  margin-top: 6rpx;
+  line-height: 40rpx;
 }
 
 .week-header {
   background-color: #ffffff;
   box-sizing: border-box;
   box-shadow: 0rpx 4rpx 10rpx rgba(0, 0, 0, 0.1),0rpx -4rpx 10rpx rgba(0, 0, 0, 0.1);
-  padding: 20rpx 0rpx;
+  padding-top: 20rpx;
 }
 
 .week-header-box {
@@ -79,7 +88,7 @@
 .scroll {
   background-color: #ffffff;
   box-sizing: border-box;
-  padding-bottom: 20rpx;
+  /* padding-bottom: 10rpx; */
 }
 
 ::-webkit-scrollbar {
@@ -103,6 +112,15 @@
   line-height: 28rpx;
   text-align: center;
   padding: 10rpx 0rpx;
+}
+
+.jieri {
+  line-height: 24rpx;
+  text-align: center;
+  -webkit-line-clamp: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .banxiu {
@@ -136,12 +154,12 @@
 
 .yiji-cover {
   position: absolute;
-  top: 0rpx;
-  left: 0rpx;
-  width: 93rpx;
-  height: 80rpx;
-  border-radius: 8rpx;
-  opacity: 0.5;
+  top: 5rpx;
+  left: 12rpx;
+  width: 70rpx;
+  height: 70rpx;
+  border-radius: 80rpx;
+  opacity: 0.2;
 }
 
 .yi-cover-color {

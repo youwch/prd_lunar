@@ -2,17 +2,17 @@
 <view class="header row row-between font-text-large">
   <view class="header-left row row-between">
     <view class="func-box row row-center">
-      <view class="trangle-left" bind:tap="showSelectDate" />
+      <view class="trangle-left" bind:tap="preYear" />
       <view class="font-text-large">{{selectedYear}}年</view>
-      <view class="trangle-right" bind:tap="showSelectDate" />
+      <view class="trangle-right" bind:tap="nextYear" />
     </view>
   </view>
   <view class="header-right row row-between row-center"> 
-    <view class="row row-center func-box">
+    <view class="row row-center func-box" bind:tap="showSelectModal">
       <view wx:if="{{jiOrXiong && selectedJixiong}}" class="font-text-large">
         {{jiOrXiong + " " + selectedJixiong}}
       </view>
-      <view wx:else>选择事项</view>
+      <view wx:else>事项宜忌</view>
       <view class="trangle" />
     </view>
   </view>
@@ -22,11 +22,11 @@
 <view class="info row row-center row-between">
   <view class="info-part-1 row row-center color-primary-light-click">
     <view class="column date">
-      <view class="font-text-sub">星期{{selectedDay.week}}</view>
-      <view class="font-title-medium-bold">{{selectedDay.day}}</view>
+      <view class="header-xingqi font-text-sub">星期{{selectedDay.week}}</view>
+      <view class="header-ri font-title-medium-bold">{{selectedDay.day}}</view>
     </view>
     <view class="column column-between margin-left-20">
-      <view class="font-text-sub-bold ">{{selectedYear}}年{{selectedDay.month}}月</view>
+      <view class="font-text-sub-bold ">{{selectedYear}}年{{selectedDay.month}}月 {{selectedDay.solarFestivals[0]}}</view>
       <view class="font-text-sub">{{selectedDay.ganzhiYear+"["+selectedDay.lunarYearshengxiao+"]"}}年 {{selectedDay.ganzhiMonth}}月 {{selectedDay.ganzhiDay}}日</view>
       <view class="font-text-sub">
         农历 {{selectedDay.lunarMonth}}月{{selectedDay.lunarDay}}
@@ -35,7 +35,7 @@
   </view>
   <view class="info-part-2">
     <view class="row row-center font-title-small-bold">
-      <view wx:if="{{leafItem.ze}}" class="{{jiOrXiong === '宜'? 'color-func-red-normal' : 'color-text-title'}}">{{matchText}}</view>
+      <view wx:if="{{selectedDay.ze}}" class="{{jiOrXiong === '宜'? 'color-func-red-normal' : 'color-text-title'}}">{{matchText}}</view>
       <!-- <view class="color-primary-light-special" wx:else>择吉日</view> -->
     </view>
   </view>
@@ -76,16 +76,18 @@
             bind:tap="setSelectedDay"
           >
             <view>{{leafItem.month === item.month? leafItem.day : ""}}</view>
-            <view class="font-text-sub {{leafItem.jieqi? 'color-func-green-normal' : 'color-text-subtitle'}}">
+            <view class="font-text-sub {{leafItem.jiari? 'color-func-red-normal' : leafItem.jieqi? 'color-func-green-normal' : leafItem.solarFestivals.length > 0? 'color-primary-light-normal' : 'color-text-subtitle'}} jieri">
               {{
                 leafItem.month !== item.month? '' :
+                leafItem.jiari? leafItem.jiari : 
+                leafItem.solarFestivals.length > 0? leafItem.solarFestivals[0] :
                 leafItem.jieqi? leafItem.jieqi : 
                 leafItem.lunarDay === "初一"? leafItem.lunarMonth + "月" : 
                 leafItem.lunarDay
               }}
             </view>
             <view class="banxiu" style="background-color: {{leafItem.isWork === '班'? '#165DFF' : '#F53F3F'}};" wx:if="{{leafItem.isWork && leafItem.month === item.month}}">{{leafItem.isWork}}</view>
-            <view wx:if="{{leafItem.ze}}" class="yiji-cover {{jiOrXiong==='宜'? 'yi-cover-color': 'ji-cover-color'}}"></view>
+            <view wx:if="{{leafItem.ze && leafItem.month === item.month}}" class="yiji-cover {{jiOrXiong==='宜'? 'yi-cover-color': 'ji-cover-color'}}"></view>
           </view>
         </view>
       </view>
@@ -94,18 +96,8 @@
   </scroll-view>
 </view>
 
-<!-- <view wx:for="{{item}}" wx:for-item="midItem" wx:key="id">
-  <view wx:for="midItem" wx:for-item="subItem" class="outer-box">
-    <view class="column colum-x-center">
-      <view class="font-text-large">{{subItem.day}}</view>
-      <view class="font-text-sub">
-        {{
-          subItem.solarFestivals.length > 0? subItem.solarFestivals[0] :
-          subItem.jieqi? subItem.jieqi : 
-          subItem.lunarDay === "初一"? subItem.lunarMonth + "月" : 
-          subItem.lunarDay
-        }}
-      </view>
-    </view>
-  </view>
-</view> -->
+<!-- 选择事项 -->
+<moni_xin_yiji_picker
+  show="{{showSelectYiji}}"
+  bindsend="recieveSelectYiji"
+/>

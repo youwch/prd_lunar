@@ -1,0 +1,45 @@
+<!--components/yiji-picker/yiji-picker.wxml-->
+<view class="select-bg" wx:if="{{show}}">
+  <view class="select-day column">
+    <view class="row select-day-bt">
+      <view class="yi-bt color-func-red-normal {{currentYijiType? 'font-text-large-bold yi-selected-bt' : 'font-text-large'}}"
+        bind:tap="toggleYiType"
+      >宜</view>
+      <view class="ji-bt color-text-title {{currentYijiType? 'font-text-large' : 'font-text-large-bold ji-selected-bt'}}"
+        bind:tap="toggleJiType"
+      >忌</view>
+    </view>
+    
+    <!-- tab选择 -->
+    <view class="container row row-center row-between">
+      <view class="column column-y-center container-left-yi">
+        <view
+          wx:for="{{contents}}"
+          wx:key="id"
+          data-idx="{{index}}"
+          class="tabs font-text-large {{(tabIndex === index && currentYijiType)? 'yi-selected-bt' : (tabIndex === index && !currentYijiType)? 'ji-selected-bt' : ''}}"
+          bind:tap="setTab"
+        >{{item.group}}</view>
+      </view>
+      <scroll-view
+        class="scroll {{currentYijiType? 'scroll-yi' : 'scroll-ji'}}"
+        scroll-y="true"
+      >
+        <view
+          wx:for="{{contents[tabIndex].content}}"
+          wx:key="id"
+          data-tag="{{item.name}}"
+          class="tag font-text-large {{currentYijiType? 'color-func-red-normal' : 'color-text-title'}} {{(currentYijiType && item.name !== content) ? 'yi-selected-bt ' : (currentYijiType && item.name === content) ? 'tag-yi-selected' : (!currentYijiType && item.name !== content) ? 'ji-selected-bt ' : 'tag-ji-selected'}}"
+          bind:tap="setYiji"
+        >{{item.name}}
+          <!-- <view >{{item.name}}</view> -->
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="select-day-bt-group row">
+      <view class="select-day-bt-left font-title-small-bold color-text-normal" bind:tap="closeSelectDate">取消</view>
+      <view class="select-day-bt-right font-title-small-bold color-func-red-normal" bind:tap="comfirmSelect">确定</view>
+    </view>
+  </view>
+</view>

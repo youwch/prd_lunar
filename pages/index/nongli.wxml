@@ -34,7 +34,7 @@
         </view>
       </view>
     </view>
-    <view class="jiri font-title-small color-gold-normal" bind:tap="toZeji">吉日查询</view>
+    <view wx:if="{{ifQuery}}" class="jiri font-title-small color-gold-normal" bind:tap="toZeji">吉日查询</view>
   </view>
 
   <!-- 今日信息 -->

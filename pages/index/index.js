@@ -343,7 +343,7 @@ Page({
     let year = SELECT_DAY.getYear()
     let month = SELECT_DAY.getMonth()
     let day = SELECT_DAY.getDay()
-    let url = `/pages/index/nongli?year=${year}&month=${month}&day=${day}`
+    let url = `/pages/index/nongli?year=${year}&month=${month}&day=${day}&query=true`
     wx.navigateTo({
       url: url,
     })

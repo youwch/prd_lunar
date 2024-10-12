@@ -1,6 +1,8 @@
 const { Solar } = require('lunar-javascript')
 
 // 日历选择时对应的全局起始和终止阳历日期 阴历应据此进行计算
+const _TOTAL_START_YEAR = 1920
+const _TOTAL_END_YEAR = 2124
 const _TOTAL_START_DATE = "1920-01-01"
 const _TOTAL_END_DATE = "2124-12-31"
 
@@ -37,6 +39,8 @@ module.exports = {
   // 日历选择时对应的全局起始和终止阳历日期 阴历应据此进行计算
   TOTAL_START_DATE: _TOTAL_START_DATE,
   TOTAL_END_DATE: _TOTAL_END_DATE,
+  TOTAL_START_YEAR: _TOTAL_START_YEAR,
+  TOTAL_END_YEAR: _TOTAL_END_YEAR,
 
   LUNAR_MONTH: _LUNAR_MONTH,
   LUNAR_DAY: _LUNAR_DAY,
