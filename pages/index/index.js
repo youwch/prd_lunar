@@ -1,9 +1,9 @@
 // index.js
 const {Solar, SolarMonth, HolidayUtil } = require('lunar-javascript')
 
-const { CONFIG_firstDayOfWeek, CONFIG_ganzhiYear, CONFIG_ganzhiMonth, CONFIG_zishi, TOTAL_START_DATE, TOTAL_END_DATE } = require('../../utils/config')
+const { CONFIG_firstDayOfWeek, CONFIG_ganzhiYear, CONFIG_ganzhiMonth, CONFIG_zishi, TOTAL_START_DATE, TOTAL_END_DATE, HOLIDAY_API } = require('../../utils/config')
 
-const { GetDayInfo, GetDaysOfMonth, GetWeekHeader } = require('../../utils/func')
+const { GetDayInfo, GetDaysOfMonth, GetWeekHeader, GetHolidays } = require('../../utils/func')
 
 let start_date = new Date(TOTAL_START_DATE)
 let end_date = new Date(TOTAL_END_DATE)
@@ -57,10 +57,30 @@ Page({
   },
 
   onLoad() {
+    let that = this
+    let url = `${HOLIDAY_API}`
+    wx.request({
+      method: "GET",
+      url: url,
+      success(res) {
+        if(res.statusCode === 200 && res.data) {
+          let names = res.data.names
+          let data = res.data.data
+          if(names || data) {
+            HolidayUtil.fix(names, data)
+          }
+        }
+      },
+      complete() {
+        that.init()
+      }
+    })
+  },
+
+  init() {
     this.setStartYear()
     this.setData({
       weekHeader: GetWeekHeader(),
-      
       CONFIG_firstDayOfWeek: 1,
       CONFIG_ganzhiYear: 1,
       CONFIG_ganzhiMonth: 0,
@@ -82,27 +102,28 @@ Page({
   },
 
   setHolidays(year) {
-    // 通过网络请求最新的节日安排
-    // todo
-
+    let holidays = GetHolidays(year)
     // 去重假期
-    let holidays = []
-    let holidays_ = HolidayUtil.getHolidays(year)
-    // 若当年无节日安排 则去上年度
-    for(let i=0;i<holidays_.length;i++) {
-      let s = holidays_[i].toString()
-      let [date, name, target] = s.split(" ")
-      if(date === target) {
-        let date = Solar.fromDate(new Date(target))
-        let year = (date.getYear() + "").padStart(4, "0")
-        let month = (date.getMonth() + "").padStart(2, "0") 
-        let day = (date.getDay() + "").padStart(2, "0") 
-        holidays.push({
-          name: `${year}年${month}月${day}日 ${name}`,
-          date: date
-        })
-      }
-    }
+    // let holidays = []
+    // let holidays_ = HolidayUtil.getHolidays(year)
+    // // 若当年无节日安排 则去上年度
+    // for(let i=0;i<holidays_.length;i++) {
+    //   let s = holidays_[i].toString()
+    //   let [date, name, target] = s.split(" ")
+    //   if(date === target) {
+    //     let date = Solar.fromDate(new Date(target))
+    //     let year = (date.getYear() + "").padStart(4, "0")
+    //     let month = (date.getMonth() + "").padStart(2, "0") 
+    //     let day = (date.getDay() + "").padStart(2, "0") 
+    //     holidays.push({
+    //       name: `${year}年${month}月${day}日 ${name}`,
+    //       date: date,
+    //       year: year,
+    //       month: month,
+    //       day: day
+    //     })
+    //   }
+    // }
     this.setData({
       holidays: holidays
     })

@@ -44,7 +44,6 @@
             <!-- 农历 及农历节日 -->
             <view class="font-text-small chuantong-jieri {{(subItem.week === '六' || subItem.week ==='日' || subItem.lunarFestivals.length > 0 || subItem.lunarOtherFestivals.length > 0 || subItem.jieqi || leafItem.jiari)? 'color-func-red-normal' : 'color-text-subtitle'}}">
               {{
-                leafItem.jiari? leafItem.jiari : 
                 subItem.lunarFestivals.length > 0? subItem.lunarFestivals[0] :
                 subItem.lunarOtherFestivals.length > 0? subItem.lunarOtherFestivals[0] :
                 subItem.jieqi? subItem.jieqi : 
@@ -55,6 +54,7 @@
             <!-- 国际节日 -->
             <view class="guoji-jieri color-primary-light-normal font-text-sub">
               {{
+                subItem.jiari? subItem.jiari : 
                 subItem.solarFestivals.length >0? subItem.solarFestivals[0] : ""
               }}
             </view>
@@ -119,7 +119,7 @@
     </view>
     <picker-view indicator-style="height: 50px;" style="width: 100%; height: 150px;" value="{{holidayValue}}" bindchange="selectHoliday">
       <picker-view-column>
-        <view wx:for="{{holidays}}" wx:key="id" data-item="{{item}}" style="line-height: 50px; text-align: center;">{{item.name}}</view>
+        <view wx:for="{{holidays}}" wx:key="id" data-item="{{item}}" style="line-height: 50px; text-align: center;">{{item.title}}</view>
       </picker-view-column>
     </picker-view>
     <view class="select-day-bt-group row row-around">

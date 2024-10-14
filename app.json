@@ -1,13 +1,13 @@
 {
   "pages": [
-    "pages/index/zeji",
     "pages/index/index",
+    "pages/index/zeji",
     "pages/index/nongli",
     "pages/me/index"
   ],
   "window": {
     "navigationBarTextStyle": "black",
-    "navigationBarTitleText": "万年历",
+    "navigationBarTitleText": "文辰日历",
     "navigationBarBackgroundColor": "#fdeff4"
   },
   "tabBar": {

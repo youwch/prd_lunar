@@ -1,1 +1,8 @@
 /* pages/me/index.wxss */
+.comming {
+  margin-top: 100rpx;
+}
+
+.comming2 {
+  margin-top: 30rpx;
+}

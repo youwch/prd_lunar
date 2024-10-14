@@ -1,5 +1,5 @@
 // 新建一个天对象
-const { SolarWeek, HolidayUtil } = require('lunar-javascript')
+const { Solar, SolarWeek, HolidayUtil } = require('lunar-javascript')
 
 const { CONFIG_firstDayOfWeek, CONFIG_sect, CONFIG_ganzhiYear, CONFIG_ganzhiMonth, CONFIG_zishi } = require('./config')
 
@@ -115,21 +115,30 @@ function _getDayInfo(solarDay) {
   day.jiString = day.jiString.slice(1)
 
   // 根据放假安排计算法定假日当天
-  if(day.month === 1 && day.day === 1) {
-    day.jiari = "元旦"
-  } else if(day.month === 5 && day.day === 1) {
-    day.jiari = "劳动节"
-  } else if(day.month === 10 && day.day === 1) {
-    day.jiari = "国庆节"
-  } else if(day.lunarMonth === "正" && day.lunarDay === "初一") {
-    day.jiari = "春节"
-  } else if(day.jieqi === "清明") {
-    day.jiari = "清明节"
-  } else if(day.lunarMonth === "五" && day.lunarDay === "初五") {
-    day.jiari = "端午节"
-  } else if(day.lunarMonth === "八" && day.lunarDay === "十五") {
-    day.jiari = "中秋节"
+  let holidays = _getHolidays(day.year)
+  for(let i=0;i<holidays.length;i++) {
+    let h = holidays[i]
+    if(day.year === h.date.getYear() && day.month === h.date.getMonth() && day.day === h.date.getDay()) {
+      day.jiari = h.name
+    }
   }
+
+  // 根据放假安排计算法定假日当天
+  // if(day.month === 1 && day.day === 1) {
+  //   day.jiari = "元旦"
+  // } else if(day.month === 5 && day.day === 1) {
+  //   day.jiari = "劳动节"
+  // } else if(day.month === 10 && day.day === 1) {
+  //   day.jiari = "国庆节"
+  // } else if(day.lunarMonth === "正" && day.lunarDay === "初一") {
+  //   day.jiari = "春节"
+  // } else if(day.jieqi === "清明") {
+  //   day.jiari = "清明节"
+  // } else if(day.lunarMonth === "五" && day.lunarDay === "初五") {
+  //   day.jiari = "端午节"
+  // } else if(day.lunarMonth === "八" && day.lunarDay === "十五") {
+  //   day.jiari = "中秋节"
+  // }
 
   return day
 }
@@ -200,12 +209,41 @@ function _getDaysPerMonthOfYear(solarYear) {
   return daysOfYear
 }
 
+// 获取周的头部
 function _getWeekHeader() {
   if(CONFIG_firstDayOfWeek === 0) {
     return ['日', '一', '二', '三', '四', '五', '六']
   } else {
     return ['一', '二', '三', '四', '五', '六', '日']
   }
+}
+
+// 根据年份 获取法定假日 当天
+function _getHolidays(year) {
+  // 去重假期
+  let holidays = []
+  let holidays_ = HolidayUtil.getHolidays(year)
+  // 若当年无节日安排 则去上年度
+  for(let i=0;i<holidays_.length;i++) {
+    let s = holidays_[i].toString()
+    let [date, name, target] = s.split(" ")
+    if(date === target) {
+      let date = Solar.fromDate(new Date(target))
+      let year = (date.getYear() + "").padStart(4, "0")
+      let month = (date.getMonth() + "").padStart(2, "0") 
+      let day = (date.getDay() + "").padStart(2, "0") 
+      holidays.push({
+        title: `${year}年${month}月${day}日 ${name}`,
+        name: name,
+        date: date,
+        year: year,
+        month: month,
+        day: day
+      })
+    }
+  }
+
+  return holidays
 }
 
 
@@ -216,4 +254,5 @@ module.exports = {
   GetDaysOfYear: _getDaysOfYear,
   GetWeekHeader: _getWeekHeader,
   GetDaysPerMonthOfYear: _getDaysPerMonthOfYear,
+  GetHolidays: _getHolidays,
 }
