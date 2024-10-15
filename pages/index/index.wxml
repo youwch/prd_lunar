@@ -114,8 +114,8 @@
     <view class="holiday-title font-title-small-bold color-func-red-normal">
       放假安排
     </view>
-    <view class="holiday-title font-text-sub color-text-normal">
-      依据：{{holidayPaper}}
+    <view wx:if="{{holidayPapers[selectedDay.year]}}" class="holiday-title font-text-sub color-text-normal">
+      依据：{{holidayPapers[selectedDay.year]}}
     </view>
     <picker-view indicator-style="height: 50px;" style="width: 100%; height: 150px;" value="{{holidayValue}}" bindchange="selectHoliday">
       <picker-view-column>

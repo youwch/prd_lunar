@@ -39,7 +39,7 @@ Page({
     lunarMonthIndex: 0,
     // 用于放假安排
     showSelectHoliday: false,  // 是否显示假期选择
-    holidayPaper: "国务院办公厅关于2024年部分节假日安排的通知（国办发明电〔2023〕7号）",  // 假期标题
+    holidayPapers: null,  // 假期标题
     holidayValue: 0, // 弹出框列表的选中索引
     holidays: [],  // 获取的假期 包括name用于显示 和date 是solar对象用于日期选择
     // 用于显示宜忌
@@ -66,8 +66,14 @@ Page({
         if(res.statusCode === 200 && res.data) {
           let names = res.data.names
           let data = res.data.data
+          let docs = res.data.docs
           if(names || data) {
             HolidayUtil.fix(names, data)
+          }
+          if(docs) {
+            that.setData({
+              holidayPapers: docs
+            })
           }
         }
       },
