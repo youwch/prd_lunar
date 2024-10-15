@@ -122,6 +122,17 @@ function _getDayInfo(solarDay) {
       day.jiari = h.name
     }
   }
+  // 三伏与数九 一般不会同时出现
+  let fujiu = lunar.getFu()
+  if(fujiu) {
+    day.fujiu = `${fujiu.getName()}第${fujiu.getIndex()}天`
+  } else {
+    fujiu = lunar.getShuJiu()
+    if(fujiu) {
+      day.fujiu = `${fujiu.getName()}第${fujiu.getIndex()}天`
+    }
+  }
+
 
   // 根据放假安排计算法定假日当天
   // if(day.month === 1 && day.day === 1) {
@@ -246,6 +257,39 @@ function _getHolidays(year) {
   return holidays
 }
 
+// 数字转汉字 局限性在于长度
+function _numToHan(num) {
+  let units = ["万", "千", "百", "十"]
+  let hans = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九"]
+  let str = ""
+
+  let len = units.length
+  for(let i=0;i<len;i++) {
+    let n = Math.floor(num / Math.pow(10, len - i))
+    console.log(n)
+    if(n !== 0) {
+      str = str + hans[n] + units[i]
+      num = num - n * Math.pow(10, len - i)
+    } else {
+      if(i !== len - 1) {
+        str = str + "零"
+      }
+    }
+  }
+
+  if(num !== 0) {
+    str = str + hans[num]
+  }
+
+  for(let j=2;j<len;j++) {
+    str.replace("零" * j, "零")
+  }
+  if(str.startsWith("零")) {
+    str = str.substring(1)
+  }
+  
+  return str
+}
 
 module.exports = {
   NewDay: _newDay,
@@ -255,4 +299,5 @@ module.exports = {
   GetWeekHeader: _getWeekHeader,
   GetDaysPerMonthOfYear: _getDaysPerMonthOfYear,
   GetHolidays: _getHolidays,
+  NumToHan: _numToHan,
 }

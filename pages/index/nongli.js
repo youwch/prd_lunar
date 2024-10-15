@@ -1,7 +1,9 @@
 // pages/index/nongli.js
-const {Solar, SolarWeek} = require('lunar-javascript')
+const {Solar, SolarWeek, LunarYear } = require('lunar-javascript')
 
 const { CONFIG_firstDayOfWeek, CONFIG_ganzhiYear, CONFIG_ganzhiMonth, CONFIG_zishi, CONFIG_sect} = require('../../utils/config')
+
+const {NumToHan} = require('../../utils/func')
 
 Page({
 
@@ -9,6 +11,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    scrollHeight: 0,
     selectedDay: null,
     selectedTimes: [],
     selectedTime: {},  // 选中的时间
@@ -35,9 +38,16 @@ Page({
       solarDay = Solar.fromYmd(year, month, day)
     }
 
+    // scroll高度
+    let totalHeight = wx.getWindowInfo().windowHeight
+    let totalWidth = wx.getWindowInfo().windowWidth
+    let itemsHeight = 228 * totalWidth / 750
+    let sh = totalHeight - itemsHeight
+
     // 是否显示查询 避免无限页面循环
     this.setData({
-      ifQuery: query
+      ifQuery: query,
+      scrollHeight: sh,
     })
 
     this.setDay(solarDay)
@@ -237,6 +247,16 @@ Page({
     day.jiuxingQimenBamen = jiuxing.getBaMenInQiMen()
     day.jiuxingXuankong = jiuxing.getNameInXuanKong()
     day.jiuxingXuankongJixiong = jiuxing.getLuckInXuanKong()
+
+    // 阴历年
+    let lunarYear = LunarYear.fromYear(lunar.getYear())
+    // 黄帝纪元
+    day.kaiyuan = NumToHan(day.year + 2697)
+    // 三元九运
+    day.yuan = lunarYear.getYuan()
+    day.yun = lunarYear.getYun()
+    // 灶马头
+    day.Zaomatou = `${lunarYear.getTouLiang()},${lunarYear.getCaoZi()},${lunarYear.getHuaShou()},${lunarYear.getZhiShui()},${lunarYear.getTuoGu()},${lunarYear.getTuoGu()},${lunarYear.getKanCan()},${lunarYear.getGongZhu()},${lunarYear.getJiaTian()},${lunarYear.getFenBing()},${lunarYear.getDeJin()},${lunarYear.getRenBing()},${lunarYear.getRenChu()}`
 
     return day
   },

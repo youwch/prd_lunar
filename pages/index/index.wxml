@@ -70,7 +70,7 @@
 <!-- 农历信息 -->
 <view class="column today">
   <view class="font-text-small color-text-subtitle">
-    {{selectedDay.lunarYearshengxiao}}年 第{{selectedDay.weekTotal}}周 星期{{selectedDay.week}} {{selectedDay.xingzuo}}座
+    {{selectedDay.lunarYearshengxiao}}年 第{{selectedDay.weekTotal}}周 星期{{selectedDay.week}} {{selectedDay.xingzuo}}座 {{selectedDay.fujiu}}
   </view>
   <view class="nongli row row-center">
     <view class="nongli-left column column-between">

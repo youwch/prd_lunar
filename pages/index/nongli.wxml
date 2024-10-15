@@ -4,7 +4,7 @@
     <view class="text-center font-title-small color-text-subtitle">{{selectedDay.year}}年{{selectedDay.month}}月{{selectedDay.day}}日</view>
     <view class="trangle trangle_" bind:tap="showSelectDate" />
   </view>
-  <view class="row row-center row-around">
+  <view class="header-2 row row-center row-around">
     <view class="arrow-left" bind:tap="preDay" />
     <view>
       <view class="text-center font-title-large color-func-red-normal">{{selectedDay.lunarMonth}}月{{selectedDay.lunarDay}}</view>
@@ -14,6 +14,11 @@
     <view class="arrow-right" bind:tap="nextDay" />
   </view>
 
+  <scroll-view
+    class="column colum-x-center"
+    scroll-y="true"
+    style="height: {{scrollHeight}}px;"
+  >
   <!-- 今日宜忌 -->
   <view class="row row-center yiji">
     <view>
@@ -39,6 +44,12 @@
 
   <!-- 今日信息 -->
   <view class="content column colum-x-center font-text-large color-text-title">
+    <view class="row row-center row-around r1 border-top boder-left boder-right">
+      <view class="font-text-large color-gold-normal">黄帝纪元</view>
+      <view>{{" " + selectedDay.kaiyuan}}年</view>
+      <view>{{" " + selectedDay.yuan + "" + selectedDay.yun}}</view>
+    </view>
+
     <view class="row row-center r1 border-top boder-bottom boder-left boder-right">
       <view class="r1c1  boder-right">
         <span class="font-text-large color-gold-normal">{{selectedDay.dayTianshenType}}</span>
@@ -123,6 +134,7 @@
         </view>
       </view>
     </view>
+
     <view class="width710 row row-center boder-left boder-right boder-bottom">
       <view class="r3c1 row row-center">
         <span class="r3c1-text-v font-text-large color-gold-normal">建除十二神</span>
@@ -187,6 +199,11 @@
         </view>
       </view>
     </view>
+
+    <view class="r7 width710 column column-x-center boder-left boder-right boder-bottom">
+      <view class="font-text-large color-gold-normal">灶马头</view>
+      <view class="margin-top-10 geyao-content">{{selectedDay.Zaomatou}}</view>
+    </view>
   </view>
 
   <!-- 时辰信息 -->
@@ -199,7 +216,7 @@
     <view class="column column-y-center colum-x-center border-top boder-left boder-right boder-bottom">
       <view class="width710 panding-all-20 row row-center row-around">
         <view wx:for="{{selectedTimes}}" wx:key="id">
-          <view class="shi {{item.ganzhi === selectedTime.ganzhi ? 'shi-select' : item.ganzhi === nowTime.ganzhi? 'shi-now' : ''}}" data-item="{{item}}" bind:tap="changeTime">
+          <view class="shi {{item.ganzhi === selectedTime.ganzhi ? 'shi-select' : (item.minMin === nowTime.minMin && item.maxMin === nowTime.maxMin)? 'shi-now' : ''}}" data-item="{{item}}" bind:tap="changeTime">
             {{item.ganzhi}}时<span class="{{item.tianshenJixiong === '吉' ? 'color-func-red-normal' : 'color-text-title'}}">{{' ' + item.tianshenJixiong}}</span>
           </view>
         </view>
@@ -262,6 +279,7 @@
       </view>
     </view>
   </view>
+  </scroll-view>
 </view>
 
 
