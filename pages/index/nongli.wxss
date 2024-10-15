@@ -305,3 +305,10 @@
   color: #1D2129;
   line-height: 28rpx;
 }
+
+button {
+  background-color: #ffffff;
+  color: #1D2129;
+  font-size: 28rpx;
+  font-weight: normal;
+}

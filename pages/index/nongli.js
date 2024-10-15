@@ -444,4 +444,14 @@ Page({
       timePositionCai: "",
     }
   },
+
+  // 分享转发
+  onShareAppMessage() {
+    let title = `文辰日历-万年历 ${this.data.selectedDay.lunarMonth}月${this.data.selectedDay.lunarDay}`
+    let url = `/pages/index/nongli?year=${this.data.selectedDay.year}&month=${this.data.selectedDay.month}&day=${this.data.selectedDay.day}&query=true`
+    return {
+      title: title,
+      path: url
+    }
+  },
 })

@@ -279,6 +279,11 @@
       </view>
     </view>
   </view>
+
+  <!-- 分享 -->
+  <view class="content column colum-x-center font-text-large color-text-title">
+    <button class="share-bt" open-type="share">分享</button >
+  </view>
   </scroll-view>
 </view>
 

@@ -375,4 +375,12 @@ Page({
       url: url,
     })
   },
+
+  // 分享转发
+  onShareAppMessage() {
+    return {
+      title: "文辰日历",
+      path: '/pages/index/index'
+    }
+  },
 })

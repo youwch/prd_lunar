@@ -32,6 +32,10 @@ Page({
     let year = options.year
     let month = options.month
     let day = options.day
+
+    let jiOrXiong = options.yiji
+    let selectedJixiong = options.content
+
     if(!year || !month || !day) {
       let dayInfo = GetDayInfo(nowDay)
       this.setData({
@@ -49,6 +53,9 @@ Page({
     let selectedYear = this.data.selectedDay.year
     let solarYear = SolarYear.fromYear(selectedYear)
     let daysCollection = GetDaysPerMonthOfYear(solarYear)
+    if(jiOrXiong && selectedJixiong) {
+      daysCollection = setZeri(jiOrXiong, selectedJixiong, daysCollection)
+    }
 
     // 星期头
     let weekHeader = ["月份"]
@@ -64,6 +71,8 @@ Page({
       daysCollection: daysCollection,
       weekHeader: weekHeader,
       scrollHeight: sh,
+      jiOrXiong: jiOrXiong,  // 宜还是忌
+      selectedJixiong: selectedJixiong,  // 选择的宜或忌的事项
     })
   },
 
@@ -150,7 +159,22 @@ Page({
       selectedYear: selectedYear,
       daysCollection: daysCollection
     })
-  }
+  },
+
+  // 分享转发
+  onShareAppMessage() {
+    let title = `文辰日历-吉日查询 ${this.data.selectedYear}年`
+    let url = `/pages/index/zeji?year=${this.data.selectedDay.year}&month=${this.data.selectedDay.month}&day=${this.data.selectedDay.day}`
+
+    if(this.data.jiOrXiong && this.data.selectedJixiong) {
+      title = `${title}${this.data.jiOrXiong}${this.data.selectedJixiong}`
+      url = `${url}&yiji=${this.data.jiOrXiong}&content=${this.data.selectedJixiong}`
+    }
+    return {
+      title: title,
+      path: url
+    }
+  },
 })
 
 function setZeri(yiOrji, content, daysCollection) {
