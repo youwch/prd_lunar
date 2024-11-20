@@ -109,27 +109,7 @@ Page({
 
   setHolidays(year) {
     let holidays = GetHolidays(year)
-    // 去重假期
-    // let holidays = []
-    // let holidays_ = HolidayUtil.getHolidays(year)
-    // // 若当年无节日安排 则去上年度
-    // for(let i=0;i<holidays_.length;i++) {
-    //   let s = holidays_[i].toString()
-    //   let [date, name, target] = s.split(" ")
-    //   if(date === target) {
-    //     let date = Solar.fromDate(new Date(target))
-    //     let year = (date.getYear() + "").padStart(4, "0")
-    //     let month = (date.getMonth() + "").padStart(2, "0") 
-    //     let day = (date.getDay() + "").padStart(2, "0") 
-    //     holidays.push({
-    //       name: `${year}年${month}月${day}日 ${name}`,
-    //       date: date,
-    //       year: year,
-    //       month: month,
-    //       day: day
-    //     })
-    //   }
-    // }
+    
     this.setData({
       holidays: holidays
     })
@@ -337,6 +317,12 @@ Page({
     daysCollection[preMonthIndex] = preDayCollection
     daysCollection[monthIndex] = dayCollection
     daysCollection[nextMonthIndex] = nextDayCollection
+
+    // 根据选择天的年份判断是否更新 放假安排的列表
+    if(this.data.selectedDay && (day.year != this.data.selectedDay.year)) {
+      console.log(day.year)
+      this.setHolidays(day.year)
+    }
 
     this.setData({
       selectedDay: day,
