@@ -1,0 +1,12 @@
+/* pages/login/login.wxss */
+.login-wechat {
+  position: absolute;
+  width: 94rpx;
+  height: 94rpx;
+  bottom: 120rpx;
+}
+
+.login-wechat:active {
+  opacity: 0.5;
+  transition: 0.2s;
+}

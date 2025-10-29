@@ -1,0 +1,39 @@
+/* components/base/input-online.wxss */
+.input-container {
+  width: 616rpx;
+  height: 94rpx;
+  box-sizing: border-box;
+  box-shadow: 0px 2px 7px 0px rgba(0, 0, 0, 0.0954);
+  background: rgba(255, 255, 255, 0.7);
+  border: 2rpx solid;
+  border-radius: 47rpx;
+  border-color: white;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: start;
+}
+
+.icon {
+  position: relative;
+  left: 36rpx;
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.input {
+  position: relative;
+  left: 60rpx;
+  font-size: 40rpx;
+  font-weight: normal;
+  width: 80%;
+  color: #1D2129;
+}
+
+.tips {
+  margin-top: 10rpx;
+  margin-left: 36rpx;
+  font-size: 30rpx;
+  font-weight: normal;
+  color: #F53F3F;
+}

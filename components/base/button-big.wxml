@@ -1,0 +1,4 @@
+<!--components/base/button-big.wxml-->
+<view class="button-area">
+  <view class="button-text">{{text}}</view>
+</view>

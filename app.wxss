@@ -6,16 +6,40 @@ page {
   width: 750rpx;
 }
 
+.width-580 {
+  width: 580rpx;
+}
+
+.margin-left-6 {
+  margin-left: 6rpx;
+}
+
 .margin-left-20 {
   margin-left: 20rpx;
+}
+
+.margin-top-6 {
+  margin-top: 6rpx;
 }
 
 .margin-top-10 {
   margin-top: 10rpx;
 }
 
+.margin-top-20 {
+  margin-top: 20rpx;
+}
+
 .margin-top-30 {
   margin-top: 30rpx;
+}
+
+.margin-top-175 {
+  margin-top: 175rpx;
+}
+
+.margin-top-250 {
+  margin-top: 250rpx;
 }
 
 .oneline-text {

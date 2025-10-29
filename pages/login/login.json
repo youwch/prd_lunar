@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "用户登录",
+  "homeButton": true,
+  "usingComponents": {
+    "gisify_input": "/components/base/input-online",
+    "gisify_button": "/components/base/button-big",
+    "gisify_protocol": "/components/protocal/protocal"
+  }
+}

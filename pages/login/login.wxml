@@ -1,0 +1,50 @@
+<!--pages/login/login.wxml-->
+<view class="column colum-x-center">
+  <gisify_input
+    class="margin-top-250"
+    inputType="text"
+    showText="请输入中国大陆手机号"
+    bindsend="handleInputPhone"
+  />
+
+  <view class="width-580 margin-top-6 font-text-large color-func-red-click">
+    {{ inputTips }}
+  </view>
+
+  <view
+    class="width-580 margin-top-20 row"
+    bind:tap="handleShowProtocol"  
+  >
+    <radio 
+      checked="{{agree}}"
+      color="#FE584B"
+    />
+    <view class="margin-left-6 font-text-large color-text-title">
+      我已阅读并同意
+      <span
+        class="color-blue-click"
+      >
+        {{protocolName}}
+      </span>
+      ，未注册的手机号将自动创建账号
+    </view>
+  </view>
+
+  <gisify_button
+    class="margin-top-175"
+    text="获取验证码"
+    bind:tap="handleGetVerifyCode"
+  />
+
+  <image
+    class="login-wechat"
+    src="https://meigo.gisify.com/f/icon/wechat.svg"
+    bind:tap="handleLoginWechat"
+  />
+</view>
+
+<gisify_protocol
+  show="{{showProtocol}}"
+  protocolName="{{protocolName}}"
+  bindsend="handleAgree"
+/>

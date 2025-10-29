@@ -1,0 +1,27 @@
+/* components/base/button-big.wxss */
+.button-area {
+  width: 616rpx;
+  height: 94rpx;
+  border-radius: 47rpx;
+  opacity: 1;
+  background: #FE584B;
+  box-sizing: border-box;
+  border-image: linear-gradient(109deg, rgba(255, 255, 255, 0.7526) 15%, rgba(255, 255, 255, 0) 59%, rgba(255, 255, 255, 0.7511) 97%) 1;
+  backdrop-filter: blur(16rpx);
+  box-shadow: 0px 2px 7px 0px rgba(0, 0, 0, 0.0954);
+}
+
+.button-area:active {
+  opacity: 0.5;
+  transition: 0.2s;
+}
+
+.button-text {
+  color: white;
+  font-size: 28rpx;
+  font-weight: 500;
+  line-height: normal;
+  text-align: center;
+  letter-spacing: 0px;
+  line-height: 90rpx;
+}

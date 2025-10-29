@@ -1,0 +1,15 @@
+<!--components/base/input-online.wxml-->
+<view class="input-container">
+  <image class="icon" src="{{img}}" />
+  <input class="input"
+    type="{{inputType}}"
+    password="{{ifPassword==true}}"
+    placeholder="{{showText}}"
+    confirm-type="go"
+    placeholder-style="color:#C9CDD4;font-size:32rpx"
+    disabled="{{noInput==true}}"
+    value="{{value}}"
+    bindinput="send"
+  />
+</view>
+<view class="tips">{{tips}}</view>
