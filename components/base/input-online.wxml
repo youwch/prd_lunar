@@ -1,7 +1,7 @@
 <!--components/base/input-online.wxml-->
 <view class="input-container">
-  <image class="icon" src="{{img}}" />
-  <input class="input"
+  <image wx:if="{{ ifImg }}" class="icon" src="{{img}}" />
+  <input class="input {{ifAglinCenter? 'input-code': ''}}"
     type="{{inputType}}"
     password="{{ifPassword==true}}"
     placeholder="{{showText}}"
@@ -10,6 +10,7 @@
     disabled="{{noInput==true}}"
     value="{{value}}"
     bindinput="send"
+    focus="{{autoFocus}}"
   />
 </view>
 <view class="tips">{{tips}}</view>

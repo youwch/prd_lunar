@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "用户登录",
+  "usingComponents": {
+    "gisify_input": "/components/base/input-online",
+    "gisify_button": "/components/base/button-big"
+  }
+}

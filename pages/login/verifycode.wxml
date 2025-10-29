@@ -1,0 +1,37 @@
+<!--pages/login/verifycode.wxml-->
+<view class="column colum-x-center">
+
+  <view class="font-title-medium color-text-title margin-top-175">请输入验证码</view>
+
+  <veiw class="margin-top-20">
+    <span class="font-text-small color-text-normal">已发送至</span>
+    <span class="font-text-small-bold color-text-title margin-left-20">{{"+86 " + displayPhone}}</span>
+  </veiw>
+
+  <gisify_input
+    class="margin-top-30"
+    inputType="number"
+    showText=""
+    bindsend="handleInputCode"
+    ifImg="{{false}}"
+    ifAglinCenter="{{true}}"
+    autoFocus="{{true}}"
+    tips="{{inputTips}}"
+  />
+
+  <view class="font-text-small margin-top-20">
+    <span
+      class="{{second == 0 ? 'color-primary-light-normal' : 'color-text-normal'}}"
+      bind:tap="{{second == 0 ? 'handleGetVerifyCode' : ''}}"
+    >
+      重新发送
+    </span>
+    <span wx-if="{{second > 0}}" class="color-text-normal">{{second}} 秒</span>
+  </view>
+  
+  <gisify_button
+    class="margin-top-175"
+    text="登录"
+    bind:tap="handleLoginWithVerifyCode"
+  />
+</view>

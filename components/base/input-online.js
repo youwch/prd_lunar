@@ -5,6 +5,10 @@ Component({
    * 组件的属性列表
    */
   properties: {
+    ifImg: {
+      type: Boolean,
+      value: true,
+    },
     img: {
       type: String,
       value: "https://meigo.gisify.com/f/img/person.png"
@@ -32,6 +36,18 @@ Component({
     tips: {
       type: String,
       value: ""
+    },
+    ifAglinCenter: {
+      type: Boolean,
+      value: false,
+    },
+    inputType: {
+      type: String,
+      value: "text",
+    },
+    autoFocus: {
+      type: Boolean,
+      value: false,
     }
   },
 

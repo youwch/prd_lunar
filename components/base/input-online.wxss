@@ -30,10 +30,15 @@
   color: #1D2129;
 }
 
+.input-code {
+  text-align: center;
+  letter-spacing: 20rpx;
+}
+
 .tips {
   margin-top: 10rpx;
   margin-left: 36rpx;
-  font-size: 30rpx;
+  font-size: 28rpx;
   font-weight: normal;
-  color: #F53F3F;
+  color: #CB2634;
 }

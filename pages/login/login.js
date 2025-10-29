@@ -83,14 +83,25 @@ Page({
     let url = `${apiLoginCode}?phone=${this.data.phone}`
     HttpHandler("get", url, null, null, null)
     .then(res => {
-      console.log(res)
+      wx.showToast({
+        title: '已成功发送',
+        icon: "success",
+        duration: 1500,
+        success: () => {
+          // 发送成功 跳转到验证码输入页面
+          setTimeout(() => {
+            wx.navigateTo({
+              url: `/pages/login/verifycode?phone=${this.data.phone}`,
+            })
+          }, 1500)
+        }
+      })
     })
     .catch(e => {
-      console.log(e)
       wx.showToast({
         title: e.message,
         icon: "error",
-        duration: 2000,
+        duration: 1500,
       })
     })
   },

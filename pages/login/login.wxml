@@ -2,14 +2,11 @@
 <view class="column colum-x-center">
   <gisify_input
     class="margin-top-250"
-    inputType="text"
+    inputType="number"
     showText="请输入中国大陆手机号"
     bindsend="handleInputPhone"
+    tips="{{inputTips}}"
   />
-
-  <view class="width-580 margin-top-6 font-text-large color-func-red-click">
-    {{ inputTips }}
-  </view>
 
   <view
     class="width-580 margin-top-20 row"
