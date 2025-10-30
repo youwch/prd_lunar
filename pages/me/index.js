@@ -1,5 +1,6 @@
 // pages/me/index.js
 import { HttpHandler } from '../../utils/request';
+import { JWTPayload } from '../../utils/token'
 import { API } from '../../config/api'
 
 Page({
@@ -12,17 +13,46 @@ Page({
   },
 
   onLoad() {
-    // 查询绑定的应用
-    HttpHandler("get", API.GET_THIRD_ACCOUNT, null, null, null)
-    .then(res => {
-      console.log("thirdapps ", res)
-    })
+    
   },
 
   onShow() {
     const tabBar = this.getTabBar()
     tabBar.setData({
       selected: 1
+    })
+
+    let token = wx.getStorageSync('TOKEN')
+    if(token) {
+      let t = new JWTPayload(token)
+      if(!t.isValid) {
+        // 如果 token 非法或过期
+        wx.showToast({
+          title: '登录已过期',
+          icon: "error",
+          duration: 1500
+        })
+        wx.removeStorageSync('TOKEN')
+      } else {
+        // 查询绑定的应用
+        HttpHandler("get", API.GET_THIRD_ACCOUNT, null, null, null)
+        .then(res => {
+          console.log("thirdapps ", res)
+        })
+        .catch(e => {
+          wx.showToast({
+            title: e.message,
+            icon: "error",
+            duration: 1500,
+          })
+        })
+      }
+    }
+  },
+
+  handleNavLogin() {
+    wx.navigateTo({
+      url: '/pages/login/login',
     })
   },
 

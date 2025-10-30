@@ -19,7 +19,10 @@ const HttpHandler = (method, url, params, headers, data) => {
     "X-Gisify-Key": key,
     "X-Gisify-Timestamp": ts,
     "X-Gisify-Random": rd,
-    "Authorization": token ? `Bearer ${token}` : null,
+  }
+
+  if(token) {
+    _headers['Authorization'] = `Bearer ${token}`
   }
 
   return new Promise((resolve, reject) => {
