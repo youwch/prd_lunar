@@ -3,7 +3,10 @@ import { VerifyPhone } from '../../utils/verify';
 import { HttpHandler } from '../../utils/request';
 import { API } from '../../config/api'
 
+const app = getApp()
 const apiLoginCode = API.GET_LOGIN_CODE
+const apiLoginWechat = API.LOGIN_WECHAT
+const key = app.globalData.GISIFY_KEY
 
 Page({
 
@@ -108,6 +111,54 @@ Page({
 
   // 微信登录
   handleLoginWechat() {
-
+    wx.login({
+      success: (res) => {
+        if(res.code) {
+          let deviceInfo = wx.getDeviceInfo()
+          let data = {
+            code: res.code,
+            device_name: `${deviceInfo.brand}-${deviceInfo.model}`,
+            device_finger: "",
+            app_key: key,
+          }
+          HttpHandler("post", apiLoginWechat, null, null, data)
+          .then(res => {
+            console.log("new",res)
+            wx.setStorageSync('TOKEN', res)
+            wx.showToast({
+              title: '登录成功',
+              icon: "success",
+              duration: 1500,
+              success: () => {
+                // 发送成功 跳转到个人页
+                wx.switchTab({
+                  url: `/pages/me/index`,
+                })
+              }
+            })
+          })
+          .catch(e => {
+            wx.showToast({
+              title: e.message,
+              icon: "error",
+              duration: 1500,
+            })
+          })
+        } else {
+          wx.showToast({
+            title: '获取登录码失败',
+            icon: "error",
+            duration: 1500,
+          })
+        }
+      },
+      fail: () => {
+        wx.showToast({
+          title: '登录失败',
+          icon: "error",
+          duration: 1500,
+        })
+      },
+    })
   },
 })

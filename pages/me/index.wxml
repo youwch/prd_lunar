@@ -4,4 +4,7 @@
   <view class="font-title-small color-text-normal comming2">欢迎提出宝贵需求</view>
   <view class="font-title-small color-text-normal comming2">联系方式: u@moni.xin</view>
   <view class="font-title-small color-text-normal comming2">或在评价中留言</view>
+  <view bind:tap="handleBindWechat">绑定微信</view>
+  <view bind:tap="handleUnbindWechat">解绑微信</view>
+  <view bind:tap="handleLogout">退出登录</view>
 </view>
