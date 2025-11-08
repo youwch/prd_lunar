@@ -8,7 +8,11 @@ Component({
     text: {
       type: String,
       value: "按钮"
-    }
+    },
+    disable: {
+      type: Boolean,
+      value: false,
+    },
   },
 
   /**

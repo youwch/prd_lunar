@@ -1,4 +1,7 @@
 <!--components/base/button-big.wxml-->
-<view class="button-area">
-  <view class="button-text">{{text}}</view>
+<view class="button-area {{disable == true ? 'button-disable' : 'button-enable'}}"
+>
+  <view
+    class="button-text"
+  >{{text}}</view>
 </view>

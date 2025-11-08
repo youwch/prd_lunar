@@ -48,7 +48,7 @@
   text-align: center;
   letter-spacing: 0rpx;
 
-  background: linear-gradient(270deg, #FE3A4F 0%, #FF845B 56%, #FF5B65 100%);
+  background: linear-gradient(270deg, #F53F3F 0%, #F99057 56%, #F53F3F 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -70,7 +70,7 @@ p {
 }
 
 span {
-  color: blue;
+  color: #0E42D2;
 }
 
 .bt {
@@ -91,7 +91,7 @@ span {
   font-weight: 500;
   line-height: 60rpx;
   letter-spacing: 0rpx;
-  color: #ABABAB;
+  color: #86909C;
 }
 
 .bt-agree:active {
@@ -104,7 +104,7 @@ span {
   height: 60rpx;
   padding: 0rpx 0rpx;
   border-radius: 0rpx;
-  border-left: 1rpx solid rgba(254, 88, 75, 1);
+  border-left: 1rpx solid #F53F3F;
   text-align: center;
   /* background: rgba(254, 88, 75, 0.1598); */
   background: #ffffff;
@@ -112,5 +112,5 @@ span {
   font-weight: 800;
   line-height: 60rpx;
   letter-spacing: 0rpx;
-  color: #F6656A;
+  color: #F53F3F;
 }

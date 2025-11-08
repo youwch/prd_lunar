@@ -1,0 +1,54 @@
+<!--pages/me/cash.wxml-->
+<view class="column colum-x-center colum-x-center">
+  <view
+    class="width-580 margin-top-250"
+  >
+    <span
+      class="font-text-large color-text-title"
+    >
+      100积分=1元
+    </span>
+  </view>
+  <view
+    class="width-580 margin-top-20"
+  >
+    <span
+      class="font-text-large color-text-title"
+    >
+      积分将提现到微信钱包中
+    </span>
+    
+  </view>
+  <gisify_input
+    class="margin-top-20"
+    inputType="number"
+    showText="请输入要提取的积分数量"
+    bindsend="handleInputScore"
+    value="{{scoreToCash}}"
+  />
+  <view class="margin-top-20 width-580">
+    <span
+      class="font-text-large color-text-title"
+    >
+      可用积分
+    </span>
+    <span
+      class="font-title-small-bold color-text-title margin-left-6"
+    >
+      {{ scoreAvailable }}
+    </span>
+    <span
+      class="font-text-small color-blue-click margin-left-16"
+      bind:tap="handleSetAllScore"
+    >
+      全部提取
+    </span>
+  </view>
+
+  <gisify_button
+    class="margin-top-175"
+    text="提取"
+    bind:tap="{{ canCash ? 'handleCash' : ''}}"
+    disable="{{ !canCash }}"
+  />
+</view>

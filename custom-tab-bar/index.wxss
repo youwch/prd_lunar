@@ -34,7 +34,7 @@
   letter-spacing: 0rpx;
   margin-top: 6rpx;
 
-  background: linear-gradient(90deg, #FE264D 5%, #FF8F5C 92%);
+  background: linear-gradient(90deg, #F53F3F 5%, #F99057 92%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

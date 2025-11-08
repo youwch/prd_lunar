@@ -1,9 +1,9 @@
 <!--index.wxml-->
 <view class="header row row-between">
   <view class="header-left row row-between">
-    <view class="func-box row row-center">
+    <view class="func-box row row-center" bind:tap="showSelectDate">
       <view class="font-text-large">{{selectedDay.year}}年{{selectedDay.month}}月{{selectedDay.day}}日</view>
-      <view class="trangle" bind:tap="showSelectDate" />
+      <view class="trangle" />
     </view>
   </view>
   <view class="header-right row row-between row-center"> 
@@ -72,7 +72,7 @@
   <view class="font-text-small color-text-subtitle">
     {{selectedDay.lunarYearshengxiao}}年 第{{selectedDay.weekTotal}}周 星期{{selectedDay.week}} {{selectedDay.xingzuo}}座 {{selectedDay.fujiu}}
   </view>
-  <view class="nongli row row-center">
+  <view class="nongli row row-center" bind:tap="toNongli">
     <view class="nongli-left column column-between">
       <view class="font-title-small-bold color-text-title">
         农历 {{selectedDay.lunarMonth}}月{{selectedDay.lunarDay}}
@@ -91,7 +91,7 @@
         <view class="font-text-sub color-text-normal oneline-text oneline-text yi-ji-string">{{selectedDay.jiString}}</view>
       </view>
     </view>
-    <view class="arrow-right-kong" bind:tap="toNongli" />
+    <view class="arrow-right-kong" />
   </view>
   <view wx:if="{{selectedDay.lunarFestivals.length >0 || selectedDay.lunarOtherFestivals.length >0 || selectedDay.solarFestivals.length >0 || selectedDay.solarOtherFestivals.length >0}}" class="festival font-text-sub">
     <span class="tag-red" wx:for="{{selectedDay.lunarFestivals}}" wx:key="id">{{item}}</span>

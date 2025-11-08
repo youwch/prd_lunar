@@ -8,4 +8,6 @@
   <view bind:tap="handleBindWechat">绑定微信</view>
   <view bind:tap="handleUnbindWechat">解绑微信</view>
   <view bind:tap="handleLogout">退出登录</view>
+  <view bind:tap="handleQueryScoreSum">{{ scoreAvailable }}, {{ scoreExpect }}</view>
+  <view bind:tap="handleNavCash">红包测试</view>
 </view>

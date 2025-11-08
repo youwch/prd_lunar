@@ -13,10 +13,6 @@ Component({
       type: String,
       value: "https://meigo.gisify.com/f/img/person.png"
     },
-    theType: {
-      type: String,
-      value: "text"
-    },
     showText: {
       type: String,
       value: "something"

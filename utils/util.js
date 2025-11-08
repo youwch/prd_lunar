@@ -14,6 +14,12 @@ const formatNumber = n => {
   return n[1] ? n : `0${n}`
 }
 
+const IsInt = (o) => {
+  let reg =  /^[1-9]\d*$/
+  return reg.test(o)
+}
+
 module.exports = {
   formatTime,
+  IsInt,
 }

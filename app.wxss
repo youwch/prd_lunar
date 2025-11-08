@@ -14,6 +14,10 @@ page {
   margin-left: 6rpx;
 }
 
+.margin-left-16 {
+  margin-left: 16rpx;
+}
+
 .margin-left-20 {
   margin-left: 20rpx;
 }

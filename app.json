@@ -5,7 +5,8 @@
     "pages/index/nongli",
     "pages/me/index",
     "pages/login/login",
-    "pages/login/verifycode"
+    "pages/login/verifycode",
+    "pages/me/cash"
   ],
   "window": {
     "navigationBarTextStyle": "black",
