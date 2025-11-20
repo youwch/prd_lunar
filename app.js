@@ -3,8 +3,13 @@
 
 App({
   globalData: {
-    GISIFY_KEY: "590583559027185031",
-    GISIFY_SECRET: "al1B4lwwBfPWB3WyAQl7",
+    // local
+    // GISIFY_KEY: "590583559027185031",
+    // GISIFY_SECRET: "al1B4lwwBfPWB3WyAQl7",
+    
+    // remote
+    GISIFY_KEY: "593910953322519618",
+    GISIFY_SECRET: "mPKTV8FC8LMCOgOO9Blt",
   },
 
   onLaunch() {

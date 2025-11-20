@@ -1,6 +1,9 @@
 module.exports = {
-  SERVER: "http://127.0.0.1:7990",
-  SERVER2: "http://127.0.0.1:7991",
+  // SERVER: "http://127.0.0.1:7990",
+  // SERVER2: "http://127.0.0.1:7992",
+
+  SERVER: "http://47.120.37.24:7990",
+  SERVER2: "http://47.120.37.24:7992",
   API: {
     LOGOUT: "/logout",
     GET_LOGIN_CODE: "/login/code",
@@ -9,5 +12,6 @@ module.exports = {
     GET_THIRD_ACCOUNT: "/api/m/third",
     GET_MY_SOCRE_SUM: "/m/score/sum",
     CASH_MY_SOCRE: "/m/score/cash",
+    GET_PACKAGE_INFO: "/m/score/pacakge",
   },
 }
