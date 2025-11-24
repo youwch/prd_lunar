@@ -85,10 +85,9 @@ Page({
         title: "正在提取积分",
       })
 
+      // 获取 package_info
       HttpHandler2('post', apiCash, null, null, data)
       .then(res => {
-        // 获取 package_info
-        console.log("package_info ", res)
         // appid: "wx68af7d8a7490fa2f"
         // bill_id: "1330006484505542511200041921146513"
         // created_at: "2025-11-20T14:50:44.736828+08:00"
@@ -122,16 +121,20 @@ Page({
               })
             },
             fail(e) {
-              console.log("取消")
               // e => errMsg:"requestMerchantTransfer:fail:internao err" errno:4 result:"cancel"
-              console.log(e)
+              // console.log(e)
               wx.hideLoading()
 
               // 取消付款
-              // wx.showLoading({
-              //   title: "正在取消",
-              // })
-              // HttpHandler2('delete', apiCash, null, null, data)
+              // 取消失败则由服务端订单过期自行处理
+              wx.showLoading({
+                title: "正在取消",
+              })
+              let url = `${apiCash}/${res.id}`
+              HttpHandler2('delete', url, null, null, null)
+              .then(res => {
+                wx.hideLoading()
+              })
             }
           })
         } else {

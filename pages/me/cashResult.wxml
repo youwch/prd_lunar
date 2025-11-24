@@ -1,2 +1,4 @@
 <!--pages/me/cashResult.wxml-->
-<text>pages/me/cashResult.wxml</text>
+<view>金额 {{amount}}</view>
+<view>时间 {{time}}</view>
+<view>单号 {{id}}</view>
