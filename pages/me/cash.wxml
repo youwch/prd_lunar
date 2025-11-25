@@ -1,5 +1,5 @@
 <!--pages/me/cash.wxml-->
-<view class="column colum-x-center colum-x-center">
+<view class="column colum-x-center">
   <view
     class="width-580 margin-top-250"
   >

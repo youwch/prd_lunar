@@ -1,4 +1,6 @@
 {
   "navigationBarTitleText": "提取结果",
-  "usingComponents": {}
+  "usingComponents": {
+    "gisify_button": "/components/base/button-big"
+  }
 }

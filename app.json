@@ -1,13 +1,13 @@
 {
   "pages": [
-    "pages/me/cashResult",
     "pages/index/index",
     "pages/index/zeji",
     "pages/index/nongli",
     "pages/me/index",
     "pages/login/login",
     "pages/login/verifycode",
-    "pages/me/cash"
+    "pages/me/cash",
+    "pages/me/cashResult"
   ],
   "window": {
     "navigationBarTextStyle": "black",

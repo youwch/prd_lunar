@@ -1,4 +1,18 @@
 <!--pages/me/cashResult.wxml-->
-<view>金额 {{amount}}</view>
-<view>时间 {{time}}</view>
-<view>单号 {{id}}</view>
+<view class="column colum-x-center">
+  <view class="font-title-small color-text-title margin-top-175">
+    提取成功
+  </view>
+  <view class="margin-top-20">
+    <span class="font-title-small-bold color-text-title">￥</span>
+    <span class="font-title-large-bold color-text-title">{{amount}}</span>
+  </view>
+  <view class="font-text-small color-text-normal margin-top-30"> 
+    可在“微信支付-服务-钱包-账单”查看明细
+  </view>
+  <gisify_button
+    class="margin-top-175"
+    text="完成"
+    bind:tap="handleBackMe"
+  />
+</view>
