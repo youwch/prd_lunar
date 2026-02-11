@@ -1,5 +1,6 @@
 {
   "usingComponents": {
-    "moni_xin_calendar_picker": "/components/calendar-picker/calendar-picker"
+    "moni_xin_calendar_picker": "/components/calendar-picker/calendar-picker",
+    "moni_xin_card_nongli": "/components/card/nongli"
   }
 }

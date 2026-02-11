@@ -7,15 +7,9 @@
     </view>
   </view>
   <view class="header-right row row-between row-center"> 
-    <!-- <view class="func-box" bind:tap="today">
-      <view class="font-text-large">今天</view>
-    </view> -->
     <view class="func-box" bind:tap="showSelectHoliday">
       <view class="font-text-large">放假安排</view>
     </view>
-    <!-- <view class="func-box">
-      <view class="font-text-large">择吉</view>
-    </view> -->
   </view>
 </view>
 <view class="calender">
@@ -68,39 +62,14 @@
 </view>
 
 <!-- 农历信息 -->
-<view class="column today">
-  <view class="font-text-small color-text-subtitle">
-    {{selectedDay.lunarYearshengxiao}}年 第{{selectedDay.weekTotal}}周 星期{{selectedDay.week}} {{selectedDay.xingzuo}}座 {{selectedDay.fujiu}}
-  </view>
-  <view class="nongli row row-center" bind:tap="toNongli">
-    <view class="nongli-left column column-between">
-      <view class="font-title-small-bold color-text-title">
-        农历 {{selectedDay.lunarMonth}}月{{selectedDay.lunarDay}}
-      </view>
-      <view class="font-text-sub color-text-subtitle">
-        {{selectedDay.ganzhiYear}}年 {{selectedDay.ganzhiMonth}}月 {{selectedDay.ganzhiDay}}日
-      </view>
-    </view>
-    <view class="nongli-right column column-between">
-      <view class="row row-center">
-        <view class="font-text-sub color-func-red-normal yi-box">宜</view>
-        <view class="font-text-sub color-text-normal oneline-text yi-ji-string">{{selectedDay.yiString}}</view>
-      </view>
-      <view class="row row-center" bind:tap="toNongli">
-        <view class="font-text-sub color-primary-light-click ji-box">忌</view>
-        <view class="font-text-sub color-text-normal oneline-text oneline-text yi-ji-string">{{selectedDay.jiString}}</view>
-      </view>
-    </view>
-    <view class="arrow-right-kong" />
-  </view>
-  <view wx:if="{{selectedDay.lunarFestivals.length >0 || selectedDay.lunarOtherFestivals.length >0 || selectedDay.solarFestivals.length >0 || selectedDay.solarOtherFestivals.length >0}}" class="festival font-text-sub">
-    <span class="tag-red" wx:for="{{selectedDay.lunarFestivals}}" wx:key="id">{{item}}</span>
-    <span class="tag-red" wx:for="{{selectedDay.lunarOtherFestivals}}" wx:key="id">{{item}}</span>
-    <span class="tag-blue" wx:for="{{selectedDay.solarFestivals}}" wx:key="id">{{item}}</span>
-    <span class="tag-blue" wx:for="{{selectedDay.solarOtherFestivals}}" wx:key="id">{{item}}</span>
-  </view>
-</view>
+<moni_xin_card_nongli 
+  selectedDay="{{selectedDay}}"
+  bind:tap="toNongli"
+/>
 
+<view bind:tap="toHoroscope">星座运势</view>
+
+<!-- 日期选择组件 -->
 <moni_xin_calendar_picker
   show="{{showSelectDay}}"
   currentYearType="{{currentYearType}}"

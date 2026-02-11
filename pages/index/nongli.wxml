@@ -1,8 +1,8 @@
 <!--pages/index/nongli.wxml-->
 <view class="coloum column-center">
-  <view class="header row row-x-center row-center">
+  <view class="header row row-x-center row-center" bind:tap="showSelectDate">
     <view class="text-center font-title-small color-text-subtitle">{{selectedDay.year}}年{{selectedDay.month}}月{{selectedDay.day}}日</view>
-    <view class="trangle trangle_" bind:tap="showSelectDate" />
+    <view class="trangle trangle_" />
   </view>
   <view class="header-2 row row-center row-around">
     <view class="arrow-left" bind:tap="preDay" />
@@ -15,6 +15,7 @@
   </view>
 
   <scroll-view
+    enable-flex="true"
     class="column colum-x-center"
     scroll-y="true"
     style="height: {{scrollHeight}}px;"

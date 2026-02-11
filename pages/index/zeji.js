@@ -1,9 +1,9 @@
 // pages/index/zeji.js
-const {Solar, SolarYear } = require('lunar-javascript')
+import { Solar, SolarYear } from 'lunar-javascript'
 
-const { GetDayInfo, GetDaysPerMonthOfYear, GetWeekHeader } = require('../../utils/func')
+import { GetDayInfo, GetDaysPerMonthOfYear, GetWeekHeader } from '../../utils/lunar'
 
-const { TOTAL_START_YEAR, TOTAL_END_YEAR } = require('../../utils/config')
+import { TOTAL_START_YEAR, TOTAL_END_YEAR } from '../../utils/config'
 
 
 Page({

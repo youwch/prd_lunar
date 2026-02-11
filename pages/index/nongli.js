@@ -3,7 +3,7 @@ const {Solar, SolarWeek, LunarYear } = require('lunar-javascript')
 
 const { CONFIG_firstDayOfWeek, CONFIG_ganzhiYear, CONFIG_ganzhiMonth, CONFIG_zishi, CONFIG_sect} = require('../../utils/config')
 
-const {NumToHan} = require('../../utils/func')
+const {NumToHan} = require('../../utils/lunar')
 
 Page({
 

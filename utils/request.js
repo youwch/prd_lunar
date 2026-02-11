@@ -33,6 +33,7 @@ const HttpHandler = (method, url, params, headers, data) => {
       method: method.toUpperCase(),
       success(res) {
         console.log("请求响应 _httpHandler", res)
+        console.log(res)
         if(res.data) {
           if(res.data.code === 2000) {
             resolve(res.data.data)
@@ -75,7 +76,7 @@ const HttpHandler2 = (method, url, params, headers, data) => {
       header: Object.assign({}, _headers, headers),
       method: method.toUpperCase(),
       success(res) {
-        console.log("请求响应 _httpHandler", res)
+        console.log("请求响应 _httpHandler2", res)
         if(res.data) {
           if(res.data.code === 2000) {
             resolve(res.data.data)
@@ -87,7 +88,7 @@ const HttpHandler2 = (method, url, params, headers, data) => {
         }
       },
       fail(err) {
-        console.log("请求失败 _httpHandler", err)
+        console.log("请求失败 _httpHandler2", err)
         reject(err)
       },
     })

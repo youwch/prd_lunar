@@ -120,7 +120,7 @@ Page({
   handleLogout() {
     HttpHandler("post", API.LOGOUT, null, null, null)
     .then(res => {
-      console.log("logout id ", res)
+      // console.log("logout id ", res)
       wx.showToast({
         title: "已退出登录",
         icon: "success",

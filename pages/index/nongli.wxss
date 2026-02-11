@@ -22,7 +22,7 @@
   height: 24rpx;
   border-top: 4rpx solid #F76560;
   border-left: 4rpx solid #F76560;
-  -webkit-transform: rotate(-45deg);
+  transform: rotate(-45deg);
 }
 
 .arrow-left:active {
@@ -35,7 +35,7 @@
   height: 24rpx;
   border-top: 4rpx solid #F76560;
   border-right: 4rpx solid #F76560;
-  -webkit-transform: rotate(45deg);
+  transform: rotate(45deg);
 }
   
 .arrow-right:active {

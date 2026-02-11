@@ -50,6 +50,7 @@
     </view>
   </view>
   <scroll-view
+    enable-flex="true"
     class="scroll column colum-x-center"
     scroll-y="true"
     style="height: {{scrollHeight}}px;"

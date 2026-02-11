@@ -1,0 +1,2 @@
+<!--pages/index/horoscope.wxml-->
+<text>pages/index/horoscope.wxml{{test}}666</text>

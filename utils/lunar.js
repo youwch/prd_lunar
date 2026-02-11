@@ -266,7 +266,6 @@ function _numToHan(num) {
   let len = units.length
   for(let i=0;i<len;i++) {
     let n = Math.floor(num / Math.pow(10, len - i))
-    console.log(n)
     if(n !== 0) {
       str = str + hans[n] + units[i]
       num = num - n * Math.pow(10, len - i)

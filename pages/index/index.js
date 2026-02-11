@@ -3,7 +3,7 @@ const {Solar, SolarMonth, HolidayUtil } = require('lunar-javascript')
 
 const { CONFIG_firstDayOfWeek, CONFIG_ganzhiYear, CONFIG_ganzhiMonth, CONFIG_zishi, TOTAL_START_DATE, TOTAL_END_DATE, HOLIDAY_API } = require('../../utils/config')
 
-const { GetDayInfo, GetDaysOfMonth, GetWeekHeader, GetHolidays } = require('../../utils/func')
+const { GetDayInfo, GetDaysOfMonth, GetWeekHeader, GetHolidays } = require('../../utils/lunar')
 
 let start_date = new Date(TOTAL_START_DATE)
 let end_date = new Date(TOTAL_END_DATE)
@@ -368,5 +368,12 @@ Page({
       title: "文辰日历",
       path: '/pages/index/index'
     }
+  },
+
+  toHoroscope() {
+    let url = `/pages/index/horoscope`
+    wx.navigateTo({
+      url: url,
+    })
   },
 })

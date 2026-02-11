@@ -17,7 +17,15 @@
     >
       积分将提现到微信钱包中
     </span>
-    
+  </view>
+  <view
+    class="width-580 margin-top-20"
+  >
+    <span
+      class="font-text-large color-text-title"
+    >
+      单次最少提取10积分
+    </span>
   </view>
   <gisify_input
     class="margin-top-20"
