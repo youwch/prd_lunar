@@ -2,7 +2,9 @@ module.exports = {
   // SERVER: "http://127.0.0.1:7990",
   // SERVER2: "http://127.0.0.1:7992",
 
+  // 基础服务
   SERVER: "http://47.120.37.24:7990",
+  // 积分服务
   SERVER2: "http://47.120.37.24:7992",
   API: {
     LOGOUT: "/logout",

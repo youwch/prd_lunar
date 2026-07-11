@@ -1,9 +1,9 @@
 {
   "pages": [
+    "pages/index/horoscope",
     "pages/index/index",
     "pages/index/zeji",
     "pages/index/nongli",
-    "pages/index/horoscope",
     "pages/me/index",
     "pages/login/login",
     "pages/login/verifycode",
@@ -39,5 +39,11 @@
   "lazyCodeLoading": "requiredComponents",
   "requiredPrivateInfos": [
     "getFuzzyLocation"
-  ]
+  ],
+  "permission": {
+    "scope.userFuzzyLocation": {
+      "desc": "我们需要测算您所在大致位置的星盘方位"
+    }
+  }
+
 }

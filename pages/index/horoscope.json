@@ -1,3 +1,6 @@
 {
-  "usingComponents": {}
+  "usingComponents": {
+    "gisify_button_small": "/components/base/button-small",
+    "gisify_button": "/components/base/button-big"
+  }
 }

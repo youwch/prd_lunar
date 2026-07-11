@@ -69,6 +69,9 @@
 
 <view bind:tap="toHoroscope">星座运势</view>
 
+<!-- 空行占位 -->
+<view></view>
+
 <!-- 日期选择组件 -->
 <moni_xin_calendar_picker
   show="{{showSelectDay}}"
