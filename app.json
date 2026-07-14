@@ -8,7 +8,8 @@
     "pages/login/login",
     "pages/login/verifycode",
     "pages/me/cash",
-    "pages/me/cashResult"
+    "pages/me/cashResult",
+    "pages/index/astroble"
   ],
   "window": {
     "navigationBarTextStyle": "black",
@@ -45,5 +46,4 @@
       "desc": "我们需要测算您所在大致位置的星盘方位"
     }
   }
-
 }

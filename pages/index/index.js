@@ -75,7 +75,20 @@ Page({
               holidayPapers: docs
             })
           }
+        } else {
+          wx.showToast({
+            title: '获取放假安排失败',
+            icon: "error",
+            duration: 1500,
+          })
         }
+      },
+      fail(e) {
+        wx.showToast({
+          title: '获取放假安排失败',
+          icon: "error",
+          duration: 1500,
+        })
       },
       complete() {
         that.init()

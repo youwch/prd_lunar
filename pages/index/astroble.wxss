@@ -1,0 +1,24 @@
+/* pages/index/astroble.wxss */
+.card {
+  width: 100%;
+  background-color: white;
+  margin-top: 10rpx;
+  box-sizing: border-box;
+  padding: 20rpx 30rpx;
+}
+
+.img {
+  width: 750rpx;
+  height: 750rpx;
+}
+
+.color-block {
+  width: 26rpx;
+  height: 26rpx;
+  border-radius: 26rpx;
+  border: 1rpx solid #000000;
+}
+
+.tips {
+  max-width: 600rpx;
+}

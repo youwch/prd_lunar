@@ -1,30 +1,30 @@
 <!--pages/index/horoscope.wxml-->
 <view class="column colum-x-center">
   <view class="width-750 margin-top-30">
-    <view class="font-title-small-bold margin-left-20 color-text-title">出生信息</view>
+    <view class="font-title-small-bold margin-left-20 color-text-title">出生信息（公历）</view>
     <view class="item">
-      <picker mode="date" bindchange="updateBaseDate">
+      <picker mode="date" bindchange="updateBaseDate" value="{{baseDate}}" end="{{maxDate}}">
         <view class="row row-between row-center">
           <view class="font-text-large color-text-gred" wx:if="{{!baseDate}}">请选择出生日期</view>
-          <view class="font-text-large color-text-subtitle" wx:if="{{baseDate}}">{{baseDate}}</view>
+          <view class="font-text-large color-text-subtitle" wx:else>{{baseDate}}</view>
           <view class="arrow-right-kong"></view>
         </view>
       </picker>
     </view>
     <view class="item">
-      <picker mode="time" bindchange="updateBaseTime">
+      <picker mode="time" bindchange="updateBaseTime" value="{{baseTime}}">
         <view class="row row-between row-center">
           <view class="font-text-large color-text-gred" wx:if="{{!baseTime}}">请选择出生时刻</view>
-          <view class="font-text-large color-text-subtitle" wx:if="{{baseTime}}">{{baseTime}}</view>
+          <view class="font-text-large color-text-subtitle" wx:else="{{baseTime}}">{{baseTime}}</view>
           <view class="arrow-right-kong"></view>
         </view>
       </picker>
     </view>
     <view class="item">
-      <picker mode="region" bindchange="updateBaseRegion">
+      <picker mode="region" bindchange="updateBaseRegion" value="{{baseRegion}}">
         <view class="row row-between row-center">
           <view class="font-text-large color-text-gred" wx:if="{{!baseRegion}}">请选择出生地</view>
-          <view class="font-text-large color-text-subtitle" wx:if="{{baseRegion}}">{{baseRegion}}</view>
+          <view class="font-text-large color-text-subtitle" wx:else="{{baseRegion}}">{{baseRegion}}</view>
           <view class="arrow-right-kong"></view>
         </view>
       </picker>
@@ -32,41 +32,41 @@
   </view>
 
   <view class="width-750 margin-top-30">
-    <view class="font-title-small-bold margin-left-20">流年信息</view>
+    <view class="font-title-small-bold margin-left-20">流年信息（公历）</view>
     <view class="item">
-      <picker mode="date" bindchange="updateTransitDate">
+      <picker mode="date" bindchange="updateTransitDate" value="{{baseDate}}">
         <view class="row row-between row-center">
           <view class="font-text-large color-text-gred" wx:if="{{!transitDate}}">请选择流年日期</view>
-          <view class="font-text-large color-text-subtitle" wx:if="{{transitDate}}">{{transitDate}}</view>
+          <view class="font-text-large color-text-subtitle" wx:else="{{transitDate}}">{{transitDate}}</view>
           <view class="arrow-right-kong"></view>
         </view>
       </picker>
     </view>
     <view class="item">
-      <picker mode="time" bindchange="updateTransitTime">
+      <picker mode="time" bindchange="updateTransitTime" value="{{baseTime}}">
         <view class="row row-between row-center">
           <view class="font-text-large color-text-gred" wx:if="{{!transitTime}}">请选择流年时刻</view>
-          <view class="font-text-large color-text-subtitle" wx:if="{{transitTime}}">{{transitTime}}</view>
+          <view class="font-text-large color-text-subtitle" wx:else="{{transitTime}}">{{transitTime}}</view>
           <view class="arrow-right-kong"></view>
         </view>
       </picker>
     </view>
     <view class="row row-x-center">
       <view class="item">
-        <picker mode="region" bindchange="updateTransitRegion">
+        <picker mode="region" bindchange="updateTransitRegion" value="{{transitRegion}}">
           <view class="row row-between row-center">
             <view class="font-text-large color-text-gred" wx:if="{{!transitRegion}}">请选择流年所在地</view>
-            <view class="font-text-large color-text-subtitle" wx:if="{{transitRegion}}">{{transitRegion}}</view>
+            <view class="font-text-large color-text-subtitle" wx:else="{{transitRegion}}">{{transitRegion}}</view>
             <view class="arrow-right-kong"></view>
           </view>
         </picker>
       </view>
-      <gisify_button_small class="margin-top-10 margin-left-20 margin-right-10" text="获取位置" bind:tap="getLocation" />
+      <gisify_button_small class="margin-top-10 margin-left-20 margin-right-10" text="获取位置" bind:tap="getCurrentLocation" />
     </view>
 
   </view>
 
-  <gisify_button class="margin-top-60" text="查看星盘" bind:tap="" />
+  <gisify_button class="margin-top-60" text="查看星盘和运势" bind:tap="toAstroble" />
   <view class="width-750 margin-top-30 font-text-large color-text-subtitle tips">
     注：出生日期和地点对于某个人是固定不变的。流年信息默认是当前的日期时刻和当前所处位置，也可以根据需要选择在其他的日期时刻和位置情况下，通过星历表推导天体运行状态，再结合占星学测算运势。
   </view>

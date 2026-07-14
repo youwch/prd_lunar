@@ -8,11 +8,12 @@ const _LUNAR_MONTH = ["正月", "二月", "三月", "四月", "五月", "六月"
 const _LUNAR_DAY = ["初一", "初二", "初三", "初四", "初五", "初六", "初七", "初八", "初九", "初十", "十一", "十二", "十三", "十四", "十五", "十六", "十七", "十八", "十九", "二十", "廿一", "廿二", "廿三", "廿四", "廿五", "廿六", "廿七", "廿八", "廿九", "三十"]
 
 // const _server = "https://meigo.gisify.com/api/v1/calendar/date"
-const _server = "http://127.0.0.1:7005/date"   // test
-const _holiday_api = _server + "/holiday"
+const _server = "http://127.0.0.1:7005"   // test
+const _holiday_api = _server + "/date/holiday"
+const _astroble_api = _server + "/astro/astrolabe"
 
 const _tianditu_tk = "024b7cae3df2e9a7c7438d53771a7239"
-const _tianditu_server = "https://api.tianditu.gov.cn/"
+const _tianditu_server = "https://api.tianditu.gov.cn"
 const _geocoder_api = `${_tianditu_server}/geocoder`
 
 module.exports = {
@@ -53,6 +54,7 @@ module.exports = {
 
   // 用于更新假期 服务接口
   HOLIDAY_API: _holiday_api,
+  ASTROBLE_API: _astroble_api,
   GEOCODER_API: _geocoder_api,
   TIANDITU_TK: _tianditu_tk,
 }
