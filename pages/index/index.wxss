@@ -303,3 +303,18 @@
   text-align: center;
 }
 
+.card {
+  margin-top: 20rpx;
+  background-color: #ffffff;
+  box-sizing: border-box;
+  padding-bottom: 10rpx;
+  box-shadow: 0rpx 4rpx 10rpx rgba(0, 0, 0, 0.1),0rpx -4rpx 10rpx rgba(0, 0, 0, 0.1);
+  padding: 20rpx 40rpx 20rpx 20rpx;
+  transition: all 0.15s ease;
+}
+
+.card-hover {
+  transform: scale(0.99); 
+  opacity: 0.9;
+}
+

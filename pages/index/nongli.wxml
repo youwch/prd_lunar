@@ -1,17 +1,17 @@
 <!--pages/index/nongli.wxml-->
-<view class="coloum column-center">
+<view class="column column-center">
   <view class="header row row-x-center row-center" bind:tap="showSelectDate">
     <view class="text-center font-title-small color-text-subtitle">{{selectedDay.year}}年{{selectedDay.month}}月{{selectedDay.day}}日</view>
     <view class="trangle trangle_" />
   </view>
   <view class="header-2 row row-center row-around">
-    <view class="arrow-left" bind:tap="preDay" />
+    <view class="arrow-left" hover-class="arrow-hover" bind:tap="preDay" />
     <view>
       <view class="text-center font-title-large color-func-red-normal">{{selectedDay.lunarMonth}}月{{selectedDay.lunarDay}}</view>
       <view class="text-center font-text-sub color-text-subtitle">{{selectedDay.ganzhiYear}}年 {{selectedDay.ganzhiMonth}}月 {{selectedDay.ganzhiDay}}日 [ {{selectedDay.lunarYearshengxiao}}年 ] 周{{selectedDay.week}} 第{{selectedDay.weekTotal}}周</view>
       <view class="text-center font-text-sub color-text-subtitle">{{selectedDay.wuhou}} {{selectedDay.hou}} {{selectedDay.yuexiang}}月 {{selectedDay.qizheng}}曜日</view>
     </view>
-    <view class="arrow-right" bind:tap="nextDay" />
+    <view class="arrow-right" hover-class="arrow-hover" bind:tap="nextDay" />
   </view>
 
   <scroll-view
@@ -26,7 +26,7 @@
       <view class="row row-center">
         <view class="yi-title font-text-large color-func-red-normal">宜</view>
         <view class="row yiji-content">
-          <view class="yiji-text font-text-large color-text-title" wx:for="{{selectedDay.yi}}" wx:key="id">
+          <view class="yiji-text font-text-large color-text-title" wx:for="{{selectedDay.yi}}" wx:key=":this">
             {{item}}
           </view>
         </view>
@@ -34,13 +34,13 @@
       <view class="row row-center">
         <view class="ji-title font-text-large color-text-title">忌</view>
         <view class="row yiji-content">
-          <view class="yiji-text font-text-large color-text-subtitle" wx:for="{{selectedDay.ji}}" wx:key="id">
+          <view class="yiji-text font-text-large color-text-subtitle" wx:for="{{selectedDay.ji}}" wx:key=":this">
             {{item}}
           </view>
         </view>
       </view>
     </view>
-    <view wx:if="{{ifQuery}}" class="jiri font-title-small color-gold-normal" bind:tap="toZeji">吉日查询</view>
+    <view wx:if="{{ifQuery}}" class="jiri font-title-small color-gold-normal" hover-class="jiri-hover" bind:tap="toZeji">吉日查询</view>
   </view>
 
   <!-- 今日信息 -->
@@ -53,18 +53,18 @@
 
     <view class="row row-center r1 border-top boder-bottom boder-left boder-right">
       <view class="r1c1  boder-right">
-        <span class="font-text-large color-gold-normal">{{selectedDay.dayTianshenType}}</span>
-        <span>{{" " + selectedDay.dayTianshen}}</span>
+        <text class="font-text-large color-gold-normal">{{selectedDay.dayTianshenType}}</text>
+        <text>{{" " + selectedDay.dayTianshen}}</text>
       </view>
       
       <view class="r1c2 boder-right">
-        <span class="font-text-large color-gold-normal">冲煞</span>
-        <span> 冲{{selectedDay.dayChong}} 煞{{selectedDay.daySha}}</span>
+        <text class="font-text-large color-gold-normal">冲煞</text>
+        <text> 冲{{selectedDay.dayChong}} 煞{{selectedDay.daySha}}</text>
       </view>
 
       <view class="r1c1">
-        <span class="font-text-large color-gold-normal">六曜</span>
-        <span>{{" " + selectedDay.liuyao}}</span>
+        <text class="font-text-large color-gold-normal">六曜</text>
+        <text>{{" " + selectedDay.liuyao}}</text>
       </view>
     </view>
     
@@ -138,40 +138,40 @@
 
     <view class="width710 row row-center boder-left boder-right boder-bottom">
       <view class="r3c1 row row-center">
-        <span class="r3c1-text-v font-text-large color-gold-normal">建除十二神</span>
-        <span class="r3c1-text-v">{{selectedDay.dayZhixing}}</span>
+        <text class="r3c1-text-v font-text-large color-gold-normal">建除十二神</text>
+        <text class="r3c1-text-v">{{selectedDay.dayZhixing}}</text>
       </view>
       <view class="r3c2 column boder-left boder-right">
         <view class="row boder-bottom">
           <view class="r3c2r1 column">
             <view class="r3c2-title font-text-large color-gold-normal">吉神宜趋</view>
             <view>
-              <span class="yiji-text" wx:for="{{selectedDay.dayJishen}}" wx:key="id">{{item}}</span>
+              <text class="yiji-text" wx:for="{{selectedDay.dayJishen}}" wx:key=":this">{{item}}</text>
             </view>
           </view>
           <view class="column colum-x-center boder-left boder-right">
             <view class="r3c2r1c2">
               <view class="font-text-large color-gold-normal">今日胎神</view>
               <view>
-                <span class="yiji-text" wx:for="{{selectedDay.dayTaishen}}" wx:key="id">{{item}}</span>
+                <text class="yiji-text" wx:for="{{selectedDay.dayTaishen}}" wx:key=":this">{{item}}</text>
               </view>
             </view>
           </view>
           <view class="r3c2r1 column colum-x-center">
             <view class="font-text-large color-gold-normal">凶神宜忌</view>
             <view>
-              <span class="yiji-text" wx:for="{{selectedDay.dayXiongshen}}" wx:key="id">{{item}}</span>
+              <text class="yiji-text" wx:for="{{selectedDay.dayXiongshen}}" wx:key=":this">{{item}}</text>
             </view>
           </view>
         </view>
         <view class="r3c2r2 column colum-x-center column-y-center">
-          <span class="font-text-large color-gold-normal">彭祖百忌</span>
-          <span>{{selectedDay.dayPengzugan}} {{selectedDay.dayPengzuzhi}}</span>
+          <text class="font-text-large color-gold-normal">彭祖百忌</text>
+          <text>{{selectedDay.dayPengzugan}} {{selectedDay.dayPengzuzhi}}</text>
         </view>
       </view>
       <view class="r3c1 row row-center">
-        <span class="r3c1-text-v font-text-large color-gold-normal">二十八星宿</span>
-        <span class="r3c1-text-v">{{selectedDay.dayXingxiu}}</span>
+        <text class="r3c1-text-v font-text-large color-gold-normal">二十八星宿</text>
+        <text class="r3c1-text-v">{{selectedDay.dayXingxiu}}</text>
       </view>
     </view>
 
@@ -179,12 +179,12 @@
       <view class="height160 column colum-x-center column-y-center">
         <view class="font-text-large color-gold-normal">太乙</view>
         <view>{{selectedDay.jiuxingTaiyi}}[{{selectedDay.jiuxingTaiyiJixiong}}]</view>
-        <view class="color-text-normal" bind:tap="showTaiyiGeyao">太乙歌诀<span class="sup">?</span></view>
+        <view class="color-text-normal" bind:tap="showTaiyiGeyao">太乙歌诀<text class="sup">?</text></view>
       </view>
       <view class="column colum-x-center">
         <view class="height80 column colum-x-center">
           <view class="font-text-large-bold color-gold-normal">九星术数</view>
-          <span class="jiuxing font-text-large color-text-title">{{" " + selectedDay.jiuxing}}</span>
+          <text class="jiuxing font-text-large color-text-title">{{" " + selectedDay.jiuxing}}</text>
         </view>
         <view class="height80 column colum-x-center">
           <view class="font-text-large color-gold-normal">玄空</view>
@@ -218,7 +218,7 @@
       <view class="width710 panding-all-20 row row-center row-around">
         <view wx:for="{{selectedTimes}}" wx:key="id">
           <view class="shi {{item.ganzhi === selectedTime.ganzhi ? 'shi-select' : (item.minMin === nowTime.minMin && item.maxMin === nowTime.maxMin)? 'shi-now' : ''}}" data-item="{{item}}" bind:tap="changeTime">
-            {{item.ganzhi}}时<span class="{{item.tianshenJixiong === '吉' ? 'color-func-red-normal' : 'color-text-title'}}">{{' ' + item.tianshenJixiong}}</span>
+            {{item.ganzhi}}时<text class="{{item.tianshenJixiong === '吉' ? 'color-func-red-normal' : 'color-text-title'}}">{{' ' + item.tianshenJixiong}}</text>
           </view>
         </view>
       </view>
@@ -226,16 +226,16 @@
 
     <view class="r1 row row-center boder-left boder-right boder-bottom">
       <view class="r1c1 boder-right">
-        <span class="font-text-large color-gold-normal">{{selectedTime.tianshenType}}</span>
-        <span>{{' ' + selectedTime.tianshen}}</span>
+        <text class="font-text-large color-gold-normal">{{selectedTime.tianshenType}}</text>
+        <text>{{' ' + selectedTime.tianshen}}</text>
       </view>
       <view class="r1c2 boder-right">
-        <span class="font-text-large color-gold-normal">冲煞</span>
-        <span> 冲{{selectedTime.chong}} 煞{{selectedTime.sha}}</span>
+        <text class="font-text-large color-gold-normal">冲煞</text>
+        <text> 冲{{selectedTime.chong}} 煞{{selectedTime.sha}}</text>
       </view>
       <view class="r1c1">
-        <span class="font-text-large color-gold-normal">五行</span>
-        <span>{{" " + selectedTime.wuxing}}</span>
+        <text class="font-text-large color-gold-normal">五行</text>
+        <text>{{" " + selectedTime.wuxing}}</text>
       </view>
     </view>
 
@@ -269,13 +269,13 @@
       <view class="row">
         <view class="font-title-small-bold color-func-red-normal yiji-title-time">宜</view>
         <view class="yiji-content">
-          <view class="yiji-text yi-content-time font-text-large" wx:for="{{selectedTime.yi}}" wx:key="id">{{item}}</view>
+          <view class="yiji-text yi-content-time font-text-large" wx:for="{{selectedTime.yi}}" wx:key=":this">{{item}}</view>
         </view>
       </view>
       <view class="row">
         <view class="font-title-small-bold color-text-title yiji-title-time">忌</view>
         <view class="yiji-content">
-          <view class="yiji-text ji-content-time font-text-large" wx:for="{{selectedTime.ji}}" wx:key="id">{{item}}</view>
+          <view class="yiji-text ji-content-time font-text-large" wx:for="{{selectedTime.ji}}" wx:key=":this">{{item}}</view>
         </view>
       </view>
     </view>

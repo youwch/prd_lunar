@@ -40,26 +40,116 @@
   </view>
 
   <view class="width-750 margin-top-30">
-    <view class="font-title-small-bold margin-left-20 color-text-title">今日星盘及解读</view>
+    <view class="row row-between row-center">
+      <view class="font-title-small-bold margin-left-20 color-text-title">今日星盘及解读</view>
+      <view class="margin-right-10 font-text-large color-text-normal" bind:tap="showLengend">查看图例 ></view>
+    </view>
     <image src="{{astrolabe}}" class="img margin-top-10" />
     <view class="card margin-bottom-8">
-      <view class="row row-between row-center">
+      <view class="row row-between row-center item" bind:tap="showZodiasReport" hover-class="item-hover"
+        hover-stay-time="100">
         <view class="column">
-          <view class="font-text-large color-text-title">本名格局解读</view>
+          <view class="font-text-large color-text-title">本命格局解读</view>
           <view class="font-text-sub color-text-normal tips margin-top-10">
             根据出生的精确时间与位置，通过天文学星历表计算专属命运切片。不看短期的虚浮运气，而是全面解构个人核心天赋、后天财富与感情最容易引爆的现实舞台，以及人生自带的先天红利与卡点。</view>
         </view>
         <view class="arrow-right-kong"></view>
       </view>
 
-      <view class="row row-between row-center">
+      <view class="row row-between row-center item" bind:tap="showTransitReport" hover-class="item-hover"
+        hover-stay-time="100">
         <view class="column">
-          <view class="font-text-large color-text-title margin-top-20">今日运势解读</view>
+          <view class="font-text-large color-text-title margin-top-20">流年运势解读</view>
           <view class="font-text-sub color-text-normal tips margin-top-10">
-            实时追踪此时此刻正在天空中运行的流年行星，推算行星精准撞击本命盘的哪一颗核心星体。直接解密今天、本周乃至近期在财富收益、职场或学业、恋爱感情或婚姻上，正在迎来“限时红利”，还是需要提防被绊一脚的“避坑关卡”。</view>
+            实时追踪此时此刻正在天空中运行的流年行星，推算行星精准撞击本命盘的哪一颗核心星体。直接解密今天、本周乃至近期在财富收益、职场或学业、恋爱感情或婚姻上，正在迎来“限时红利”，还是需要提防被绊一脚的“避坑关卡”。
+          </view>
         </view>
         <view class="arrow-right-kong"></view>
       </view>
     </view>
   </view>
 </view>
+
+<!-- 本命格局 -->
+<page-container position="bottom" show="{{showReport}}" round="{{true}}" overlay="{{true}}" bind:enter="onPopupEnter">
+  <view class="popup-wrapper">
+    <view class="row row-between font-title-small-bold color-text-title popup-header">
+      <view class="popop-title" wx:if="{{showZodiasReport}}">本命格局</view>
+      <view class="popop-title" wx:if="{{showTransitReport}}">流年运势</view>
+      <view class="popop-title" wx:if="{{showLengend}}">图例</view>
+      <view class="popop-close-btn" bind:tap="closeReport">✕</view>
+    </view>
+
+    <scroll-view scroll-y="{{true}}" class="popup-content" scroll-top="{{popupScrollTop}}">
+      <view
+        class="row row-x-center margin-top-10 margin-bottom-8 margin-left-16 margin-right-10 font-text-small color-text-gred"
+        wx:if="{{showZodiasReport}}">{{info.baseDatetime + " " + info.baseRegion + " 出生"}}</view>
+      <view
+        class="row row-x-center margin-top-10 margin-bottom-8 margin-left-16 margin-right-10 font-text-small color-text-gred"
+        wx:if="{{showTransitReport}}">{{info.transitDatetime + " " + info.transitRegion + " 运势"}}</view>
+
+      <view class="width-750 margin-top-30" wx:if="{{showZodiasReport}}">
+        <view class="font-title-small-bold margin-left-20 color-text-subtitle">星座分析（天赋潜能特质）</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal">
+          全面拆解本命盘中太阳、月亮、水星等行星所落入的黄道十二星座。决定了您骨子里天生自带的真实性格脾气、思维逻辑、底层情商、潜在天赋与行为习惯。</view>
+        <view class="card font-text-large color-text-subtitle">
+          <view class="margin-bottom-8" wx:for="{{report.zodiacSection}}" wx:key="*this">{{item}}</view>
+        </view>
+      </view>
+
+      <view class="width-750 margin-top-30" wx:if="{{showZodiasReport}}">
+        <view class="font-title-small-bold margin-left-20 color-text-subtitle">宫位分析（世俗际遇舞台）</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal">
+          基于出生地的经纬度，将三维宇宙时空投影到十二个宫位，测算财运、职场/学业、感情/婚恋等方面的人生际遇。</view>
+        <view class="card font-text-large color-text-subtitle">
+          <view class="margin-bottom-8" wx:for="{{report.houseSection}}" wx:key="*this">{{item}}</view>
+        </view>
+      </view>
+
+      <view class="width-750 margin-top-30" wx:if="{{showZodiasReport}}">
+        <view class="font-title-small-bold margin-left-20 color-text-subtitle">相位分析（人生顺境与挑战）</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal">
+          根据出生瞬间行星之间因特定引力偏转产生的相互关系，分析人生中极其顺畅、易逢贵人相助的“先天顺境通道”，与容易引发潜意识焦虑、需要你理智攻坚的“命运挑战关卡”</view>
+        <view class="card font-text-large color-text-subtitle">
+          <view class="margin-bottom-8" wx:for="{{report.aspectSection}}" wx:key="*this">{{item}}</view>
+        </view>
+      </view>
+
+      <view class="width-750 margin-top-30" wx:if="{{showTransitReport}}">
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal">
+          实时追踪当前宇宙中正在运行的流年行星，精密探测它们正与你本命盘的哪一颗核心天体发生跨时空的几何引力撞击。直接为你破译当前周期、本周乃至近期在财富资产、职业晋升、学习学业、或亲密关系上，正在迎来宇宙赋予的“限时红利”，还是需要保持理智、切忌盲动去应对的“运势卡点关卡”
+        </view>
+        <view class="card font-text-large color-text-subtitle">
+          <view class="margin-bottom-8" wx:for="{{transitReport}}" wx:key="*this">{{item}}</view>
+        </view>
+      </view>
+
+      <view class="width-750 margin-top-30" wx:if="{{showLengend}}">
+        <view class="font-title-small-bold margin-left-20 color-text-subtitle">黄道十二星座</view>
+        <view class="card font-text-large color-text-subtitle">
+          <view class="margin-bottom-8" wx:for="{{zodias}}" wx:key="id">
+            <view class="row row-center font-title-small-bold color-text-title">
+              <view>{{item.symbol}}</view>
+              <view>{{"：" + item.name + "-"}}</view>
+              <view>{{item.ename}}</view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="width-750 margin-top-30" wx:if="{{showLengend}}">
+        <view class="font-title-small-bold margin-left-20 color-text-subtitle">十三核心天体与虚点</view>
+        <view class="card">
+          <view class="margin-bottom-20" wx:for="{{planets}}" wx:key="id">
+            <view class="row row-center font-title-small-bold color-text-title">
+              <view>{{item.symbol}}</view>
+              <view>{{"：" + item.name + "-"}}</view>
+              <view>{{item.ename}}</view>
+            </view>
+            <view class="margin-top-10 font-title-small color-text-subtitle">{{item.memo}}</view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</page-container>

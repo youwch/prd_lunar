@@ -25,7 +25,7 @@
   transform: rotate(-45deg);
 }
 
-.arrow-left:active {
+.arrow-hover {
   opacity: 0.5;
   transition: 0.2s;
 }
@@ -36,11 +36,6 @@
   border-top: 4rpx solid #F76560;
   border-right: 4rpx solid #F76560;
   transform: rotate(45deg);
-}
-  
-.arrow-right:active {
-  opacity: 0.5;
-  transition: 0.2s;
 }
 
 .yiji {
@@ -53,6 +48,7 @@
 
 .yiji-content {
   display: inline-block;
+  vertical-align: top;
   width: 560rpx;
 }
 
@@ -63,7 +59,7 @@
   line-height: 60rpx;
   text-align: center;
   background-color: #FDCDC5;
-  border-radius: 40rpx;
+  border-radius: 50%;
 }
 
 .ji-title {
@@ -180,6 +176,7 @@
 }
 
 .r3c1-text-v {
+  display: inline-block;
   writing-mode: vertical-lr;
 }
 
@@ -288,7 +285,7 @@
 
 .yi-content-time {
   margin-left: 10rpx;
-  margin-top: 6rp;
+  margin-top: 6rpx;
   margin-bottom: 6rpx;
   border-radius: 10rpx;
   background-color: #FFECE8;
@@ -298,7 +295,7 @@
 
 .ji-content-time {
   margin-left: 10rpx;
-  margin-top: 6rp;
+  margin-top: 6rpx;
   margin-bottom: 6rpx;
   border-radius: 10rpx;
   background-color: #F2F3F5;
