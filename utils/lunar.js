@@ -133,24 +133,6 @@ function _getDayInfo(solarDay) {
     }
   }
 
-
-  // 根据放假安排计算法定假日当天
-  // if(day.month === 1 && day.day === 1) {
-  //   day.jiari = "元旦"
-  // } else if(day.month === 5 && day.day === 1) {
-  //   day.jiari = "劳动节"
-  // } else if(day.month === 10 && day.day === 1) {
-  //   day.jiari = "国庆节"
-  // } else if(day.lunarMonth === "正" && day.lunarDay === "初一") {
-  //   day.jiari = "春节"
-  // } else if(day.jieqi === "清明") {
-  //   day.jiari = "清明节"
-  // } else if(day.lunarMonth === "五" && day.lunarDay === "初五") {
-  //   day.jiari = "端午节"
-  // } else if(day.lunarMonth === "八" && day.lunarDay === "十五") {
-  //   day.jiari = "中秋节"
-  // }
-
   return day
 }
 

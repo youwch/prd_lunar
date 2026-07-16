@@ -53,9 +53,15 @@ Page({
     let selectedYear = this.data.selectedDay.year
     let solarYear = SolarYear.fromYear(selectedYear)
     let daysCollection = GetDaysPerMonthOfYear(solarYear)
-    if(jiOrXiong && selectedJixiong) {
-      daysCollection = setZeri(jiOrXiong, selectedJixiong, daysCollection)
+
+    if(!jiOrXiong) {
+      jiOrXiong = "宜"
     }
+    if(!selectedJixiong) {
+      selectedJixiong = "嫁娶"
+    }
+
+    daysCollection = setZeri(jiOrXiong, selectedJixiong, daysCollection)
 
     // 星期头
     let weekHeader = ["月份"]
@@ -73,6 +79,7 @@ Page({
       scrollHeight: sh,
       jiOrXiong: jiOrXiong,  // 宜还是忌
       selectedJixiong: selectedJixiong,  // 选择的宜或忌的事项
+      matchText: jiOrXiong + " " + selectedJixiong,
     })
   },
 

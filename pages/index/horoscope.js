@@ -19,6 +19,7 @@ Page({
     transitRegion: undefined,
     transitLon: undefined,
     transitLat: undefined,
+    ifOutChina: false,
   },
 
   onLoad(options) {
@@ -71,18 +72,28 @@ Page({
     wx.getFuzzyLocation({
       type: 'wgs84',
       success(res) {
-        if(res && res.longitude && res.latitude) {
+        // console.log(res)
+        if (res && res.longitude && res.latitude) {
           wx.request({
             url: `${GEOCODER_API}?postStr={'lon':${res.longitude},'lat':${res.latitude},'ver':1}&type=geocode&tk=${TIANDITU_TK}`,
             success(res2) {
               if (res2.statusCode && res2.statusCode == 200 && res2.data && res2.data.result && res2.data.result.addressComponent) {
                 const region = res2.data.result.addressComponent
+                // 判断国外则直接显示地址
+                let transitRegion_ = []
+                console.log(res2)
+                if(region.nation != "中国") {
+                  transitRegion_ = [region.nation, region.address, region.address_position]
+                } else {
+                  transitRegion_ = [region.province, region.city, region.county]
+                }
+
                 that.setData({
-                  transitRegion: [region.province, region.city, region.county],
+                  transitRegion: transitRegion_,
                   transitLon: res.longitude,
                   transitLat: res.latitude,
                 })
-  
+
                 wx.setStorageSync("transitLon", res.longitude)
                 wx.setStorageSync("transitLat", res.latitude)
                 wx.setStorageSync("transitRegion", [region.province, region.city, region.county])

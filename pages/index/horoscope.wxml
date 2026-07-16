@@ -24,7 +24,7 @@
       <picker mode="region" bindchange="updateBaseRegion" value="{{baseRegion}}">
         <view class="row row-between row-center">
           <view class="font-text-large color-text-gred" wx:if="{{!baseRegion}}">请选择出生地</view>
-          <view class="font-text-large color-text-subtitle" wx:else="{{baseRegion}}">{{baseRegion}}</view>
+          <view class="font-text-large color-text-subtitle text-ellipsis1" wx:else="{{baseRegion}}">{{baseRegion[0]}} {{baseRegion[1]}} {{baseRegion[2]}}</view>
           <view class="arrow-right-kong"></view>
         </view>
       </picker>
@@ -56,7 +56,7 @@
         <picker mode="region" bindchange="updateTransitRegion" value="{{transitRegion}}">
           <view class="row row-between row-center">
             <view class="font-text-large color-text-gred" wx:if="{{!transitRegion}}">请选择流年所在地</view>
-            <view class="font-text-large color-text-subtitle" wx:else="{{transitRegion}}">{{transitRegion}}</view>
+            <view class="font-text-large color-text-subtitle text-ellipsis2" wx:else="{{transitRegion}}">{{transitRegion[0]}} {{transitRegion[1]}} {{transitRegion[2]}}</view>
             <view class="arrow-right-kong"></view>
           </view>
         </picker>

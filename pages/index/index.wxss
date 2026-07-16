@@ -318,3 +318,15 @@
   opacity: 0.9;
 }
 
+.scroll {
+  height: auto;
+  min-height: 100vh;
+  display: block;
+  box-sizing: border-box;
+  padding-bottom: 40rpx;
+}
+
+.blank {
+  height: 200rpx;
+}
+

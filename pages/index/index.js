@@ -1,9 +1,26 @@
 // index.js
-const {Solar, SolarMonth, HolidayUtil } = require('lunar-javascript')
+const {
+  Solar,
+  SolarMonth,
+  HolidayUtil
+} = require('lunar-javascript')
 
-const { CONFIG_firstDayOfWeek, CONFIG_ganzhiYear, CONFIG_ganzhiMonth, CONFIG_zishi, TOTAL_START_DATE, TOTAL_END_DATE, HOLIDAY_API } = require('../../utils/config')
+const {
+  CONFIG_firstDayOfWeek,
+  CONFIG_ganzhiYear,
+  CONFIG_ganzhiMonth,
+  CONFIG_zishi,
+  TOTAL_START_DATE,
+  TOTAL_END_DATE,
+  HOLIDAY_API
+} = require('../../utils/config')
 
-const { GetDayInfo, GetDaysOfMonth, GetWeekHeader, GetHolidays } = require('../../utils/lunar')
+const {
+  GetDayInfo,
+  GetDaysOfMonth,
+  GetWeekHeader,
+  GetHolidays
+} = require('../../utils/lunar')
 
 let start_date = new Date(TOTAL_START_DATE)
 let end_date = new Date(TOTAL_END_DATE)
@@ -16,34 +33,34 @@ var TEMP_DAY // 存储阳历天对象 用于计算 日历弹框中临时选择�
 
 Page({
   data: {
-    today: null,  // 今日
+    today: null, // 今日
     selectedDay: null, // 选中日
     dayCollection: [], // 一个月中全部的天 二维数组 以周为单位
-    daysCollection: [],  // 临近几个月的 dayCollection
-    isLeepYear: false,  // 是否闰年
+    daysCollection: [], // 临近几个月的 dayCollection
+    isLeepYear: false, // 是否闰年
     weekHeader: [], // 日历表头
-    splitStart: 0,  // 开始滑动的值 由 splitStart 和 splitEnd 计算滑动方向
-    splitEnd: 0,  // 结束滑动的值
+    splitStart: 0, // 开始滑动的值 由 splitStart 和 splitEnd 计算滑动方向
+    splitEnd: 0, // 结束滑动的值
     startSplit: true, // 是否开始滑动
-    swiperStyle: "",  // swiper的样式 根据内容动态变动
+    swiperStyle: "", // swiper的样式 根据内容动态变动
     swiperEnable: true, // swiper 是否可滑动 在上次事件结束前不可滑动
     swiperCurrent: 1, // swiper显示的索引
     // 用于日期选择弹框
-    showSelectDay: false,  // 是否显示日期选择
-    currentYearType: true,  // 当前的日期模式 0是公历 1是农历
-    solarValue: [],  // 日期选择的索引
-    lunarValue: [],  // 日期选择的索引
-    solarYearIndex: 0,  // 年的索引 用于年变化时更新此年的月
+    showSelectDay: false, // 是否显示日期选择
+    currentYearType: true, // 当前的日期模式 0是公历 1是农历
+    solarValue: [], // 日期选择的索引
+    lunarValue: [], // 日期选择的索引
+    solarYearIndex: 0, // 年的索引 用于年变化时更新此年的月
     lunarYearIndex: 0,
-    solarMonthIndex: 0,  // 月的索引 用于月变化时更新此月的天
+    solarMonthIndex: 0, // 月的索引 用于月变化时更新此月的天
     lunarMonthIndex: 0,
     // 用于放假安排
-    showSelectHoliday: false,  // 是否显示假期选择
-    holidayPapers: null,  // 假期标题
+    showSelectHoliday: false, // 是否显示假期选择
+    holidayPapers: null, // 假期标题
     holidayValue: 0, // 弹出框列表的选中索引
-    holidays: [],  // 获取的假期 包括name用于显示 和date 是solar对象用于日期选择
+    holidays: [], // 获取的假期 包括name用于显示 和date 是solar对象用于日期选择
     // 用于显示宜忌
-    showSelectYiJi: false,  // 是否显示吉日选择
+    showSelectYiJi: false, // 是否显示吉日选择
     yijiType: 0, // 0是不显示 1是宜 -1是忌
     yijiName: "", // 宜忌的名称
 
@@ -63,14 +80,14 @@ Page({
       method: "GET",
       url: url,
       success(res) {
-        if(res.statusCode === 200 && res.data) {
-          let names = res.data.names
-          let data = res.data.data
-          let docs = res.data.docs
-          if(names || data) {
+        if (res.statusCode === 200 && res.data && res.data.data) {
+          let names = res.data.data.names
+          let data = res.data.data.data
+          let docs = res.data.data.docs
+          if (names || data) {
             HolidayUtil.fix(names, data)
           }
-          if(docs) {
+          if (docs) {
             that.setData({
               holidayPapers: docs
             })
@@ -122,7 +139,6 @@ Page({
 
   setHolidays(year) {
     let holidays = GetHolidays(year)
-    
     this.setData({
       holidays: holidays
     })
@@ -139,8 +155,13 @@ Page({
   },
 
   selectHoliday(e) {
+    let index_ = -1
     let index = e.detail.value
-    let day = this.data.holidays[index].date
+    if (index && index.length > 0) {
+      index_ = index[0]
+    }
+    
+    let day = this.data.holidays[index_].date
     TEMP_DAY = day
   },
 
@@ -175,7 +196,7 @@ Page({
     let dx = this.data.splitStart - this.data.splitEnd
     let absDx = Math.abs(dx)
 
-    if(absDx < 20) {
+    if (absDx < 20) {
       this.setData({
         swiperEnable: true,
         startSplit: true
@@ -187,16 +208,16 @@ Page({
     let selectedDay
     let currentMonth = SolarMonth.fromYm(SELECT_DAY.getYear(), SELECT_DAY.getMonth())
     // 需在此判断 是否超出全局
-    if(direction > 0) {
-      if(currentMonth.getYear() === _TOTAL_START_DATE.getYear() && currentMonth.getMonth() === _TOTAL_START_DATE.getMonth()) {
+    if (direction > 0) {
+      if (currentMonth.getYear() === _TOTAL_START_DATE.getYear() && currentMonth.getMonth() === _TOTAL_START_DATE.getMonth()) {
         selectedDay = _TOTAL_END_DATE
       } else {
         let preMonth
         preMonth = currentMonth.next(-1)
         selectedDay = Solar.fromYmd(preMonth.getYear(), preMonth.getMonth(), 1)
       }
-    } else if(direction < 0) {
-      if(currentMonth.getYear() === _TOTAL_END_DATE.getYear() && currentMonth.getMonth() === _TOTAL_END_DATE.getMonth()) {
+    } else if (direction < 0) {
+      if (currentMonth.getYear() === _TOTAL_END_DATE.getYear() && currentMonth.getMonth() === _TOTAL_END_DATE.getMonth()) {
         selectedDay = _TOTAL_START_DATE
       } else {
         let preMonth = currentMonth.next(1)
@@ -219,8 +240,8 @@ Page({
   // dx 滑到上一页越来越小 下一页越来越大 dx小于17则不翻页
   slipMonthDirection(e) {
     let dx = e.detail.dx
-    if(dx !== 0) {
-      if(this.data.startSplit) {
+    if (dx !== 0) {
+      if (this.data.startSplit) {
         this.setData({
           splitStart: dx,
           startSplit: false,
@@ -238,9 +259,9 @@ Page({
   // 选择天
   selectDay(e) {
     let day = e.currentTarget.dataset.item
-    if(SELECT_DAY.getMonth() !== day.month) {
+    if (SELECT_DAY.getMonth() !== day.month) {
       // 需加入超出全局第一个月和全局最后一个月天的选择 只选择 不翻页
-      if((day.year <= _TOTAL_START_DATE.getYear() && day.month === 1) || day.year >= _TOTAL_END_DATE.getYear() && day.month === 12) {
+      if ((day.year <= _TOTAL_START_DATE.getYear() && day.month === 1) || day.year >= _TOTAL_END_DATE.getYear() && day.month === 12) {
         SELECT_DAY = Solar.fromYmd(day.year, day.month, day.day)
         this.setData({
           selectedDay: day,
@@ -289,7 +310,7 @@ Page({
   setSelectDay(d) {
     SELECT_DAY = d
     const day = GetDayInfo(SELECT_DAY)
-  
+
     // 获取选中月份的天 重置swiper高度
     let month = SolarMonth.fromYm(day.year, day.month)
     const dayCollection = GetDaysOfMonth(month)
@@ -299,11 +320,11 @@ Page({
     // 需+-1
     let preMonth
     let nextMonth
-    if(day.year === _TOTAL_START_DATE.getYear() && day.month === _TOTAL_START_DATE.getMonth()) {
+    if (day.year === _TOTAL_START_DATE.getYear() && day.month === _TOTAL_START_DATE.getMonth()) {
       // 最初一个月 
       preMonth = SolarMonth.fromYm(_TOTAL_END_DATE.getYear(), _TOTAL_END_DATE.getMonth())
       nextMonth = month.next(1)
-    } else if(day.year === _TOTAL_END_DATE.getYear() && day.month === _TOTAL_END_DATE.getMonth()) {
+    } else if (day.year === _TOTAL_END_DATE.getYear() && day.month === _TOTAL_END_DATE.getMonth()) {
       // 最后一个月
       preMonth = month.next(-1)
       nextMonth = SolarMonth.fromYm(_TOTAL_START_DATE.getYear(), _TOTAL_START_DATE.getMonth())
@@ -312,10 +333,10 @@ Page({
       preMonth = month.next(-1)
       nextMonth = month.next(1)
     }
-    
+
     let preDayCollection = GetDaysOfMonth(preMonth)
     let nextDayCollection = GetDaysOfMonth(nextMonth)
-    
+
     // 根据 swiper的current来设置数组 swiperCurrent
     // 根据 swiper的左右滑动来设置数组 splipDirection
     // current 012012循环
@@ -323,16 +344,16 @@ Page({
     let preMonthIndex = 0
     let nextMonthIndex = 2
     let monthIndex = this.data.swiperCurrent
-    
+
     preMonthIndex = (this.data.swiperCurrent + 3 - 1) % 3
     nextMonthIndex = (this.data.swiperCurrent + 3 + 1) % 3
-    
+
     daysCollection[preMonthIndex] = preDayCollection
     daysCollection[monthIndex] = dayCollection
     daysCollection[nextMonthIndex] = nextDayCollection
 
     // 根据选择天的年份判断是否更新 放假安排的列表
-    if(this.data.selectedDay && (day.year != this.data.selectedDay.year)) {
+    if (this.data.selectedDay && (day.year != this.data.selectedDay.year)) {
       console.log(day.year)
       this.setHolidays(day.year)
     }
@@ -352,7 +373,7 @@ Page({
     let month = selectedDay.month
     let day = selectedDay.day
     let solarDay = Solar.fromYmd(year, month, day)
-    if(year !== this.data.selectedDay.year || month !== this.data.selectedDay.month || day !== this.data.selectedDay.day) {
+    if (year !== this.data.selectedDay.year || month !== this.data.selectedDay.month || day !== this.data.selectedDay.day) {
       this.setSelectDay(solarDay)
     }
   },
@@ -385,6 +406,14 @@ Page({
 
   toHoroscope() {
     let url = `/pages/index/horoscope`
+    wx.navigateTo({
+      url: url,
+    })
+  },
+
+  // 转到择吉的页面
+  toZeji() {
+    let url = `/pages/index/zeji`
     wx.navigateTo({
       url: url,
     })

@@ -169,20 +169,25 @@
 
 .r3c1 {
   width: 91rpx;
-  text-align: center;
-  line-height: 35rpx;
+  max-width: 91rpx;
   box-sizing: border-box;
-  padding: 0rpx 10rpx;
+  flex-shrink: 0;
+  padding: 0rpx 0rpx 0rpx 10rpx;
 }
 
 .r3c1-text-v {
-  display: inline-block;
-  writing-mode: vertical-lr;
+  margin: 0 4rpx;
+  width: 22rpx;
+  text-align: center;
+  word-break: break-all; 
+  white-space: normal;
 }
 
 .r3c2 {
   width: 528rpx;
   text-align: center;
+  flex: 1;
+  box-sizing: border-box;
 }
 
 .r3c2r1 {
@@ -192,7 +197,7 @@
 
 .r3c2r1c2 {
   margin: 16rpx 0rpx;
-  width: 182rpx;
+  width: 176rpx;
 }
 
 .r3c2r2 {
@@ -213,7 +218,7 @@
 }
 
 .r7 {
-  padding: 20rpx 30rpx;
+  padding: 20rpx 20rpx;
   text-align: center;
 }
 

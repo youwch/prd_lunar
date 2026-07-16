@@ -17,3 +17,19 @@
   box-sizing: border-box;
   padding: 20rpx 30rpx;
 }
+
+.text-ellipsis1 {
+  max-width: 700rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+.text-ellipsis2 {
+  max-width: 450rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}

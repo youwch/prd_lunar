@@ -23,35 +23,35 @@ Page({
       selected: 1
     })
 
-    let token = wx.getStorageSync('TOKEN')
-    if(token) {
-      let t = new JWTPayload(token)
-      if(!t.isValid) {
-        // 如果 token 非法或过期
-        wx.showToast({
-          title: '登录已过期',
-          icon: "error",
-          duration: 1500
-        })
-        wx.removeStorageSync('TOKEN')
-      } else {
-        // 查询积分统计
-        this.handleQueryScoreSum()
+    // let token = wx.getStorageSync('TOKEN')
+    // if(token) {
+    //   let t = new JWTPayload(token)
+    //   if(!t.isValid) {
+    //     // 如果 token 非法或过期
+    //     wx.showToast({
+    //       title: '登录已过期',
+    //       icon: "error",
+    //       duration: 1500
+    //     })
+    //     wx.removeStorageSync('TOKEN')
+    //   } else {
+    //     // 查询积分统计
+    //     this.handleQueryScoreSum()
 
-        // 查询绑定的应用
-        HttpHandler("get", API.GET_THIRD_ACCOUNT, null, null, null)
-        .then(res => {
-          console.log("thirdapps ", res)
-        })
-        .catch(e => {
-          wx.showToast({
-            title: e.message,
-            icon: "error",
-            duration: 1500,
-          })
-        })
-      }
-    }
+    //     // 查询绑定的应用
+    //     HttpHandler("get", API.GET_THIRD_ACCOUNT, null, null, null)
+    //     .then(res => {
+    //       console.log("thirdapps ", res)
+    //     })
+    //     .catch(e => {
+    //       wx.showToast({
+    //         title: e.message,
+    //         icon: "error",
+    //         duration: 1500,
+    //       })
+    //     })
+    //   }
+    // }
   },
 
   // 登录页
