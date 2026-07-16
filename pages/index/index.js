@@ -405,7 +405,7 @@ Page({
   },
 
   toHoroscope() {
-    let url = `/pages/index/horoscope`
+    let url = `/packageAstro/pages/horoscope`
     wx.navigateTo({
       url: url,
     })

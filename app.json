@@ -1,16 +1,30 @@
 {
   "pages": [
     "pages/index/index",
-    "pages/index/horoscope",
     "pages/index/zeji",
     "pages/index/nongli",
     "pages/me/index",
     "pages/login/login",
     "pages/login/verifycode",
     "pages/me/cash",
-    "pages/me/cashResult",
-    "pages/index/astroble"
+    "pages/me/cashResult"
   ],
+  "subpackages": [
+    {
+      "root": "packageAstro",
+      "name": "astro",
+      "pages": [
+        "pages/horoscope",
+        "pages/astroble"
+      ]
+    }
+  ],
+  "preloadRule": {
+    "pages/index/index": {
+      "network": "all",
+      "packages": ["astro"]
+    }
+  },
   "window": {
     "navigationBarTextStyle": "black",
     "navigationBarTitleText": "文辰日历",

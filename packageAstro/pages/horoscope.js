@@ -323,7 +323,7 @@ Page({
               transitRegion: `${that.data.transitRegion[0]}${that.data.transitRegion[1]}${that.data.transitRegion[2]}`,
             }
             wx.navigateTo({
-              url: '/pages/index/astroble',
+              url: '/packageAstro/pages/astroble',
               success: (res) => {
                 res.eventChannel.emit('astrolabeData', data)
               },
