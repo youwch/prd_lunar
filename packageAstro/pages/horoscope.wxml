@@ -63,7 +63,6 @@
       </view>
       <gisify_button_small class="margin-top-10 margin-left-20 margin-right-10" text="获取位置" bind:tap="getCurrentLocation" />
     </view>
-
   </view>
 
   <gisify_button class="margin-top-60" text="查看星盘和运势" bind:tap="toAstroble" />

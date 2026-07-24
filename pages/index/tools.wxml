@@ -1,0 +1,24 @@
+<!--pages/index/tools.wxml-->
+<view class="card row row-between row-center" hover-class="card-hover" bind:tap="toHoroscope">
+  <view>
+    <view class="font-text-large-bold color-text-title">星座运势</view>
+    <view class="font-text-sub color-text-subtitle margin-top-10">本命星座、星座命格分析、今日运势、流年运势分析</view>
+  </view>
+  <view class="arrow-right-kong"></view>
+</view>
+
+<view class="card row row-between row-center" hover-class="card-hover" bind:tap="toZiweiSelect">
+  <view>
+    <view class="font-text-large-bold color-text-title">紫薇斗数</view>
+    <view class="font-text-sub color-text-subtitle margin-top-10">紫薇斗数排盘、命盘解读、人生格局、流年运限</view>
+  </view>
+  <view class="arrow-right-kong"></view>
+</view>
+
+<view class="card row row-between row-center" hover-class="card-hover" bind:tap="toZeji">
+  <view>
+    <view class="font-text-large-bold color-text-title">吉日查询</view>
+    <view class="font-text-sub color-text-subtitle margin-top-10">查看全年宜嫁娶等宜忌事项</view>
+  </view>
+  <view class="arrow-right-kong"></view>
+</view>

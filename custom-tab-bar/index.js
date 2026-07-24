@@ -8,7 +8,13 @@ Component({
         pagePath: "/pages/index/index",
         iconPath: "https://meigo.gisify.com/f/img/icon-index-unselected.png",
         selectedIconPath: "https://meigo.gisify.com/f/img/icon-index-selected.png",
-        text: "万年历"
+        text: "日历"
+      },
+      {
+        pagePath: "/pages/index/tools",
+        iconPath: "https://meigo.gisify.com/f/img/icon-bills-unselected.png",
+        selectedIconPath: "https://meigo.gisify.com/f/img/icon-bills-selected.png",
+        text: "工具"
       },
       {
         pagePath: "/pages/me/index",

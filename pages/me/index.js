@@ -20,7 +20,7 @@ Page({
   onShow() {
     const tabBar = this.getTabBar()
     tabBar.setData({
-      selected: 1
+      selected: 2
     })
 
     // let token = wx.getStorageSync('TOKEN')

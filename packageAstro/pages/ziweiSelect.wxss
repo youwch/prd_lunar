@@ -1,0 +1,14 @@
+/* packageAstro/pages/ziweiSelect.wxss */
+.item {
+  width: 100%;
+  height: 80rpx;
+  background-color: white;
+  margin-top: 10rpx;
+  box-sizing: border-box;
+  padding: 20rpx 30rpx;
+}
+
+.tips {
+  box-sizing: border-box;
+  padding: 20rpx 30rpx;
+}

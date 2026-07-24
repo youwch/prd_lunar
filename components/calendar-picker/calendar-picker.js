@@ -12,6 +12,7 @@ Component({
       type: Boolean,
       value: false
     },
+    // currentYearType true 是公历 false 是农历
     currentYearType: {
       type: Boolean,
       value: false

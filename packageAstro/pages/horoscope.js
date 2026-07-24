@@ -349,4 +349,12 @@ Page({
       })
     }
   },
+
+  // 分享转发
+  onShareAppMessage() {
+    return {
+      title: "文辰日历-星座运势",
+      path: '/packageAstro/pages/horoscope'
+    }
+  },
 })

@@ -1,6 +1,7 @@
 {
   "pages": [
     "pages/index/index",
+    "pages/index/tools",
     "pages/index/zeji",
     "pages/index/nongli",
     "pages/me/index",
@@ -15,14 +16,17 @@
       "name": "astro",
       "pages": [
         "pages/horoscope",
-        "pages/astroble"
+        "pages/astroble",
+        "pages/ziweiSelect"
       ]
     }
   ],
   "preloadRule": {
     "pages/index/index": {
       "network": "all",
-      "packages": ["astro"]
+      "packages": [
+        "astro"
+      ]
     }
   },
   "window": {
@@ -41,6 +45,10 @@
       {
         "pagePath": "pages/index/index",
         "text": "日历"
+      },
+      {
+        "pagePath": "pages/index/tools",
+        "text": "工具"
       },
       {
         "pagePath": "pages/me/index",

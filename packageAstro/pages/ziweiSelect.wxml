@@ -1,0 +1,41 @@
+<!--packageAstro/pages/ziweiSelect.wxml-->
+<view class="column colum-x-center">
+  <view class="width-750 margin-top-30">
+    <view class="font-title-small-bold margin-left-20 color-text-title">出生信息</view>
+    <view class="item" bind:tap="showDateSelector">
+      <view class="row row-center row-between">
+        <view class="font-text-large color-text-gred" wx:if="{{!selectedDay}}">请选择出生日期</view>
+        <view class="font-text-large color-text-subtitle" wx:else>{{baseSolarDate + "(农历" + baseLunarDate + ")"}}</view>
+        <view class="arrow-right-kong"></view>
+      </view>
+    </view>
+
+    <view class="item">
+      <picker mode="selector" range="{{baseTimeRange}}" bindchange="updateBaseTime" value="{{baseTime}}">
+        <view class="row row-between row-center">
+          <view class="font-text-large color-text-gred" wx:if="{{!baseTime}}">请选择出生时辰</view>
+          <view class="font-text-large color-text-subtitle" wx:else="{{baseTime}}">{{baseTimeRange[baseTime]}}</view>
+          <view class="arrow-right-kong"></view>
+        </view>
+      </picker>
+    </view>
+
+    <view class="item">
+      <picker mode="selector" range="{{genderRange}}" bindchange="updateGender" value="{{baseGender}}">
+        <view class="row row-between row-center">
+          <view class="font-text-large color-text-gred" wx:if="{{!baseGender}}">请选择性别</view>
+          <view class="font-text-large color-text-subtitle" wx:else="{{baseGender}}">{{baseGender}}</view>
+          <view class="arrow-right-kong"></view>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <gisify_button class="margin-top-60" text="查看排盘和运势" bind:tap="toZiweiAstroble" />
+  <view class="width-750 margin-top-30 font-text-large color-text-subtitle tips">
+    注：请注意选择的出生日期是公历还是农历。
+  </view>
+</view>
+
+<!-- 日期选择组件 -->
+<moni_xin_calendar_picker show="{{showSelectDay}}" currentYearType="{{true}}" selectedDay="{{selectedDay}}" bindsend="recieveSelectDate" />

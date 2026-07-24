@@ -403,19 +403,4 @@ Page({
       path: '/pages/index/index'
     }
   },
-
-  toHoroscope() {
-    let url = `/packageAstro/pages/horoscope`
-    wx.navigateTo({
-      url: url,
-    })
-  },
-
-  // 转到择吉的页面
-  toZeji() {
-    let url = `/pages/index/zeji`
-    wx.navigateTo({
-      url: url,
-    })
-  },
 })
