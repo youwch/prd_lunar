@@ -140,7 +140,7 @@
       <view class="width-750 margin-top-30" wx:if="{{showLengend}}">
         <view class="font-title-small-bold margin-left-20 color-text-subtitle">十三核心天体与虚点</view>
         <view class="card">
-          <view class="margin-bottom-20" wx:for="{{planets}}" wx:key="id">
+          <view wx:for="{{planets}}" wx:key="id">
             <view class="row row-center font-title-small-bold color-text-title">
               <view>{{item.symbol}}</view>
               <view>{{"：" + item.name + "-"}}</view>
@@ -150,8 +150,8 @@
           </view>
         </view>
       </view>
-
-      <view class="blank"></view>
     </scroll-view>
+
+    <view class="blank"></view>
   </view>
 </page-container>

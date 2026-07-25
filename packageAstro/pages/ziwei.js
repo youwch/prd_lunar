@@ -116,7 +116,6 @@ Page({
 
   // 显示宫分析
   openMing(e) {
-    console.log(e)
     this.setData({
       showReport: true,
       showPattern: false,

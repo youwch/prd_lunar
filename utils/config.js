@@ -7,16 +7,15 @@ const _TOTAL_END_DATE = "2124-12-31"
 const _LUNAR_MONTH = ["正月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "冬月", "腊月", "闰正月", "闰二月", "闰三月", "闰四月", "闰五月", "闰六月", "闰七月", "闰八月", "闰九月", "闰十月", "闰冬月", "闰腊月"]
 const _LUNAR_DAY = ["初一", "初二", "初三", "初四", "初五", "初六", "初七", "初八", "初九", "初十", "十一", "十二", "十三", "十四", "十五", "十六", "十七", "十八", "十九", "二十", "廿一", "廿二", "廿三", "廿四", "廿五", "廿六", "廿七", "廿八", "廿九", "三十"]
 
-const _server = "https://meigo.gisify.com/api/v1/calendar"
+const _server = "https://meigo.gisify.com"
 // const _server = "http://127.0.0.1:7005"   // test
-const _holiday_api = _server + "/date/holiday"
-const _astroble_api = _server + "/astro/astrolabe"
-const _ziwei_astroble_api = _server + "/ziwei/astrolabe"
+const _holiday_api = _server + "/api/v1/calendar/date/holiday"
+const _astroble_api = _server + "/api/v1/calendar/astro/astrolabe"
+const _ziwei_astroble_api = _server + "/api/v1/calendar/ziwei/astrolabe"
 
 const _tianditu_tk = "024b7cae3df2e9a7c7438d53771a7239"
-const _tianditu_server = "https://api.tianditu.gov.cn"
-const _geocoder_api = `${_tianditu_server}/geocoder`
-// let _geocoder_api = "https://meigo.gisify.com/tianditu/geocoder"
+// const _tianditu_server = "https://api.tianditu.gov.cn"
+const _geocoder_api = `${_server}/tianditu/geocoder`
 
 
 module.exports = {

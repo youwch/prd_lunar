@@ -28,7 +28,7 @@ Page({
       "亥时	21:00～23:00",
       "晚子时	23:00～00:00",
     ],
-    selectedDay: undefined,
+    selectedDay: null,
     baseSolarDate: undefined,
     baseLunarDate: undefined,
     // isSolar: true,  // 是否是农历

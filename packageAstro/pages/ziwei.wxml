@@ -53,6 +53,11 @@
       <view class="popop-close-btn" bind:tap="closeReport">✕</view>
     </view>
 
+    <view class="width-750 margin-top-30 column colum-x-center" wx:if="{{showPattern}}">
+        <view class="font-title-small-bold color-text-title">{{pattern.name}}</view>
+        <view class="margin-top-10 font-text-large color-text-subtitle">{{pattern.shortText}}</view>
+      </view>
+
     <scroll-view scroll-y="{{true}}" class="popup-content" scroll-top="{{popupScrollTop}}">
       <view class="width-750 margin-top-30" wx:if="{{showPattern}}">
         <view class="font-title-small-bold margin-left-20 color-text-subtitle">格局说明</view>
@@ -69,18 +74,22 @@
         <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal">{{"以紫薇斗数三方四正为基础，考虑借宫方法以及临宫情况，综合生年星耀、神煞及化忌刑冲，分析先天命盘大格局以供参考。您也可以根据命盘进行自主分析。"}}</view>
       </view>
 
+      <view class="width-750 margin-top-30 row row-x-center" wx:if="{{showMing}}">
+        <view class="font-title-small-bold color-text-title">{{cards[currentGongIndex].title}}</view>
+      </view>
+
       <view class="width-750 margin-top-30" wx:if="{{showMing}}">
-        <view class="font-title-small-bold margin-left-20 color-text-subtitle">先天命盘分析</view>
+        <view class="font-title-small-bold margin-left-20 color-text-subtitle">先天『{{cards[currentGongIndex].gongName}}盘』分析</view>
         <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal" wx:for="{{cards[currentGongIndex].mingReport}}" wx:key="*this">{{item}}</view>
       </view>
 
       <view class="width-750 margin-top-30" wx:if="{{showMing}}">
-        <view class="font-title-small-bold margin-left-20 color-text-subtitle">流年运势分析</view>
+        <view class="font-title-small-bold margin-left-20 color-text-subtitle">流年『{{cards[currentGongIndex].gongName}}盘』运势分析</view>
         <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal" wx:for="{{cards[currentGongIndex].yearlyReport}}" wx:key="*this">{{item}}</view>
       </view>
 
-      <view class="blank"></view>
     </scroll-view>
 
+    <view class="blank"></view>
   </view>
 </page-container>
