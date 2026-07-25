@@ -46,7 +46,6 @@ Component({
   // 监测选择数据的变动 更新组件的数据选中
   observers: {
     'selectedDay': function (value) {
-      // console.log(value)
       // console.log(this.data.currentSelectedDay)
       // // this.updateSelect(value)
       if(value && this.data.currentSelectedDay && (value.year !== this.data.currentSelectedDay.year || value.month !== this.data.currentSelectedDay.month || value.day !== this.data.currentSelectedDay.day)) {
@@ -193,6 +192,12 @@ Component({
     selectDate(e) {
       let TEMP_DAY
       let datesIndex = e.detail.value
+
+      // 防止滑动太快的关闭获取不到数据的情况
+      if (datesIndex.length < 1) {
+        return
+      }
+
       let yearIndex = datesIndex[0]
       let monthIndex = datesIndex[1]
       let dayIndex = datesIndex[2]

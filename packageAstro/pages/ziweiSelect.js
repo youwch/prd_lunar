@@ -1,4 +1,9 @@
-const { Solar } = require("lunar-javascript")
+const {
+  Solar
+} = require("lunar-javascript")
+const {
+  ZIWEI_ASTROBLE_API
+} = require("../../utils/config")
 
 // packageAstro/pages/ziweiSelect.js
 Page({
@@ -37,7 +42,32 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    const initData = {}
+    // 先尝试读取紫薇的缓存 不再从星座运势获取日期了 都独立分开
+    const baseSolarDate = wx.getStorageSync("ziweiBaseSolarDate")
+    if (baseSolarDate) {
+      const theDate= new Date(baseSolarDate)
+      let solarDay = Solar.fromDate(theDate)
+      let lunarDay = solarDay.getLunar()
 
+      const selectedDay = {
+        year: theDate.getFullYear(),
+        month: theDate.getMonth() + 1,
+        day: theDate.getDate(),
+      }
+
+      initData.baseSolarDate = solarDay.toString()
+      initData.baseLunarDate = lunarDay.toString()
+      initData.selectedDay = selectedDay
+    }
+
+    const baseTime = wx.getStorageSync("ziweiBaseTime")
+    if (baseTime) initData.baseTime = baseTime
+
+    const baseGenderIndex = wx.getStorageSync("ziweiBaseGenderIndex")
+    if (baseGenderIndex) initData.baseGender = this.data.genderRange[baseGenderIndex]
+
+    this.setData(initData)
   },
 
   // 显示日期选择框
@@ -55,35 +85,37 @@ Page({
     let day = selectedDay.day
     let solarDay = Solar.fromYmd(year, month, day)
     let lunarDay = solarDay.getLunar()
-    
+
     this.setData({
       selectedDay: selectedDay,
       baseSolarDate: solarDay.toString(),
       baseLunarDate: lunarDay.toString(),
     })
+
+    wx.setStorageSync("ziweiBaseSolarDate", solarDay.toString())
   },
 
-  // 更新出生性别
+  // 更新出生时辰
   updateBaseTime(e) {
     let timeIndex = e.detail.value
     if (timeIndex && this.data.baseTimeRange[timeIndex]) {
       this.setData({
         baseTime: timeIndex,
       })
-      
-      // wx.setStorageSync("ziweiBaseGender", transitTime)
+
+      wx.setStorageSync("ziweiBaseTime", timeIndex)
     }
   },
 
-  // 更新出生时辰
+  // 更新出生性别
   updateGender(e) {
     let genderIndex = e.detail.value
     if (genderIndex && this.data.genderRange[genderIndex]) {
       this.setData({
         baseGender: this.data.genderRange[genderIndex],
       })
-      
-      // wx.setStorageSync("ziweiBaseGender", transitTime)
+
+      wx.setStorageSync("ziweiBaseGenderIndex", genderIndex)
     }
   },
 
@@ -96,7 +128,48 @@ Page({
         duration: 1500,
       })
     } else {
-      
+      const param = `baseDate=${this.data.baseSolarDate}&dateType=solar&timeIndex=${this.data.baseTime}&gender=${this.data.baseGender}`
+
+      const url = `${ZIWEI_ASTROBLE_API}?${param}`
+
+      wx.showLoading({
+        title: '排盘分析中...',
+      })
+
+      let that = this
+      wx.request({
+        method: "GET",
+        url: url,
+        success(res) {
+          // console.log(res)
+          if (res.statusCode === 200 && res.data && res.data.code === 1000 && res.data.data) {
+            let data = res.data.data
+            
+            wx.navigateTo({
+              url: '/packageAstro/pages/ziwei',
+              success: (res) => {
+                res.eventChannel.emit('astrolabeData', data)
+              },
+              complete: () => {
+                wx.hideLoading()
+              }
+            })
+          } else {
+            wx.showToast({
+              title: '查询排盘失败',
+              icon: "error",
+              duration: 1500,
+            })
+          }
+        },
+        fail(e) {
+          wx.showToast({
+            title: '查询排盘失败',
+            icon: "error",
+            duration: 1500,
+          })
+        }
+      })
     }
   },
 

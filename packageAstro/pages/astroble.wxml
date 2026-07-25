@@ -150,6 +150,8 @@
           </view>
         </view>
       </view>
+
+      <view class="blank"></view>
     </scroll-view>
   </view>
 </page-container>

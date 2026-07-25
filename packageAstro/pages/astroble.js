@@ -202,7 +202,7 @@ Page({
     // 直接打开此页面则回到填写信息页面
     if (!eventChannel) {
       wx.redirectTo({
-        url: '/pages/index/horoscope'
+        url: '/packageAstro/pages/horoscope'
       })
     }
 
@@ -236,7 +236,6 @@ Page({
     })
   },
 
-
   /**
    * 生命周期函数--监听页面卸载
    */
@@ -245,7 +244,7 @@ Page({
       try {
         wx.getFileSystemManager().unlinkSync(this.data.astrolabe)
       } catch (e) {
-        console.log('清理临时文件失败', e)
+        // console.log('清理临时文件失败', e)
       }
     }
   },

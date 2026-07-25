@@ -1,0 +1,86 @@
+<!--packageAstro/pages/ziwei.wxml-->
+<view class="column colum-x-center">
+  <view class="width-750 margin-top-30">
+    <view class="font-title-small-bold margin-left-20 color-text-title">基本信息</view>
+    <view class="card font-text-large color-text-subtitle">
+      <view class="row">
+        <view class="margin-bottom-8">出生日期：</view>
+        <view class="column">
+          <view class="margin-bottom-8">{{info.solarDate}}</view>
+          <view class="margin-bottom-8">农历{{info.lunarDate}}</view>
+          <!-- <view class="margin-bottom-8">{{info.ChineseDate}}</view> -->
+        </view>
+      </view>
+      <view class="margin-bottom-8">出生时辰：{{info.time}}</view>
+      <view class="margin-bottom-8">性别：{{info.gender}}</view>
+    </view>
+  </view>
+
+  <view class="width-750 margin-top-30">
+    <view class="row row-between row-center">
+      <view class="font-title-small-bold margin-left-20 color-text-title">先天格局</view>
+      <view class="margin-right-10 font-text-large color-text-normal" bind:tap="openPattern">查看分析 ></view>
+    </view>
+    <view class="card font-text-large color-text-subtitle">
+      <view class="margin-bottom-8">
+        <text class="font-text-large-bold color-text-title">{{pattern.name + "："}}</text>
+        <text>{{pattern.shortText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="width-750 margin-top-30">
+    <view class="font-title-small-bold margin-left-20 color-text-title">命盘分析</view>
+    <swiper class="margin-top-10 palace-card-swiper" circular="false" indicator-dots="false" previous-margin="40rpx" next-margin="40rpx" bindchange="updateGongIndex">
+      <swiper-item wx:for="{{cards}}" wx:key="index" class="swiper-item-node" bind:tap="openMing">
+        <view style="color: {{item.themeColor}}">{{item.gongName + "（" + item.transitGongName + "）"}}</view>
+        <image src="{{item.svgString}}" class="margin-top-10" />
+        <view class="column colum-x-center font-text-small color-text-normal">
+          <view class="margin-top-10">{{item.title}}</view>
+          <view>点击查看详情></view>
+        </view>
+      </swiper-item>
+    </swiper>
+  </view>
+</view>
+
+<!-- 格局分析 -->
+<page-container position="bottom" show="{{showReport}}" round="{{true}}" overlay="{{true}}" bind:enter="onPopupEnter">
+  <view class="popup-wrapper">
+    <view class="row row-between font-title-small-bold color-text-title popup-header">
+      <view class="popop-title" wx:if="{{showPattern}}">格局分析</view>
+      <view class="popop-title" wx:if="{{showMing}}">命盘分析</view>
+      <view class="popop-close-btn" bind:tap="closeReport">✕</view>
+    </view>
+
+    <scroll-view scroll-y="{{true}}" class="popup-content" scroll-top="{{popupScrollTop}}">
+      <view class="width-750 margin-top-30" wx:if="{{showPattern}}">
+        <view class="font-title-small-bold margin-left-20 color-text-subtitle">格局说明</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal">{{pattern.text}}</view>
+      </view>
+
+      <view class="width-750 margin-top-30" wx:if="{{showPattern}}">
+        <view class="font-title-small-bold margin-left-20 color-text-subtitle">分析依据</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal">{{"《" + pattern.source + '》原文"' + pattern.sourceText + '"' }}</view>
+      </view>
+
+      <view class="width-750 margin-top-30" wx:if="{{showPattern}}">
+        <view class="font-title-small-bold margin-left-20 color-text-subtitle">分析方法</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal">{{"以紫薇斗数三方四正为基础，考虑借宫方法以及临宫情况，综合生年星耀、神煞及化忌刑冲，分析先天命盘大格局以供参考。您也可以根据命盘进行自主分析。"}}</view>
+      </view>
+
+      <view class="width-750 margin-top-30" wx:if="{{showMing}}">
+        <view class="font-title-small-bold margin-left-20 color-text-subtitle">先天命盘分析</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal" wx:for="{{cards[currentGongIndex].mingReport}}" wx:key="*this">{{item}}</view>
+      </view>
+
+      <view class="width-750 margin-top-30" wx:if="{{showMing}}">
+        <view class="font-title-small-bold margin-left-20 color-text-subtitle">流年运势分析</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal" wx:for="{{cards[currentGongIndex].yearlyReport}}" wx:key="*this">{{item}}</view>
+      </view>
+
+      <view class="blank"></view>
+    </scroll-view>
+
+  </view>
+</page-container>

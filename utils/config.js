@@ -11,6 +11,7 @@ const _server = "https://meigo.gisify.com/api/v1/calendar"
 // const _server = "http://127.0.0.1:7005"   // test
 const _holiday_api = _server + "/date/holiday"
 const _astroble_api = _server + "/astro/astrolabe"
+const _ziwei_astroble_api = _server + "/ziwei/astrolabe"
 
 const _tianditu_tk = "024b7cae3df2e9a7c7438d53771a7239"
 const _tianditu_server = "https://api.tianditu.gov.cn"
@@ -57,6 +58,7 @@ module.exports = {
   // 用于更新假期 服务接口
   HOLIDAY_API: _holiday_api,
   ASTROBLE_API: _astroble_api,
+  ZIWEI_ASTROBLE_API: _ziwei_astroble_api,
   GEOCODER_API: _geocoder_api,
   TIANDITU_TK: _tianditu_tk,
 }

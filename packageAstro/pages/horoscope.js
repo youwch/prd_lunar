@@ -313,7 +313,7 @@ Page({
         method: "GET",
         url: url,
         success(res) {
-          if (res.statusCode === 200 && res.data && res.data.code === 1000) {
+          if (res.statusCode === 200 && res.data && res.data.code === 1000 && res.data.data) {
             let data = res.data.data
             // 补全基本信息
             data.info = {
