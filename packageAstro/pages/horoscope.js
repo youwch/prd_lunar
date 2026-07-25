@@ -81,7 +81,7 @@ Page({
                 const region = res2.data.result.addressComponent
                 // 判断国外则直接显示地址
                 let transitRegion_ = []
-                console.log(res2)
+                // console.log(res2)
                 if(region.nation != "中国") {
                   transitRegion_ = [region.nation, region.address, region.address_position]
                 } else {
