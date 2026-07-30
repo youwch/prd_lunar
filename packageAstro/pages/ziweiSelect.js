@@ -31,8 +31,6 @@ Page({
     selectedDay: null,
     baseSolarDate: undefined,
     baseLunarDate: undefined,
-    // isSolar: true,  // 是否是农历
-    // isLeap: false,  // 是否闰月
     baseTime: undefined,
     baseGender: undefined,
     showSelectDay: false,

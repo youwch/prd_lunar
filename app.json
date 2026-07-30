@@ -18,7 +18,9 @@
         "pages/horoscope",
         "pages/astroble",
         "pages/ziweiSelect",
-        "pages/ziwei"
+        "pages/ziwei",
+        "pages/bazi",
+        "pages/baziSelect"
       ]
     }
   ],

@@ -313,27 +313,27 @@ page {
 }
 
 .color-fill-stress {
-  color: #4E5969;
+  background: #4E5969;
 }
 
 .color-fill-bold {
-  color: #C9CDD4;
+  background: #C9CDD4;
 }
 
 .color-fill-weight {
-  color: #E5E6EB;
+  background: #E5E6EB;
 }
 
 .color-fill-normal {
-  color: #F2F3F5;
+  background: #F2F3F5;
 }
 
 .color-fill-light {
-  color: #F7F8FA;
+  background: #F7F8FA;
 }
 
 .color-fill-white {
-  color: #FFFFFF;
+  background: #FFFFFF;
 }
 
 .color-text-title {
@@ -377,7 +377,7 @@ page {
 }
 
 .color-func-orange-light-bg {
-  color: #FFF7E8;
+  background: #FFF7E8;
 }
 
 .color-func-red-normal {
@@ -401,7 +401,7 @@ page {
 }
 
 .color-func-red-light-bg {
-  color: #FFECE8;
+  background: #FFECE8;
 }
 
 .color-func-green-normal {
@@ -425,7 +425,7 @@ page {
 }
 
 .color-func-green-light-bg {
-  color: #E8FFEA;
+  background: #E8FFEA;
 }
 
 .color-blue-normal {
@@ -449,7 +449,7 @@ page {
 }
 
 .color-blue-light-bg {
-  color: #E8F7FF;
+  background: #E8F7FF;
 }
 
 .color-yellow-normal {
@@ -473,7 +473,7 @@ page {
 }
 
 .color-yellow-light-bg {
-  color: #FEFFE8;
+  background: #FEFFE8;
 }
 
 .color-pink-purple-normal {
@@ -497,7 +497,7 @@ page {
 }
 
 .color-pink-purple-light-bg {
-  color: #FFE8FB;
+  background: #FFE8FB;
 }
 
 .color-gold-normal {
@@ -521,7 +521,7 @@ page {
 }
 
 .color-gold-light-bg {
-  color: #FFFCE8;
+  background: #FFFCE8;
 }
 
 .color-cyan-normal {
@@ -545,7 +545,7 @@ page {
 }
 
 .color-cyan-light-bg {
-  color: #E8FFFB;
+  background: #E8FFFB;
 }
 
 .color-purple-normal {
@@ -569,7 +569,7 @@ page {
 }
 
 .color-purple-light-bg {
-  color: #F5E8FF;
+  background: #F5E8FF;
 }
 
 .color-magenta-normal {
@@ -593,7 +593,7 @@ page {
 }
 
 .color-magenta-light-bg {
-  color: #FFE8F1;
+  background: #FFE8F1;
 }
 
 .color-orange-red-normal {
@@ -617,7 +617,7 @@ page {
 }
 
 .color-orange-red-light-bg {
-  color: #FFF3E8;
+  background: #FFF3E8;
 }
 
 .color-lime-normal {
@@ -641,5 +641,5 @@ page {
 }
 
 .color-lime-light-bg {
-  color: #FCFFE8;
+  background: #FCFFE8;
 }

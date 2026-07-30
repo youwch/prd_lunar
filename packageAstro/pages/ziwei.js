@@ -116,6 +116,7 @@ Page({
 
   // 显示宫分析
   openMing(e) {
+    console.log(this.data.currentGongIndex)
     this.setData({
       showReport: true,
       showPattern: false,
@@ -126,9 +127,12 @@ Page({
 
   // swiper 滑动时同步当前宫的索引
   updateGongIndex(e) {
-    if(e && e.detail && e.detail.current) {
+    console.log(e.detail.current)
+    if(e && e.detail && (e.detail.current || e.detail.current === 0) ) {
       this.setData({
         currentGongIndex: e.detail.current,
+      }, () => {
+        console.log(this.data.currentGongIndex)
       })
     }
   },

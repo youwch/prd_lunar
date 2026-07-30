@@ -47,6 +47,14 @@ Page({
     })
   },
 
+  // 转到八字的页面
+  toBaziSelect() {
+    let url = `/packageAstro/pages/baziSelect`
+    wx.navigateTo({
+      url: url,
+    })
+  },
+
   // 转到择吉的页面
   toZeji() {
     let url = `/pages/index/zeji`

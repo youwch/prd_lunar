@@ -1,0 +1,22 @@
+/* packageAstro/pages/bazi.wxss */
+.card {
+  width: 100%;
+  background-color: white;
+  margin-top: 10rpx;
+  box-sizing: border-box;
+  padding: 20rpx 30rpx;
+}
+
+.grid-row {
+  display: flex;
+  flex-direction: row;
+}
+
+.grid-column {
+  flex: 1;
+  text-align: center;
+}
+
+.align-center {
+  line-height: 70rpx;
+}

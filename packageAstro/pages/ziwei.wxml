@@ -79,13 +79,14 @@
       </view>
 
       <view class="width-750 margin-top-30" wx:if="{{showMing}}">
-        <view class="font-title-small-bold margin-left-20 color-text-subtitle">先天『{{cards[currentGongIndex].gongName}}盘』分析</view>
+        <view class="font-title-small-bold margin-left-20 color-text-subtitle">『{{"先天" + cards[currentGongIndex].gongName}}盘』分析</view>
         <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal" wx:for="{{cards[currentGongIndex].mingReport}}" wx:key="*this">{{item}}</view>
       </view>
 
-      <view class="width-750 margin-top-30" wx:if="{{showMing}}">
-        <view class="font-title-small-bold margin-left-20 color-text-subtitle">流年『{{cards[currentGongIndex].transitGongName}}盘』运势分析</view>
-        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal" wx:for="{{cards[currentGongIndex].yearlyReport}}" wx:key="*this">{{item}}</view>
+      <view class="width-750 margin-top-30" wx:if="{{showMing && cards[currentGongIndex].yearlyReport && cards[currentGongIndex].yearlyReport.length > 0}}">
+        <view class="font-title-small-bold margin-left-20 color-text-subtitle">『{{cards[currentGongIndex].transitGongName}}盘』运势分析</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal"
+         wx:for="{{cards[currentGongIndex].yearlyReport}}" wx:key="*this">{{item}}</view>
       </view>
 
     </scroll-view>

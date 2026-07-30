@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "moni_xin_calendar_picker": "/components/calendar-picker/calendar-picker",
+    "gisify_button": "/components/base/button-big"
+  }
+}
