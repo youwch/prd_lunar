@@ -1,0 +1,158 @@
+<!--packageAstro/pages/bazi.wxml-->
+<view class="column colum-x-center">
+  <view class="width-750 margin-top-30">
+    <view class="font-title-small-bold margin-left-20 color-text-title">基本信息</view>
+    <view class="card font-text-large color-text-subtitle">
+      <view class="row">
+        <view class="margin-bottom-8">出生日期：</view>
+        <view class="column">
+          <view class="margin-bottom-8">{{info.solarDate}}</view>
+          <view class="margin-bottom-8">农历{{info.lunarDate}}</view>
+          <!-- <view class="margin-bottom-8">{{info.ChineseDate}}</view> -->
+        </view>
+      </view>
+      <view class="margin-bottom-8">出生时刻：{{info.time}}</view>
+      <view class="margin-bottom-8">性别：{{info.gender}}</view>
+    </view>
+  </view>
+
+  <view class="width-750 margin-top-30">
+    <view class="font-title-small-bold margin-left-20 color-text-title">基本排盘</view>
+    <view class="card font-text-large color-text-subtitle">
+      <!-- 标题 -->
+      <view class="grid-row font-text-large-bold color-text-title">
+        <view class="grid-column"></view>
+        <view class="grid-column">年柱</view>
+        <view class="grid-column">月柱</view>
+        <view class="grid-column">日柱</view>
+        <view class="grid-column">时柱</view>
+      </view>
+      <!-- 正五行 -->
+      <view class="grid-row color-orange-red-light-bg">
+        <view class="grid-column color-text-normal">
+          <view>正五行</view>
+          <view class="color-text-gred font-text-small">查看分析</view>
+        </view>
+        <view class="grid-column align-center">{{eightChar.year.wuXing}}</view>
+        <view class="grid-column align-center">{{eightChar.month.wuXing}}</view>
+        <view class="grid-column align-center">{{eightChar.day.wuXing}}</view>
+        <view class="grid-column align-center">{{eightChar.time.wuXing}}</view>
+      </view>
+      <!-- 天干 -->
+      <view class="grid-row">
+        <view class="grid-column color-text-normal">天干</view>
+        <view class="grid-column">{{eightChar.year.gan}}</view>
+        <view class="grid-column">{{eightChar.month.gan}}</view>
+        <view class="grid-column">{{eightChar.day.gan}}</view>
+        <view class="grid-column">{{eightChar.time.gan}}</view>
+      </view>
+      <!-- 地支 -->
+      <view class="grid-row color-orange-red-light-bg">
+        <view class="grid-column color-text-normal">地支</view>
+        <view class="grid-column">{{eightChar.year.zhi}}</view>
+        <view class="grid-column">{{eightChar.month.zhi}}</view>
+        <view class="grid-column">{{eightChar.day.zhi}}</view>
+        <view class="grid-column">{{eightChar.time.zhi}}</view>
+      </view>
+      <!-- 干十神 -->
+      <view class="grid-row">
+        <view class="grid-column color-text-normal">天干十神</view>
+        <view class="grid-column">{{eightChar.year.ganShishen}}</view>
+        <view class="grid-column">{{eightChar.month.ganShishen}}</view>
+        <view class="grid-column">{{eightChar.day.ganShishen}}</view>
+        <view class="grid-column">{{eightChar.time.ganShishen}}</view>
+      </view>
+      <!-- 支十神 -->
+      <view class="grid-row color-orange-red-light-bg">
+        <view class="grid-column color-text-normal">地支十神</view>
+        <view class="grid-column column colum-x-center">
+          <view wx:for="{{eightChar.year.zhiShishen}}" wx:key="*this">{{item}}</view>
+        </view>
+        <view class="grid-column column colum-x-center">
+          <view wx:for="{{eightChar.month.zhiShishen}}" wx:key="*this">{{item}}</view>
+        </view>
+        <view class="grid-column column colum-x-center">
+          <view wx:for="{{eightChar.day.zhiShishen}}" wx:key="*this">{{item}}</view>
+        </view>
+        <view class="grid-column column colum-x-center">
+          <view wx:for="{{eightChar.time.zhiShishen}}" wx:key="*this">{{item}}</view>
+        </view>
+      </view>
+      <!-- 藏干 -->
+      <view class="grid-row">
+        <view class="grid-column color-text-normal">藏干</view>
+        <view class="grid-column column colum-x-center">
+          <view wx:for="{{eightChar.year.cangGan}}" wx:key="*this">{{item}}</view>
+        </view>
+        <view class="grid-column column colum-x-center">
+          <view wx:for="{{eightChar.month.cangGan}}" wx:key="*this">{{item}}</view>
+        </view>
+        <view class="grid-column column colum-x-center">
+          <view wx:for="{{eightChar.day.cangGan}}" wx:key="*this">{{item}}</view>
+        </view>
+        <view class="grid-column column colum-x-center">
+          <view wx:for="{{eightChar.time.cangGan}}" wx:key="*this">{{item}}</view>
+        </view>
+      </view>
+      <!-- 地势 -->
+      <view class="grid-row color-orange-red-light-bg">
+        <view class="grid-column color-text-normal">地势</view>
+        <view class="grid-column">{{eightChar.year.dishi}}</view>
+        <view class="grid-column">{{eightChar.month.dishi}}</view>
+        <view class="grid-column">{{eightChar.day.dishi}}</view>
+        <view class="grid-column">{{eightChar.time.dishi}}</view>
+      </view>
+      <!-- 旬空 -->
+      <view class="grid-row">
+        <view class="grid-column color-text-normal">旬空</view>
+        <view class="grid-column">{{eightChar.year.xunKong}}</view>
+        <view class="grid-column">{{eightChar.month.xunKong}}</view>
+        <view class="grid-column">{{eightChar.day.xunKong}}</view>
+        <view class="grid-column">{{eightChar.time.xunKong}}</view>
+      </view>
+      <!-- 纳音 -->
+      <view class="grid-row color-orange-red-light-bg">
+        <view class="grid-column color-text-normal">纳音五行</view>
+        <view class="grid-column">{{eightChar.year.naYin}}</view>
+        <view class="grid-column">{{eightChar.month.naYin}}</view>
+        <view class="grid-column">{{eightChar.day.naYin}}</view>
+        <view class="grid-column">{{eightChar.time.naYin}}</view>
+      </view>
+      <!-- 神煞 -->
+      <view class="grid-row">
+        <view class="grid-column color-text-normal">
+          <view>神煞</view>
+          <view class="color-text-gred font-text-small">点击名称</view>
+          <view class="color-text-gred font-text-small">看解释</view>
+        </view>
+        <view class="grid-column column colum-x-center color-blue-click">
+          <view hover-class="color-blue-fobiden" wx:for="{{eightChar.year.shensha}}" wx:key="*this" id="{{index}}" bind:tap="showYearShensha">{{index}}</view>
+        </view>
+        <view class="grid-column column colum-x-center color-blue-click">
+          <view hover-class="color-blue-fobiden" wx:for="{{eightChar.month.shensha}}" wx:key="*this" id="{{index}}" bind:tap="showMonthShensha">{{index}}</view>
+        </view>
+        <view class="grid-column column colum-x-center color-blue-click">
+          <view hover-class="color-blue-fobiden" wx:for="{{eightChar.day.shensha}}" wx:key="*this" id="{{index}}" bind:tap="showDayShensha">{{index}}</view>
+        </view>
+        <view class="grid-column column colum-x-center color-blue-click">
+          <view hover-class="color-blue-fobiden" wx:for="{{eightChar.time.shensha}}" wx:key="*this" id="{{index}}" bind:tap="showTimeShensha">{{index}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="width-750 margin-top-30">
+    <view class="font-title-small-bold margin-left-20 color-text-title">大运流年</view>
+    <view class="card font-text-large color-text-subtitle">
+      <view class="margin-bottom-8">起运：{{dayun.qiyun}}</view>
+      <view class="margin-bottom-8">交运：{{dayun.jiaoyun}}</view>
+      <view class="grid-row font-text-large-bold color-text-title">
+        <view class="grid-column" wx:for="{{dayun.list}}">
+          <view>{{item.startYear}}</view>
+          <view>{{item.startAge}}岁</view>
+          <view>{{item.startAge}}岁</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
