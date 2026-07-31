@@ -109,7 +109,7 @@ Page({
         duration: 1500,
       })
     } else {
-      const param = `baseDate=${this.data.baseSolarDate}&dateType=solar&timeIndex=${this.data.baseTime}&gender=${this.data.baseGender}`
+      const param = `baseDatetime=${this.data.baseSolarDate + ' ' + this.data.baseTime}&dateType=solar&gender=${this.data.baseGender}`
 
       const url = `${BAZI_ASTROBLE_API}?${param}`
 

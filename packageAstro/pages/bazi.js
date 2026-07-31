@@ -12,6 +12,10 @@ Page({
     currentDayunIndex: 0,
     currentYearIndex: 0,
     currentMonthIndex: 0,
+    showReport: false,  // 显示弹出框
+    popupScrollTop: 0, // 控制滚动高度的核心变量
+    showWuxingReport: false, // 显示五行分析
+    showPatternReport: false, // 显示命格分析
   },
 
   /**
@@ -107,5 +111,76 @@ Page({
         }
       }
     }
+  },
+
+  // 选择大运
+  selectDayun(e) {
+    if(e && e.currentTarget) {
+      const index = e.currentTarget.id
+      if(index || index === 0)
+      this.setData({
+        currentDayunIndex: index,
+        currentYearIndex: 0,
+        currentMonthIndex: 0,
+      })
+    }
+  },
+
+  // 选择流年
+  selectLiunian(e) {
+    if(e && e.currentTarget) {
+      const index = e.currentTarget.id
+      if(index || index === 0)
+      this.setData({
+        currentYearIndex: index,
+        currentMonthIndex: 0,
+      })
+    }
+  },
+
+  // 选择流月
+  selectLiuyue(e) {
+    if(e && e.currentTarget) {
+      const index = e.currentTarget.id
+      if(index || index === 0)
+      this.setData({
+        currentMonthIndex: index,
+      })
+    }
+  },
+
+  // 显示五行分析
+  showWuxing() {
+    this.setData({
+      showReport: true,
+      showWuxingReport: true,
+      showPatternReport: false,
+      popupScrollTop: 0,
+    })
+  },
+
+  // 显示命格分析
+  showPattern() {
+    this.setData({
+      showReport: true,
+      showWuxingReport: false,
+      showPatternReport: true,
+      popupScrollTop: 0,
+    })
+  },
+
+  closeReport() {
+    this.setData({
+      showReport: false,
+      showWuxingReport: false,
+      showPatternReport: false,
+    })
+  },
+
+  onPopupEnter() {
+    // 每次组件被重新唤醒拉出时，强行将绑定的 scrollTop 先设为 0，实现完美归位
+    this.setData({
+      popupScrollTop: 0,
+    });
   },
 })

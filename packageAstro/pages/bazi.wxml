@@ -17,7 +17,10 @@
   </view>
 
   <view class="width-750 margin-top-30">
-    <view class="font-title-small-bold margin-left-20 color-text-title">基本排盘</view>
+    <view class="row row-between row-center">
+      <view class="font-title-small-bold margin-left-20 color-text-title">八字排盘</view>
+      <view class="margin-right-10 font-text-large color-text-normal" bind:tap="showPattern">综合分析 ></view>
+    </view>
     <view class="card font-text-large color-text-subtitle">
       <!-- 标题 -->
       <view class="grid-row font-text-large-bold color-text-title">
@@ -28,10 +31,10 @@
         <view class="grid-column">时柱</view>
       </view>
       <!-- 正五行 -->
-      <view class="grid-row color-orange-red-light-bg">
+      <view class="grid-row color-orange-red-light-bg" bind:tap="showWuxing">
         <view class="grid-column color-text-normal">
           <view>正五行</view>
-          <view class="color-text-gred font-text-small">查看分析</view>
+          <view class="color-func-red-click font-text-small-bold">查看分析</view>
         </view>
         <view class="grid-column align-center">{{eightChar.year.wuXing}}</view>
         <view class="grid-column align-center">{{eightChar.month.wuXing}}</view>
@@ -141,18 +144,205 @@
     </view>
   </view>
 
+  <!-- 大运流年 -->
   <view class="width-750 margin-top-30">
-    <view class="font-title-small-bold margin-left-20 color-text-title">大运流年</view>
+    <view class="row row-between row-center">
+      <view class="font-title-small-bold margin-left-20 color-text-title">大运流年</view>
+      <view class="margin-right-10 font-text-large color-text-normal" bind:tap="">流年分析(敬请期待) ></view>
+    </view>
     <view class="card font-text-large color-text-subtitle">
       <view class="margin-bottom-8">起运：{{dayun.qiyun}}</view>
       <view class="margin-bottom-8">交运：{{dayun.jiaoyun}}</view>
-      <view class="grid-row font-text-large-bold color-text-title">
-        <view class="grid-column" wx:for="{{dayun.list}}">
-          <view>{{item.startYear}}</view>
-          <view>{{item.startAge}}岁</view>
-          <view>{{item.startAge}}岁</view>
-        </view>
+      <!-- 大运 -->
+      <view class="row row-center margin-top-20">
+        <view class="font-text-large-bold color-text-title margin-right-10">大运</view>
+        <scroll-view scroll-x="{{true}}">
+          <view class="row">
+            <view class="one-line {{index == currentDayunIndex? 'color-orange-red-light-bg' : ''}}" wx:for="{{dayun.list}}" id="{{index}}" wx:key="index" bind:tap="selectDayun">
+              <view class="item-top">{{item.startYear}}</view>
+              <view>{{item.startAge + "-" + item.endAge}}岁</view>
+              <view class="row row-x-center">
+                <view>{{item.gan}}</view>
+                <view class="margin-left-6">{{item.ganShishen}}</view>
+              </view>
+              <view class="row row-x-center item-bottom">
+                <view>{{item.zhi}}</view>
+                <view class="margin-left-6">{{item.zhiShishen}}</view>
+              </view>
+            </view>
+          </view>
+        </scroll-view>
       </view>
+      <!-- 流年 -->
+      <view class="row row-center margin-top-20">
+        <view>
+          <view class="font-text-large-bold color-text-title margin-right-10">流年</view>
+          <view class="font-text-small color-text-gred margin-right-10 margin-top-30">小运</view>
+        </view>
+        <scroll-view scroll-x="{{true}}">
+          <view class="row">
+            <view class="one-line {{index == currentYearIndex? 'color-orange-red-light-bg' : ''}}" wx:for="{{dayun.list[currentDayunIndex].liunian}}" id="{{index}}" wx:key="index" bind:tap="selectLiunian">
+              <view class="row row-x-center item-top">
+                <view>{{item.gan}}</view>
+                <view class="margin-left-6">{{item.ganShishen}}</view>
+              </view>
+              <view class="row row-x-center">
+                <view>{{item.zhi}}</view>
+                <view class="margin-left-6">{{item.zhiShishen}}</view>
+              </view>
+              <view class="row row-x-center">
+                <view>空</view>
+                <view class="margin-left-6">{{item.xunKong}}</view>
+              </view>
+              <view class="color-text-gred">{{item.xiaoyunGanzhi}}</view>
+              <view class="row row-x-center color-text-gred item-bottom">
+                <view>空</view>
+                <view class="margin-left-6">{{item.xiaoyunXunkong}}</view>
+              </view>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+
+      <!-- 流月 -->
+      <view class="row row-center margin-top-20">
+        <view class="font-text-large-bold color-text-title margin-right-10">流月</view>
+        <scroll-view scroll-x="{{true}}">
+          <view class="row">
+            <view class="one-line {{index == currentMonthIndex? 'color-orange-red-light-bg' : ''}}" wx:for="{{dayun.list[currentDayunIndex].liunian[currentYearIndex].liuyue}}" id="{{index}}" wx:key="index" bind:tap="selectLiuyue">
+              <view class="item-top">{{item.month}}月</view>
+              <view class="row row-x-center">
+                <view>{{item.gan}}</view>
+                <view class="margin-left-6">{{item.ganShishen}}</view>
+              </view>
+              <view class="row row-x-center">
+                <view>{{item.zhi}}</view>
+                <view class="margin-left-6">{{item.zhiShishen}}</view>
+              </view>
+              <view class="row row-x-center item-bottom">
+                <view>空</view>
+                <view class="margin-left-6">{{item.xunkong}}</view>
+              </view>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+
     </view>
   </view>
 </view>
+
+<!-- 本命格局 -->
+<page-container position="bottom" show="{{showReport}}" round="{{true}}" overlay="{{true}}" bind:enter="onPopupEnter">
+  <view class="popup-wrapper">
+    <view class="row row-between font-title-small-bold color-text-title popup-header">
+      <view class="popop-title" wx:if="{{showPatternReport}}">八字格局分析</view>
+      <view class="popop-title" wx:if="{{showWuxingReport}}">正五行分析</view>
+      <view class="popop-close-btn" bind:tap="closeReport">✕</view>
+    </view>
+
+    <scroll-view scroll-y="{{true}}" class="popup-content" scroll-top="{{popupScrollTop}}">
+      <!-- 命格分析 -->
+      <!-- 身旺 -->
+      <view class="width-750 margin-top-30" wx:if="{{showPatternReport}}">
+        <view class="font-title-small-bold margin-left-20 color-text-subtitle">身旺</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal">{{report.shenwang.reason}}</view>
+      </view>
+      <!-- 格局 -->
+      <view class="width-750 margin-top-30" wx:if="{{showPatternReport}}">
+        <view class="font-title-small-bold margin-left-20 color-text-subtitle">格局：{{report.pattern.finalPattern.name}}</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal">{{report.pattern.finalPattern.description}}</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal">建议：<text wx:for="{{report.pattern.finalPattern.advice}}" wx:key="*this">{{item}}</text></view>
+      </view>
+      <!-- 调候 -->
+      <view class="width-750 margin-top-30" wx:if="{{showPatternReport}}">
+        <view class="font-title-small-bold margin-left-20 color-text-subtitle">调候：{{report.tiaohou.status + "（" +report.tiaohou.level + "）"}}</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal">{{report.tiaohou.description}}</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal">建议：<text wx:for="{{report.tiaohou.advice}}" wx:key="*this">{{item}}</text></view>
+      </view>
+      <!-- 财库 -->
+      <view class="width-750 margin-top-30" wx:if="{{showPatternReport}}">
+        <view class="font-title-small-bold margin-left-20 color-text-subtitle">财库：{{report.caiku.status}}</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal">{{report.caiku.description}}</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal">建议：<text wx:for="{{report.caiku.advice}}" wx:key="*this">{{item}}</text></view>
+      </view>
+      <!-- 断语 -->
+      <view class="width-750 margin-top-30" wx:if="{{showPatternReport}}">
+        <view class="font-title-small-bold margin-left-20 color-text-subtitle">总结</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal">{{report.duanyu.summary}}</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal"><text class="font-text-small-bold color-text-subtitle">性格：</text>{{report.duanyu.character}}</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal"><text class="font-text-small-bold color-text-subtitle">健康：</text>{{report.duanyu.health}}</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal"><text class="font-text-small-bold color-text-subtitle">财富：</text>{{report.duanyu.fortune}}</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal"><text class="font-text-small-bold color-text-subtitle">事业：</text>{{report.duanyu.career}}</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal"><text class="font-text-small-bold color-text-subtitle">人际：</text>{{report.duanyu.relationship}}</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal"><text class="font-text-small-bold color-text-subtitle">建议：</text><text wx:for="{{report.duanyu.details.advice}}" wx:key="*this">{{item}}</text></view>
+      </view>
+
+      <!-- 五行分析 -->
+      <view class="width-750 margin-top-30" wx:if="{{showWuxingReport}}">
+        <view class="font-title-small-bold margin-left-20 color-text-subtitle">五行得分</view>
+        <view class="font-title-small-bold margin-left-20 margin-right-10 margin-top-10 color-text-normal row row-around">
+          <view class="color-yellow-click">土：{{report.score.totalScores['土']}}</view>
+          <view class="color-func-green-click">木：{{report.score.totalScores['木']}}</view>
+          <view class="color-blue-click">水：{{report.score.totalScores['水']}}</view>
+          <view class="color-func-red-click">火：{{report.score.totalScores['火']}}</view>
+          <view class="color-gold-click">金：{{report.score.totalScores['金']}}</view>
+        </view>
+      </view>
+      <!-- 五行生克 -->
+      <view class="width-750 margin-top-30" wx:if="{{showWuxingReport}}">
+        <view class="font-title-small-bold margin-left-20 color-text-subtitle">五行分析</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal"><text class="font-text-small-bold color-text-subtitle">五行关系：</text>{{report.relation.relation.summary}}</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal"><text class="font-text-small-bold color-text-subtitle">五行十神：</text>{{report.relation.shiShenSummary}}</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal"><text class="font-text-small-bold color-text-subtitle">五行用神：</text><text wx:for="{{report.relation.xiJiSummary}}">{{item}}</text></view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal"><text class="font-text-small-bold color-text-subtitle">五行通关：</text><text wx:for="{{report.relation.tongGuan.suggestions}}">{{item}}</text></view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal"><text class="font-text-small-bold color-text-subtitle">五行平衡：</text><text wx:for="{{report.relation.strength.suggestions}}">{{item}}</text></view>
+      </view>
+
+      <!-- 三合三会 -->
+      <view class="width-750 margin-top-30" wx:if="{{showWuxingReport}}">
+        <view class="font-title-small-bold margin-left-20 color-text-subtitle">三合三会</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal">{{report.sanhehui.detailedDescription}}</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal">建议：<text wx:for="{{report.sanhehui.advice}}">{{item}}</text></view>
+      </view>
+
+      <view class="width-750 margin-top-30" wx:if="{{showWuxingReport}}">
+        <view class="font-title-small-bold margin-left-20 color-text-subtitle">土（{{report.advice.details['土'].status}}）</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal">{{report.advice.details['土'].diagnosis + report.advice.details['土'].advice}}</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal">{{report.advice.details['土'].xiJiReason + "。" + report.advice.details['土'].season + "。" + report.advice.details['土'].body + "。" +  report.advice.details['土'].direction + "。"}}</view>
+      </view>
+
+      <view class="width-750 margin-top-30" wx:if="{{showWuxingReport}}">
+        <view class="font-title-small-bold margin-left-20 color-text-subtitle">木（{{report.advice.details['木'].status}}）</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal">{{report.advice.details['木'].diagnosis + report.advice.details['木'].advice}}</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal">{{report.advice.details['木'].xiJiReason + "。" + report.advice.details['木'].season + "。" + report.advice.details['木'].body + "。" +  report.advice.details['木'].direction + "。"}}</view>
+      </view>
+
+      <view class="width-750 margin-top-30" wx:if="{{showWuxingReport}}">
+        <view class="font-title-small-bold margin-left-20 color-text-subtitle">水（{{report.advice.details['水'].status}}）</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal">{{report.advice.details['水'].diagnosis + report.advice.details['水'].advice}}</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal">{{report.advice.details['水'].xiJiReason + "。" + report.advice.details['水'].season + "。" + report.advice.details['水'].body + "。" +  report.advice.details['水'].direction + "。"}}</view>
+      </view>
+
+      <view class="width-750 margin-top-30" wx:if="{{showWuxingReport}}">
+        <view class="font-title-small-bold margin-left-20 color-text-subtitle">火（{{report.advice.details['火'].status}}）</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal">{{report.advice.details['火'].diagnosis + report.advice.details['火'].advice}}</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal">{{report.advice.details['火'].xiJiReason + "。" + report.advice.details['火'].season + "。" + report.advice.details['火'].body + "。" +  report.advice.details['火'].direction + "。"}}</view>
+      </view>
+
+      <view class="width-750 margin-top-30" wx:if="{{showWuxingReport}}">
+        <view class="font-title-small-bold margin-left-20 color-text-subtitle">金（{{report.advice.details['金'].status}}）</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal">{{report.advice.details['金'].diagnosis + report.advice.details['金'].advice}}</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal">{{report.advice.details['金'].xiJiReason + "。" + report.advice.details['金'].season + "。" + report.advice.details['金'].body + "。" +  report.advice.details['金'].direction + "。"}}</view>
+      </view>
+
+      <view class="width-750 margin-top-30" wx:if="{{showWuxingReport}}">
+        <view class="font-title-small-bold margin-left-20 color-text-subtitle">总结</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal">{{report.advice.summary.xiAdvice}}</view>
+        <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal">{{report.advice.summary.jiAdvice}}</view>
+      </view>
+    </scroll-view>
+
+    <view class="blank"></view>
+  </view>
+</page-container>
