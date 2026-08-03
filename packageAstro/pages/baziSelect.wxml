@@ -31,7 +31,7 @@
     </view>
   </view>
 
-  <gisify_button class="margin-top-60" text="查看子平八字排盘与运势" bind:tap="toBaziAstroble" />
+  <gisify_button class="margin-top-60" text="查看子平八字排盘与分析" bind:tap="toBaziAstroble" />
   <view class="width-750 margin-top-30 font-text-large color-text-subtitle tips">
     注：请注意选择的出生日期是公历还是农历。
   </view>
