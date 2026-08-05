@@ -150,6 +150,12 @@
           </view>
         </view>
       </view>
+
+      <view class="width-750 margin-top-30">
+        <view class="font-text-large-bold color-text-subtitle row row-x-center">
+          仅供文化参考，非科学指导，不构成任何建议。
+        </view>
+      </view>
     </scroll-view>
 
     <view class="blank"></view>

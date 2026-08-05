@@ -66,8 +66,11 @@
   </view>
 
   <gisify_button class="margin-top-60" text="查看星盘和分析" bind:tap="toAstroble" />
-  <view class="width-750 margin-top-30 font-text-large color-text-subtitle tips">
-    注：出生日期和地点对于某个人是固定不变的。流年信息默认是当前的日期时刻和当前所处位置，也可以根据需要选择在其他的日期时刻和位置情况下，通过星历表推导天体运行状态，再结合占星学测算相关信息。
+  <view class="column width-750 margin-top-30 font-text-large color-text-subtitle tips">
+    <text>注：出生日期和地点对于某个人是固定不变的。流年信息默认是当前的日期时刻和当前所处位置，也可以根据需要选择在其他的日期时刻和位置情况下，通过星历表推导天体运行状态，再结合占星学测算相关信息。</text>
+    <view class="font-text-large-bold color-text-subtitle row row-x-center">
+      仅供文化参考，非科学指导，不构成任何建议。
+    </view>
   </view>
 
 </view>

@@ -19,7 +19,7 @@
   <view class="width-750 margin-top-30">
     <view class="row row-between row-center">
       <view class="font-title-small-bold margin-left-20 color-text-title">先天格局</view>
-      <view class="margin-right-10 font-text-large color-text-normal" bind:tap="openPattern">查看分析 ></view>
+      <view class="margin-right-10 font-text-large color-text-normal" bind:tap="openPattern">查看详情 ></view>
     </view>
     <view class="card font-text-large color-text-subtitle">
       <view class="margin-bottom-8">
@@ -30,7 +30,7 @@
   </view>
 
   <view class="width-750 margin-top-30">
-    <view class="font-title-small-bold margin-left-20 color-text-title">命盘分析</view>
+    <view class="font-title-small-bold margin-left-20 color-text-title">命盘详情</view>
     <swiper class="margin-top-10 palace-card-swiper" circular="false" indicator-dots="false" previous-margin="40rpx" next-margin="40rpx" bindchange="updateGongIndex">
       <swiper-item wx:for="{{cards}}" wx:key="index" class="swiper-item-node" bind:tap="openMing">
         <view style="color: {{item.themeColor}}">{{item.gongName + "（" + item.transitGongName + "）"}}</view>
@@ -44,12 +44,12 @@
   </view>
 </view>
 
-<!-- 格局分析 -->
+<!-- 格局详情 -->
 <page-container position="bottom" show="{{showReport}}" round="{{true}}" overlay="{{true}}" bind:enter="onPopupEnter">
   <view class="popup-wrapper">
     <view class="row row-between font-title-small-bold color-text-title popup-header">
-      <view class="popop-title" wx:if="{{showPattern}}">格局分析</view>
-      <view class="popop-title" wx:if="{{showMing}}">命盘分析</view>
+      <view class="popop-title" wx:if="{{showPattern}}">格局详情</view>
+      <view class="popop-title" wx:if="{{showMing}}">命盘详情</view>
       <view class="popop-close-btn" bind:tap="closeReport">✕</view>
     </view>
 
@@ -65,12 +65,12 @@
       </view>
 
       <view class="width-750 margin-top-30" wx:if="{{showPattern}}">
-        <view class="font-title-small-bold margin-left-20 color-text-subtitle">分析依据</view>
+        <view class="font-title-small-bold margin-left-20 color-text-subtitle">依据</view>
         <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal">{{"《" + pattern.source + '》原文"' + pattern.sourceText + '"' }}</view>
       </view>
 
       <view class="width-750 margin-top-30" wx:if="{{showPattern}}">
-        <view class="font-title-small-bold margin-left-20 color-text-subtitle">分析方法</view>
+        <view class="font-title-small-bold margin-left-20 color-text-subtitle">方法</view>
         <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal">{{"以紫薇斗数三方四正为基础，考虑借宫方法以及临宫情况，综合生年星耀、神煞及化忌刑冲，分析先天命盘大格局以供参考。您也可以根据命盘进行自主分析。"}}</view>
       </view>
 
@@ -79,14 +79,20 @@
       </view>
 
       <view class="width-750 margin-top-30" wx:if="{{showMing}}">
-        <view class="font-title-small-bold margin-left-20 color-text-subtitle">『{{"先天" + cards[currentGongIndex].gongName}}盘』分析</view>
+        <view class="font-title-small-bold margin-left-20 color-text-subtitle">『{{"先天" + cards[currentGongIndex].gongName}}盘』详情</view>
         <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal" wx:for="{{cards[currentGongIndex].mingReport}}" wx:key="*this">{{item}}</view>
       </view>
 
       <view class="width-750 margin-top-30" wx:if="{{showMing && cards[currentGongIndex].yearlyReport && cards[currentGongIndex].yearlyReport.length > 0}}">
-        <view class="font-title-small-bold margin-left-20 color-text-subtitle">『{{cards[currentGongIndex].transitGongName}}盘』运势分析</view>
+        <view class="font-title-small-bold margin-left-20 color-text-subtitle">『{{cards[currentGongIndex].transitGongName}}盘』运势详情</view>
         <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal"
          wx:for="{{cards[currentGongIndex].yearlyReport}}" wx:key="*this">{{item}}</view>
+      </view>
+
+      <view class="width-750 margin-top-30">
+        <view class="font-text-large-bold color-text-subtitle row row-x-center">
+          仅供文化参考，非科学指导，不构成任何建议。
+        </view>
       </view>
 
     </scroll-view>

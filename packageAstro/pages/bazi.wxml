@@ -18,7 +18,7 @@
 
   <view class="width-750 margin-top-30">
     <view class="row row-between row-center">
-      <view class="font-title-small-bold margin-left-20 color-text-title">八字排盘</view>
+      <view class="font-title-small-bold margin-left-20 color-text-title">排盘</view>
       <view class="margin-right-10 font-text-large color-text-normal" bind:tap="showPattern">综合分析 ></view>
     </view>
     <view class="card font-text-large color-text-subtitle">
@@ -148,7 +148,7 @@
   <view class="width-750 margin-top-30">
     <view class="row row-between row-center">
       <view class="font-title-small-bold margin-left-20 color-text-title">大运流年</view>
-      <view class="margin-right-10 font-text-large color-text-normal" bind:tap="">流年分析(敬请期待) ></view>
+      <view class="margin-right-10 font-text-large color-text-normal" bind:tap="">流年详情(敬请期待) ></view>
     </view>
     <view class="card font-text-large color-text-subtitle">
       <view class="margin-bottom-8">起运：{{dayun.qiyun}}</view>
@@ -236,13 +236,13 @@
 <page-container position="bottom" show="{{showReport}}" round="{{true}}" overlay="{{true}}" bind:enter="onPopupEnter">
   <view class="popup-wrapper">
     <view class="row row-between font-title-small-bold color-text-title popup-header">
-      <view class="popop-title" wx:if="{{showPatternReport}}">八字格局分析</view>
-      <view class="popop-title" wx:if="{{showWuxingReport}}">正五行分析</view>
+      <view class="popop-title" wx:if="{{showPatternReport}}">格局详情</view>
+      <view class="popop-title" wx:if="{{showWuxingReport}}">正五行详情</view>
       <view class="popop-close-btn" bind:tap="closeReport">✕</view>
     </view>
 
     <scroll-view scroll-y="{{true}}" class="popup-content" scroll-top="{{popupScrollTop}}">
-      <!-- 命格分析 -->
+      <!-- 命格详情 -->
       <!-- 身旺 -->
       <view class="width-750 margin-top-30" wx:if="{{showPatternReport}}">
         <view class="font-title-small-bold margin-left-20 color-text-subtitle">身旺</view>
@@ -291,7 +291,7 @@
       </view>
       <!-- 五行生克 -->
       <view class="width-750 margin-top-30" wx:if="{{showWuxingReport}}">
-        <view class="font-title-small-bold margin-left-20 color-text-subtitle">五行分析</view>
+        <view class="font-title-small-bold margin-left-20 color-text-subtitle">五行详情</view>
         <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal"><text class="font-text-small-bold color-text-subtitle">五行关系：</text>{{report.relation.relation.summary}}</view>
         <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal"><text class="font-text-small-bold color-text-subtitle">五行十神：</text>{{report.relation.shiShenSummary}}</view>
         <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal"><text class="font-text-small-bold color-text-subtitle">五行用神：</text><text wx:for="{{report.relation.xiJiSummary}}">{{item}}</text></view>
@@ -341,6 +341,10 @@
         <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal">{{report.advice.summary.xiAdvice}}</view>
         <view class="font-text-small margin-left-20 margin-right-10 margin-top-10 color-text-normal">{{report.advice.summary.jiAdvice}}</view>
       </view>
+
+      <view class="font-text-large-bold color-text-subtitle row row-x-center">
+          仅供文化参考，非科学指导，不构成任何建议。
+        </view>
     </scroll-view>
 
     <view class="blank"></view>
