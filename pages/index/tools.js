@@ -27,9 +27,11 @@ Page({
    */
   onShow() {
     const tabBar = this.getTabBar()
-    tabBar.setData({
-      selected: 1
-    })
+    if (tabBar) {
+      tabBar.setData({
+        selected: 0
+      })
+    }
   },
 
   toHoroscope() {

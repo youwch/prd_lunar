@@ -1,7 +1,7 @@
 <!--pages/me/index.wxml-->
 <view class="column colum-x-center colum-x-center">
   <view class="font-title-medium color-func-red-normal comming">更多功能 敬请期待</view>
-  <view class="font-title-medium color-func-red-normal comming">v1.4.1</view>
+  <view class="font-title-medium color-func-red-normal comming">v1.1.0</view>
   <view class="font-title-small color-text-normal comming2">欢迎提出宝贵需求</view>
   <view class="font-title-small color-text-normal comming2">联系方式: u@moni.xin</view>
   <view class="font-title-small color-text-normal comming2">或在评价中留言</view>

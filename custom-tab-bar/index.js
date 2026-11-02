@@ -11,12 +11,6 @@ Component({
         text: "日历"
       },
       {
-        pagePath: "/pages/index/tools",
-        iconPath: "https://meigo.gisify.com/f/img/icon-bills-unselected.png",
-        selectedIconPath: "https://meigo.gisify.com/f/img/icon-bills-selected.png",
-        text: "工具"
-      },
-      {
         pagePath: "/pages/me/index",
         iconPath: "https://meigo.gisify.com/f/img/icon-me-unselected.png",
         selectedIconPath: "https://meigo.gisify.com/f/img/icon-me-selected.png",

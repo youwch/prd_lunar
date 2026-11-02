@@ -18,8 +18,7 @@ const {
 const {
   GetDayInfo,
   GetDaysOfMonth,
-  GetWeekHeader,
-  GetHolidays
+  GetWeekHeader
 } = require('../../utils/lunar')
 
 let start_date = new Date(TOTAL_START_DATE)
@@ -30,6 +29,43 @@ const _TOTAL_END_DATE = Solar.fromDate(end_date)
 var NOW_DAY // 存储阳历天对象 用于计算 今天
 var SELECT_DAY // 存储阳历天对象 用于计算 选择的一天
 var TEMP_DAY // 存储阳历天对象 用于计算 日历弹框中临时选择的一天
+// 按年份缓存接口返回的假期，picker 只展示这些年份
+var HOLIDAYS_BY_YEAR = {}
+
+// 每条记录 18 位：日期(8) + 节日序号(1) + 是否放假(1) + 节日当天(8)
+function parseHolidayGroups(names, data) {
+  const byYear = {}
+  const years = []
+  if (!names || !data) {
+    return { years, byYear }
+  }
+  const size = 18
+  const zero = '0'.charCodeAt(0)
+  for (let i = 0; i + size <= data.length; i += size) {
+    const segment = data.substring(i, i + size)
+    const day = segment.substring(0, 8)
+    const nameIndex = segment.charCodeAt(8) - zero
+    const target = segment.substring(10, 18)
+    if (day !== target) {
+      continue
+    }
+    const year = day.substring(0, 4)
+    const month = parseInt(day.substring(4, 6), 10)
+    const date = parseInt(day.substring(6, 8), 10)
+    const name = names[nameIndex] || ''
+    if (!byYear[year]) {
+      byYear[year] = []
+      years.push(year)
+    }
+    byYear[year].push({
+      label: `${String(month).padStart(2, '0')}月${String(date).padStart(2, '0')}日 ${name}`,
+      name,
+      date: Solar.fromYmd(Number(year), month, date)
+    })
+  }
+  years.sort((a, b) => Number(a) - Number(b))
+  return { years, byYear }
+}
 
 Page({
   data: {
@@ -56,9 +92,12 @@ Page({
     lunarMonthIndex: 0,
     // 用于放假安排
     showSelectHoliday: false, // 是否显示假期选择
-    holidayPapers: null, // 假期标题
-    holidayValue: 0, // 弹出框列表的选中索引
-    holidays: [], // 获取的假期 包括name用于显示 和date 是solar对象用于日期选择
+    holidayPapers: null, // 各年放假依据
+    holidayPaper: '', // 当前选中年份的依据
+    holidayYears: [], // 接口返回的年份
+    holidayYearIndex: 0, // 年份列选中索引，默认最新年份
+    holidayValue: [0, 0], // 弹出框两列的选中索引
+    holidays: [], // 当前年份的假期，date 是 solar 对象用于日期选择
     // 用于显示宜忌
     showSelectYiJi: false, // 是否显示吉日选择
     yijiType: 0, // 0是不显示 1是宜 -1是忌
@@ -87,11 +126,20 @@ Page({
           if (names || data) {
             HolidayUtil.fix(names, data)
           }
-          if (docs) {
-            that.setData({
-              holidayPapers: docs
-            })
-          }
+          const groups = parseHolidayGroups(names, data)
+          HOLIDAYS_BY_YEAR = groups.byYear
+          const years = groups.years
+          const latestIndex = years.length ? years.length - 1 : 0
+          const latestYear = years[latestIndex]
+          const holidays = latestYear ? (HOLIDAYS_BY_YEAR[latestYear] || []) : []
+          that.setData({
+            holidayPapers: docs || null,
+            holidayYears: years,
+            holidayYearIndex: latestIndex,
+            holidays: holidays,
+            holidayPaper: (docs && latestYear && docs[latestYear]) || '',
+            holidayValue: [latestIndex, 0]
+          })
         } else {
           wx.showToast({
             title: '获取放假安排失败',
@@ -124,7 +172,6 @@ Page({
       CONFIG_sect: 0,
     })
     this.today()
-    this.setHolidays(new Date().getFullYear())
   },
 
   // 设置起始年份 用于传入组件
@@ -137,46 +184,76 @@ Page({
     })
   },
 
-  setHolidays(year) {
-    let holidays = GetHolidays(year)
+  applyHolidayYear(yearIndex, holidayIndex) {
+    const years = this.data.holidayYears
+    if (!years.length) {
+      return null
+    }
+    if (yearIndex < 0 || yearIndex >= years.length) {
+      yearIndex = years.length - 1
+    }
+    const year = years[yearIndex]
+    const holidays = HOLIDAYS_BY_YEAR[year] || []
+    if (!holidays.length) {
+      holidayIndex = 0
+    } else if (holidayIndex < 0 || holidayIndex >= holidays.length) {
+      holidayIndex = 0
+    }
+    const papers = this.data.holidayPapers || {}
     this.setData({
-      holidays: holidays
+      holidayYearIndex: yearIndex,
+      holidays: holidays,
+      holidayPaper: papers[year] || '',
+      holidayValue: [yearIndex, holidayIndex]
     })
+    return holidays[holidayIndex] || null
   },
 
   showSelectHoliday() {
-    let index = 0
-    let day = this.data.holidays[index].date
-    TEMP_DAY = day
-
+    const years = this.data.holidayYears
+    if (!years.length) {
+      wx.showToast({
+        title: '暂无放假安排',
+        icon: 'none',
+        duration: 1500
+      })
+      return
+    }
+    const yearIndex = years.length - 1
+    const holiday = this.applyHolidayYear(yearIndex, 0)
+    if (holiday) {
+      TEMP_DAY = holiday.date
+    }
     this.setData({
       showSelectHoliday: true
     })
   },
 
   selectHoliday(e) {
-    let index_ = -1
-    let index = e.detail.value
-    if (index && index.length > 0) {
-      index_ = index[0]
+    const value = e.detail.value || []
+    let yearIndex = Number(value[0]) || 0
+    let holidayIndex = Number(value[1]) || 0
+    if (yearIndex !== this.data.holidayYearIndex) {
+      holidayIndex = 0
     }
-    
-    let day = this.data.holidays[index_].date
-    TEMP_DAY = day
+    const holiday = this.applyHolidayYear(yearIndex, holidayIndex)
+    if (holiday) {
+      TEMP_DAY = holiday.date
+    }
   },
 
   comfirmHoliday() {
-    this.setSelectDay(TEMP_DAY)
+    if (TEMP_DAY) {
+      this.setSelectDay(TEMP_DAY)
+    }
     this.setData({
-      holidayValue: 0,
       showSelectHoliday: false
     })
   },
 
   closeSelectHoliday() {
     this.setData({
-      showSelectHoliday: false,
-      holidayValue: 0
+      showSelectHoliday: false
     })
   },
 
@@ -351,12 +428,6 @@ Page({
     daysCollection[preMonthIndex] = preDayCollection
     daysCollection[monthIndex] = dayCollection
     daysCollection[nextMonthIndex] = nextDayCollection
-
-    // 根据选择天的年份判断是否更新 放假安排的列表
-    if (this.data.selectedDay && (day.year != this.data.selectedDay.year)) {
-      console.log(day.year)
-      this.setHolidays(day.year)
-    }
 
     this.setData({
       selectedDay: day,

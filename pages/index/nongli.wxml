@@ -21,26 +21,30 @@
     style="height: {{scrollHeight}}px;"
   >
   <!-- 今日宜忌 -->
-  <view class="row row-center yiji">
-    <view>
-      <view class="row row-center">
-        <view class="yi-title font-text-large color-func-red-normal">宜</view>
-        <view class="row yiji-content">
-          <view class="yiji-text font-text-large color-text-title" wx:for="{{selectedDay.yi}}" wx:key="*this">
-            {{item}}
-          </view>
-        </view>
-      </view>
-      <view class="row row-center">
-        <view class="ji-title font-text-large color-text-title">忌</view>
-        <view class="row yiji-content">
-          <view class="yiji-text font-text-large color-text-subtitle" wx:for="{{selectedDay.ji}}" wx:key="*this">
-            {{item}}
-          </view>
+  <view class="column yiji">
+    <view class="row row-center">
+      <view class="yi-title font-text-large color-func-red-normal">宜</view>
+      <view class="row yiji-content">
+        <view class="yiji-text font-text-large color-text-title" wx:for="{{selectedDay.yi}}" wx:key="*this">
+          {{item}}
         </view>
       </view>
     </view>
-    <view wx:if="{{ifQuery}}" class="jiri font-title-small color-gold-normal" hover-class="jiri-hover" bind:tap="toZeji">吉日查询</view>
+    <view class="row row-center">
+      <view class="ji-title font-text-large color-text-title">忌</view>
+      <view class="row yiji-content">
+        <view class="yiji-text font-text-large color-text-subtitle" wx:for="{{selectedDay.ji}}" wx:key="*this">
+          {{item}}
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{ifQuery}}" class="jiri row row-between row-center" hover-class="jiri-hover" bind:tap="toZeji">
+      <text class="jiri-text">查询吉日</text>
+      <view class="jiri-go row row-center">
+        <text>点击进入</text>
+        <view class="jiri-arrow"></view>
+      </view>
+    </view>
   </view>
 
   <!-- 今日信息 -->

@@ -81,17 +81,22 @@
     <view class="holiday-title font-title-small-bold color-func-red-normal">
       放假安排
     </view>
-    <view wx:if="{{holidayPapers[selectedDay.year]}}" class="holiday-title font-text-sub color-text-normal">
-      依据：{{holidayPapers[selectedDay.year]}}
-    </view>
-    <picker-view indicator-style="height: 50px;" style="width: 100%; height: 150px;" value="{{holidayValue}}"
+    <picker-view indicator-style="height: 50px;" style="width: 100%; height: 200px;" value="{{holidayValue}}"
       bindchange="selectHoliday">
       <picker-view-column>
-        <view wx:for="{{holidays}}" wx:key="*this" data-item="{{item}}" style="line-height: 50px; text-align: center;">
-          {{item.title}}
+        <view wx:for="{{holidayYears}}" wx:key="*this" style="line-height: 50px; text-align: center;">
+          {{item}}年
+        </view>
+      </picker-view-column>
+      <picker-view-column>
+        <view wx:for="{{holidays}}" wx:key="label" style="line-height: 50px; text-align: center;">
+          {{item.label}}
         </view>
       </picker-view-column>
     </picker-view>
+    <view wx:if="{{holidayPaper}}" class="holiday-paper font-text-sub color-text-normal">
+      依据：{{holidayPaper}}
+    </view>
     <view class="select-day-bt-group row row-around">
       <view class="select-day-bt-left font-title-small-bold color-text-normal" bind:tap="closeSelectHoliday">取消
       </view>

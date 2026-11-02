@@ -303,6 +303,15 @@
   text-align: center;
 }
 
+.holiday-paper {
+  margin-top: 20rpx;
+  width: 620rpx;
+  padding: 0 24rpx;
+  box-sizing: border-box;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .blank {
   height: 200rpx;
 }

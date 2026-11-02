@@ -50,10 +50,6 @@
         "text": "日历"
       },
       {
-        "pagePath": "pages/index/tools",
-        "text": "工具"
-      },
-      {
         "pagePath": "pages/me/index",
         "text": "个人"
       }
