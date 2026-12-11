@@ -1,107 +1,231 @@
-<!--index.wxml-->
-<view class="header row row-between">
-  <view class="header-left row row-between">
-    <view class="func-box row row-center" bind:tap="showSelectDate">
-      <view class="font-text-large">{{selectedDay.year}}年{{selectedDay.month}}月{{selectedDay.day}}日</view>
-      <view class="trangle" />
-    </view>
-  </view>
-  <view class="header-right row row-between row-center">
-    <view class="func-box" bind:tap="showSelectHoliday">
-      <view class="font-text-large">放假安排</view>
-    </view>
-  </view>
-</view>
-<view class="calender">
-  <!-- 星期头部 -->
-  <view class="column column-center">
-    <view class="row row-between">
-      <view class="week-header-box font-title-small" wx:for="{{weekHeader}}" wx:key="id"><text
-          class="{{(item === '六' || item ==='日')? 'color-func-red-normal' : 'color-text-subtitle'}}">{{item}}</text>
+<view class="home" style="padding-top: {{statusBarHeight}}px;">
+  <view class="nav" style="padding-right: {{navPad}}px;">
+    <text class="t-product c-ink">文辰日历</text>
+    <view class="nav-gap"></view>
+    <view class="search" catchtap="later">
+      <view class="icon-search">
+        <view class="icon-search-ring"></view>
+        <view class="icon-search-handle"></view>
       </view>
     </view>
   </view>
-  <!-- 日历内容 -->
-  <swiper class="column column-center" style="{{swiperStyle}}" circular="true" easing-function="easeOutCubic"
-    bindtransition="slipMonthDirection" bindanimationfinish="slipMonth" bindchange="updateSwiperCurrent"
-    current="{{swiperCurrent}}">
-    <swiper-item class="swiper-item" wx:for="{{daysCollection}}" wx:key="id"
-      catch:touchmove="{{swiperEnable? '' : 'slipFobbiden'}}">
-      <view class="row row-between" wx:for="{{item}}" wx:for-item="subItems" wx:key="id">
-        <view class="day-outer-box" wx:for="{{subItems}}" wx:for-item="subItem" wx:key="id">
-          <view
-            class="day-inner-box column column-center {{subItem.isWork==='班'? 'day-inner-box-ban' : subItem.isWork==='休'? 'day-inner-box-xiu' : ''}} {{subItem.month !== selectedDay.month? 'box-not-this-month' : ''}} {{(subItem.year === today.year && subItem.month === today.month && subItem.day === today.day )? (subItem.isWork === '休'? 'box-today-xiu': 'box-today-ban') : (subItem.year === selectedDay.year && subItem.month === selectedDay.month && subItem.day === selectedDay.day)? (subItem.isWork === '休'? 'box-selected-xiu': 'box-selected-ban'): ''}}"
-            data-item="{{subItem}}" bind:tap="selectDay">
-            <!-- 日期 -->
-            <view
-              class="font-title-large {{(subItem.week === '六' || subItem.week ==='日')? 'color-func-red-normal' : 'color-text-subtitle'}}">
-              {{subItem.day}}
-            </view>
-            <!-- 农历 及农历节日 -->
-            <view
-              class="font-text-small chuantong-jieri {{(subItem.week === '六' || subItem.week ==='日' || subItem.lunarFestivals.length > 0 || subItem.lunarOtherFestivals.length > 0 || subItem.jieqi || subItem.jiari)? 'color-func-red-normal' : 'color-text-subtitle'}}">
-              {{
-                subItem.lunarFestivals.length > 0? subItem.lunarFestivals[0] :
-                subItem.lunarOtherFestivals.length > 0? subItem.lunarOtherFestivals[0] :
-                subItem.jieqi? subItem.jieqi : 
-                subItem.lunarDay === "初一"? subItem.lunarMonth + "月" : 
-                subItem.lunarDay
-              }}
-            </view>
-            <!-- 国际节日 -->
-            <view class="guoji-jieri color-primary-light-normal font-text-sub">
-              {{
-                subItem.jiari? subItem.jiari : 
-                subItem.solarFestivals.length >0? subItem.solarFestivals[0] : ""
-              }}
-            </view>
-            <!-- 班休 -->
-            <view class="banxiu" style="background-color: {{subItem.isWork === '班'? '#165DFF' : '#F53F3F'}};"
-              wx:if="{{subItem.isWork}}">{{subItem.isWork}}</view>
+
+  <view id="home-top" class="header" wx:if="{{header}}">
+    <view class="date-row">
+      <text class="t-display c-ink day">{{header.day}}</text>
+      <view class="date-side">
+        <text class="t-weekday c-ink">{{header.weekday}}</text>
+        <text class="t-lunar c-sub">{{header.lunar}}</text>
+      </view>
+    </view>
+    <view class="ganzhi">
+      <block wx:for="{{header.ganzhi}}" wx:key="*this">
+        <text wx:if="{{index > 0}}" class="sep t-ganzhi c-sub">·</text>
+        <text class="t-ganzhi c-sub">{{item}}</text>
+      </block>
+      <text wx:if="{{header.term}}" class="term t-solar c-season">{{header.term}}</text>
+      <text wx:elif="{{header.festival}}" class="tag t-tag">{{header.festival}}</text>
+    </view>
+    <view class="yiji" catchtap="later">
+      <text class="yiji-text t-note c-sub">宜 {{header.yi}}  忌 {{header.ji}}</text>
+      <view class="chevron"></view>
+    </view>
+  </view>
+
+  <view class="strip">
+    <view class="strip-head">
+      <view class="strip-title" catchtap="later">
+        <text class="t-year c-year">{{yearText}}</text>
+        <text class="t-strip c-ink">{{stripLabel}}</text>
+        <view class="caret"></view>
+      </view>
+      <view class="segment">
+        <view class="seg t-ganzhi {{view == 'week' ? 'on c-ink' : 'c-tert'}}" data-view="week" catchtap="setView">周</view>
+        <view class="seg t-ganzhi {{view == 'month' ? 'on c-ink' : 'c-tert'}}" data-view="month" catchtap="setView">月</view>
+      </view>
+    </view>
+
+    <view wx:if="{{view == 'week'}}" class="week" bindtouchstart="onTouchStart" bindtouchend="onTouchEnd">
+      <view
+        wx:if="{{edge}}"
+        class="edge prev t-num c-num"
+        data-year="{{edge.prevYear}}"
+        data-month="{{edge.prevMonth}}"
+        data-day="{{edge.prevDay}}"
+        catchtap="pickCell"
+      >{{edge.prevDay}}</view>
+      <view class="week-cols">
+        <view
+          wx:for="{{weekDays}}"
+          wx:key="key"
+          class="cell {{item.state}}"
+          data-year="{{item.year}}"
+          data-month="{{item.month}}"
+          data-day="{{item.day}}"
+          catchtap="pickCell"
+        >
+          <text class="wlabel t-week {{item.weekOn ? 'c-ink on' : 'c-tert'}}">{{item.week}}</text>
+          <view class="wnum">
+            <text class="t-num tone-{{item.tone}}">{{item.day}}</text>
+            <text wx:if="{{item.mark}}" class="mark t-mark {{item.mark == '休' ? 'c-season' : 'c-action'}}">{{item.mark}}</text>
+          </view>
+          <text class="wlunar t-lunar-week {{item.lunarTone == 'season' ? 'c-season' : 'c-faint'}}">{{item.lunar}}</text>
+          <view class="dots">
+            <view wx:for="{{item.dots}}" wx:for-item="dot" wx:key="*this" class="dot"></view>
           </view>
         </view>
       </view>
-    </swiper-item>
-  </swiper>
+      <view
+        wx:if="{{edge}}"
+        class="edge next t-num c-num"
+        data-year="{{edge.nextYear}}"
+        data-month="{{edge.nextMonth}}"
+        data-day="{{edge.nextDay}}"
+        catchtap="pickCell"
+      >{{edge.nextDay}}</view>
+    </view>
+
+    <view wx:else class="month" bindtouchstart="onTouchStart" bindtouchend="onTouchEnd">
+      <view class="month-head">
+        <text wx:for="{{weekNames}}" wx:key="*this" class="mhead t-week-soft c-faint">{{item}}</text>
+      </view>
+      <view wx:for="{{monthWeeks}}" wx:key="id" class="month-row">
+        <view
+          wx:for="{{item.cells}}"
+          wx:for-item="cell"
+          wx:key="key"
+          class="mcell {{cell.state}} {{cell.outside ? 'out' : ''}}"
+          data-year="{{cell.year}}"
+          data-month="{{cell.month}}"
+          data-day="{{cell.day}}"
+          catchtap="pickCell"
+        >
+          <view class="mnum">
+            <text class="t-num tone-{{cell.tone}}">{{cell.day}}</text>
+            <text wx:if="{{cell.mark}}" class="mark t-mark {{cell.mark == '休' ? 'c-season' : 'c-action'}}">{{cell.mark}}</text>
+          </view>
+          <text class="mlunar t-lunar-month {{cell.lunarTone == 'season' ? 'c-season' : 'c-faint'}}">{{cell.lunar}}</text>
+          <view class="dots">
+            <view wx:for="{{cell.dots}}" wx:for-item="dot" wx:key="*this" class="dot"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="tabs">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="id"
+      class="tab {{activeTab == item.id ? 'on' : ''}} {{flashTab == item.id ? 'flash' : ''}}"
+      data-id="{{item.id}}"
+      catchtap="onTab"
+    >
+      <text class="{{activeTab == item.id || flashTab == item.id ? 't-tab-on' : 't-tab'}}">{{item.label}}</text>
+      <text class="count t-meta {{item.count == 0 ? 'c-faint' : 'c-tert'}}">{{item.count}}</text>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view wx:if="{{phase == 'signed-out'}}" class="empty">
+      <text class="t-empty c-ink">登录后查看这一天</text>
+      <view class="empty-actions">
+        <view class="btn primary" catchtap="openLogin">
+          <text class="t-button c-on">登录</text>
+        </view>
+      </view>
+      <text class="empty-note t-caption c-sub">日程、待办和记录会显示在这里</text>
+    </view>
+
+    <view wx:elif="{{phase == 'error'}}" class="empty">
+      <text class="t-empty c-ink">暂时读不到这一天的安排</text>
+      <text class="empty-note t-caption c-sub">{{loadError}}</text>
+      <view class="empty-actions">
+        <view class="btn ghost" catchtap="retry">
+          <text class="t-button c-sub ghost-text">重试</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:elif="{{phase == 'loading' && !schedules.length && !todos.length && !records.length}}" class="empty">
+      <text class="t-note c-faint">正在读取这一天</text>
+    </view>
+
+    <view wx:elif="{{!schedules.length && !todos.length && !records.length}}" class="empty">
+      <text class="t-empty c-ink">这一天还没有安排</text>
+      <view class="empty-actions">
+        <view class="btn primary" catchtap="later">
+          <view class="icon-plus small"></view>
+          <text class="t-button c-on">新建</text>
+        </view>
+        <view class="btn ghost" catchtap="later">
+          <text class="t-button c-sub ghost-text">发现</text>
+        </view>
+      </view>
+      <text class="empty-note t-caption c-sub">日程、待办、记录都在这里；也可以长按日历格直接写</text>
+    </view>
+
+    <view wx:else class="cards">
+      <view wx:if="{{schedules.length}}" id="card-schedule" class="card">
+        <view wx:for="{{schedules}}" wx:key="id" class="row">
+          <view class="slot slot-time {{item.singleTime ? 'single' : ''}}">
+            <text class="t-time c-ink">{{item.startText}}</text>
+            <text wx:if="{{item.endText}}" class="t-time-end c-time-end">{{item.endText}}</text>
+          </view>
+          <view class="body">
+            <text class="title t-row c-ink">{{item.title}}</text>
+            <text class="meta t-meta c-sub">{{item.meta}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{todos.length}}" id="card-todo" class="card">
+        <view wx:for="{{todos}}" wx:key="id" class="row {{item.done ? 'done' : ''}}">
+          <view class="slot">
+            <view class="check {{item.done ? 'on' : ''}}">
+              <view wx:if="{{item.done}}" class="tick"></view>
+            </view>
+          </view>
+          <view class="body">
+            <text class="title t-row {{item.done ? 'c-faint done-text' : 'c-ink'}}">{{item.title}}</text>
+            <text class="meta t-meta {{item.done ? 'c-faint' : 'c-sub'}}">{{item.meta}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{records.length}}" id="card-record" class="card">
+        <view wx:for="{{records}}" wx:key="id" class="row">
+          <view class="slot">
+            <view class="icon-record"></view>
+          </view>
+          <view class="body">
+            <text class="title t-row c-ink">{{item.title}}</text>
+            <text class="meta t-meta c-sub">{{item.meta}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
 </view>
 
-  <!-- 农历信息 -->
-  <moni_xin_card_nongli selectedDay="{{selectedDay}}" bind:tap="toNongli" />
+<view class="fade"></view>
 
-<!-- 空行占位 -->
-<view class="blank"></view>
-
-<!-- 日期选择组件 -->
-<moni_xin_calendar_picker show="{{showSelectDay}}" currentYearType="{{currentYearType}}" selectedDay="{{selectedDay}}"
-  bindsend="recieveSelectDate" />
-
-<!-- 放假安排 -->
-<view class="select-bg" wx:if="{{showSelectHoliday}}">
-  <view class="select-day column colum-x-center">
-    <view class="holiday-title font-title-small-bold color-func-red-normal">
-      放假安排
+<view class="dock">
+  <view class="dock-item on">
+    <text class="t-dock dock-on c-ink">日历</text>
+  </view>
+  <view class="dock-item" catchtap="later">
+    <text class="t-dock c-tert">发现</text>
+  </view>
+  <view class="dock-mid" catchtap="later">
+    <view class="plus">
+      <view class="icon-plus"></view>
     </view>
-    <picker-view indicator-style="height: 50px;" style="width: 100%; height: 200px;" value="{{holidayValue}}"
-      bindchange="selectHoliday">
-      <picker-view-column>
-        <view wx:for="{{holidayYears}}" wx:key="*this" style="line-height: 50px; text-align: center;">
-          {{item}}年
-        </view>
-      </picker-view-column>
-      <picker-view-column>
-        <view wx:for="{{holidays}}" wx:key="label" style="line-height: 50px; text-align: center;">
-          {{item.label}}
-        </view>
-      </picker-view-column>
-    </picker-view>
-    <view wx:if="{{holidayPaper}}" class="holiday-paper font-text-sub color-text-normal">
-      依据：{{holidayPaper}}
-    </view>
-    <view class="select-day-bt-group row row-around">
-      <view class="select-day-bt-left font-title-small-bold color-text-normal" bind:tap="closeSelectHoliday">取消
-      </view>
-      <view class="select-day-bt-right font-title-small-bold color-func-red-normal" bind:tap="comfirmHoliday">查看
-      </view>
-    </view>
+  </view>
+  <view class="dock-item" catchtap="later">
+    <text class="t-dock c-tert">消息</text>
+  </view>
+  <view class="dock-item" catchtap="openMe">
+    <text class="t-dock c-tert">我的</text>
   </view>
 </view>

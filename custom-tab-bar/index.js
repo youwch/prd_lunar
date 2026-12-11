@@ -1,5 +1,6 @@
 Component({
   data: {
+    hidden: false,
     selected: 0,
     color: "#000000",
     selectedColor: "#FE264D",
