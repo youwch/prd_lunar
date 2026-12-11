@@ -1,0 +1,222 @@
+/* 文辰日历视觉令牌。改颜色、字阶、间距、圆角只改这里。 */
+
+page {
+  --ink: #0B0B0D;
+  --sub: #5C5C65;
+  --tert: #6B6B73;
+  --faint: #8E8E96;
+  --action: #0A5CE0;
+  --season: #B4432F;
+  --on: #FFFFFF;
+  --hair: rgba(60, 60, 67, 0.12);
+  --num: rgba(60, 60, 67, 0.62);
+  --year: rgba(11, 11, 13, 0.58);
+  --time-end: rgba(92, 92, 101, 0.46);
+  --icon-search: rgba(92, 92, 101, 0.55);
+  --icon-record: rgba(60, 60, 67, 0.42);
+  --check-line: rgba(60, 60, 67, 0.3);
+  --check-fill: rgba(60, 60, 67, 0.34);
+  --empty-line: rgba(60, 60, 67, 0.2);
+  --surface-96: rgba(255, 255, 255, 0.96);
+  --surface-68: rgba(255, 255, 255, 0.68);
+  --segment: rgba(240, 240, 242, 0.9);
+  --segment-on: #FFFFFF;
+  --line-90: rgba(255, 255, 255, 0.9);
+  --line-95: rgba(255, 255, 255, 0.95);
+  --page-bg: linear-gradient(180deg, #FCFDFE, #F7F9FD 46%, #F2F3FA 74%, #ECECF5);
+  --page-end: #ECECF5;
+  --fade: linear-gradient(180deg, rgba(236, 236, 245, 0), #ECECF5);
+  --shadow-strip: 0 6px 18px rgba(11, 11, 13, 0.05), 0 1px 2px rgba(11, 11, 13, 0.04);
+  --shadow-card: 0 4px 14px rgba(52, 64, 100, 0.06);
+  --shadow-dock: 0 6px 18px rgba(11, 11, 13, 0.05);
+  --s-4: 4px;
+  --s-8: 8px;
+  --s-12: 12px;
+  --s-15: 15px;
+  --r-7: 7px;
+  --r-14: 14px;
+  --r-20: 20px;
+  --r-28: 28px;
+}
+
+@media (prefers-color-scheme: dark) {
+  page {
+    --ink: #F2F2F5;
+    --sub: #9C9CA6;
+    --tert: #7E7E88;
+    --faint: #66666F;
+    --action: #6E8BFF;
+    --season: #D9664F;
+    --hair: rgba(255, 255, 255, 0.16);
+    --num: rgba(242, 242, 245, 0.62);
+    --year: rgba(242, 242, 245, 0.58);
+    --time-end: rgba(156, 156, 166, 0.46);
+    --icon-search: rgba(156, 156, 166, 0.7);
+    --icon-record: rgba(242, 242, 245, 0.42);
+    --check-line: rgba(242, 242, 245, 0.3);
+    --check-fill: rgba(242, 242, 245, 0.34);
+    --empty-line: rgba(242, 242, 245, 0.2);
+    --surface-96: rgba(32, 32, 36, 0.96);
+    --surface-68: rgba(32, 32, 36, 0.72);
+    --segment: rgba(255, 255, 255, 0.08);
+    --segment-on: #2C2C32;
+    --line-90: rgba(255, 255, 255, 0.14);
+    --line-95: rgba(255, 255, 255, 0.18);
+    --page-bg: linear-gradient(180deg, #16171C, #14161C 46%, #12131A 74%, #101116);
+    --page-end: #101116;
+    --fade: linear-gradient(180deg, rgba(16, 17, 22, 0), #101116);
+    --shadow-strip: 0 6px 18px rgba(0, 0, 0, 0.28), 0 1px 2px rgba(0, 0, 0, 0.2);
+    --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.24);
+    --shadow-dock: 0 6px 18px rgba(0, 0, 0, 0.32);
+  }
+}
+
+.t-display {
+  font-size: 78px;
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.036em;
+}
+
+.t-product {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.t-weekday {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.t-row {
+  font-size: 14.5px;
+  font-weight: 500;
+}
+
+.t-num {
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.t-button {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.t-time {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.t-lunar {
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.t-dock {
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.t-caption {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.t-note {
+  font-size: 11.5px;
+  font-weight: 400;
+}
+
+.t-solar {
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.t-meta {
+  font-size: 10.5px;
+  font-weight: 400;
+}
+
+.t-ganzhi {
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.t-tab {
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.t-tab-on {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.t-week {
+  font-size: 9.5px;
+  font-weight: 600;
+}
+
+.t-week-soft {
+  font-size: 9.5px;
+  font-weight: 400;
+}
+
+.t-time-end {
+  font-size: 9.5px;
+  font-weight: 400;
+}
+
+.t-lunar-week {
+  font-size: 8px;
+  font-weight: 400;
+}
+
+.t-tiny {
+  font-size: 8.5px;
+  font-weight: 400;
+}
+
+.t-lunar-month {
+  font-size: 7.5px;
+  font-weight: 400;
+}
+
+.t-mark {
+  font-size: 7.5px;
+  font-weight: 700;
+}
+
+.t-year {
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.t-strip {
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.t-tag {
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.t-empty {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.c-ink { color: var(--ink); }
+.c-sub { color: var(--sub); }
+.c-tert { color: var(--tert); }
+.c-faint { color: var(--faint); }
+.c-action { color: var(--action); }
+.c-season { color: var(--season); }
+.c-on { color: var(--on); }
+.c-year { color: var(--year); }
+.c-num { color: var(--num); }
+.c-time-end { color: var(--time-end); }
